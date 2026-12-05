@@ -46,3 +46,6 @@
  .footer-main{grid-template-columns:1fr 1fr;gap:18px}.footer-main>p{font-size:14px}.footer-socials{gap:13px}.footer-socials a,.back-top{font-size:6px}.footer-legal{font-size:5px;line-height:1.6;gap:9px}.footer-legal span:nth-child(2){display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.silk-scene{display:none}.hero-rule i{animation:none}.case-panel{transform:none!important}}
+
+.silk-scene-fallback{background:radial-gradient(ellipse at 55% 48%,rgba(198,161,91,.28),transparent 50%)}
+@media(max-width:600px){.hero h1{font-size:clamp(32px,10vw,58px)}.contact-title h2{font-size:clamp(40px,10.5vw,64px)}}
