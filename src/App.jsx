@@ -283,7 +283,7 @@ function Services() {
 }
 
 function Process() {
-  return <section className="process-section" id="process"><div className="section-shell">
+  return <section className="process-section" id="process"><div className="process-curtain process-curtain-left" aria-hidden="true"/><div className="process-curtain process-curtain-right" aria-hidden="true"/><div className="section-shell">
     <div className="section-kicker"><span>03 / THE PROCESS</span><span>THOUGHTFUL, CLEAR, REPEATABLE</span></div>
     <div className="process-heading"><h2><span className="heading-line-wrap"><span className="heading-line">Good work</span></span><span className="heading-line-wrap"><span className="heading-line">has a <em>rhythm.</em></span></span></h2><p>Small, deliberate steps. A shared understanding of what we are trying to do — and what success should look like.</p></div>
     <div className="process-list">{steps.map(([n,title,detail])=><div className="process-row" data-reveal key={n}><span className="process-number">{n}</span><h3>{title}</h3><p>{detail}</p><span className="process-mark">↗</span></div>)}</div>
@@ -315,7 +315,7 @@ function ReviewAndFaq() {
 function About() {
   return <section className="about-section section-shell" id="about"><div className="section-kicker"><span>05 / ABOUT</span><span>A PERSON, NOT A DECK</span></div>
     <div className="about-grid">
-      <div className="about-photo-wrap"><div className="about-photo-frame"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet('ambkeshwar-portrait.jpg',"avif")} sizes="(max-width: 899px) 72vw, 32vw"/><source type="image/webp" srcSet={mediaSrcSet('ambkeshwar-portrait.jpg',"webp")} sizes="(max-width: 899px) 72vw, 32vw"/><img src={media('ambkeshwar-portrait.jpg')} alt="Portrait of Ambkeshwar Gupta" loading="lazy" decoding="async"/></picture></div><span className="about-photo-caption">AMBKESHWAR GUPTA <i>—</i> REWA, INDIA</span><span className="about-photo-index">AG / 01</span></div>
+      <div className="about-photo-wrap"><div className="about-photo-frame"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet('ambkeshwar-portrait.jpg',"avif")} sizes="(max-width: 899px) 72vw, 32vw"/><source type="image/webp" srcSet={mediaSrcSet('ambkeshwar-portrait.jpg',"webp")} sizes="(max-width: 899px) 72vw, 32vw"/><img src={media('ambkeshwar-portrait.jpg')} alt="Portrait of Ambkeshwar Gupta" loading="lazy" decoding="async"/></picture><span className="about-light-pass" aria-hidden="true"/></div><span className="about-photo-caption">AMBKESHWAR GUPTA <i>—</i> REWA, INDIA</span><span className="about-photo-index">AG / 01</span></div>
       <div className="about-copy" data-reveal><span className="section-overline">THE THINKING BEHIND THE WORK</span><h2><span className="heading-line-wrap"><span className="heading-line">I care about</span></span><span className="heading-line-wrap"><span className="heading-line">how a brand</span></span><span className="heading-line-wrap"><em className="heading-line">shows up.</em></span></h2>
         <p className="about-lead">I’m Ambkeshwar — a digital marketer based in Madhya Pradesh.</p>
         <p>I work with local businesses to make their online presence clearer, more consistent and more interesting to the people they want to reach. That means understanding the business first, building a useful content direction, and making the work feel like it belongs to the brand.</p>
@@ -381,7 +381,12 @@ function MotionOrchestrator() {
     const desktopGallery=window.matchMedia('(min-width: 900px)').matches;
     const ctx=gsap.context(()=>{
       gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:MOTION.duration.section,ease:EASE.out,scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
-      if(desktopGallery){gsap.to('.silk-curtain-left,.silk-curtain-right',{scaleX:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:MOTION.scroll.curtain}});}
+      if(desktopGallery){
+        gsap.to('.silk-curtain-left,.silk-curtain-right',{scaleX:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:MOTION.scroll.curtain}});
+        gsap.fromTo('.process-curtain-left,.process-curtain-right',{scaleX:1},{scaleX:0,ease:'none',scrollTrigger:{trigger:'.process-section',start:'top 76%',end:'top 30%',scrub:MOTION.scroll.curtain}});
+        gsap.fromTo('.contact-title h2',{letterSpacing:'-.05em'},{letterSpacing:'-.018em',ease:'none',scrollTrigger:{trigger:'.contact-title',start:'top 88%',end:'bottom 25%',scrub:MOTION.scroll.marquee}});
+      }
+      gsap.fromTo('.about-light-pass',{xPercent:-125,opacity:0},{xPercent:125,opacity:.8,duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:'.about-photo-frame',start:'top 86%',once:true}});
       const processList=document.querySelector('.process-list');
       if(processList){gsap.to(processList,{ '--process-progress':1,ease:'none',scrollTrigger:{trigger:processList,start:'top 78%',end:'bottom 68%',scrub:true}});gsap.utils.toArray('.process-row').forEach(row=>gsap.fromTo(row,{color:'rgba(11,10,9,.48)'},{color:'#0B0A09',duration:MOTION.duration.base,ease:EASE.out,scrollTrigger:{trigger:row,start:'top 78%',once:true}}));}
       gsap.utils.toArray('.heading-line').forEach(line=>gsap.fromTo(line,{yPercent:112},{yPercent:0,duration:MOTION.duration.heading,ease:EASE.curtain,scrollTrigger:{trigger:line.closest('h2'),start:'top 88%',once:true}}));
