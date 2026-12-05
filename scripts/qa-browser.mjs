@@ -169,7 +169,7 @@ try {
     await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
     await page.locator('.silk-scene').waitFor({ state: 'attached', timeout: 15000 });
-    await page.waitForFunction(() => document.querySelector('.silk-scene')?.classList.contains('silk-scene-fallback'), { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector('.silk-scene')?.classList.contains('silk-scene-fallback'), null, { timeout: 10000 });
     results.noWebGL = { fallbackVisible: await page.locator('.silk-scene.silk-scene-fallback').count() === 1 };
     assert.ok(results.noWebGL.fallbackVisible, 'No-WebGL visual fallback was not activated');
     await context.close();
