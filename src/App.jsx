@@ -332,7 +332,7 @@ function SmoothScroll() {
 }
 
 export default function App() {
-  const [loaded,setLoaded]=useState(false),[isSmall,setIsSmall]=useState(false);
+  const [loaded,setLoaded]=useState(false),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
   const complete=useCallback(()=>setLoaded(true),[]);
   useEffect(()=>{
     const query=window.matchMedia('(max-width: 760px)');
