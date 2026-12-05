@@ -57,8 +57,24 @@ function BrandMark() {
 }
 
 function MenuOverlay({onClose}) {
+  const panel=useRef(null);
   const links = [['01','Selected work','#work'],['02','What I do','#services'],['03','The process','#process'],['04','About','#about'],['05','Start a project','#contact']];
-  return <motion.div className="menu-overlay" data-lenis-prevent initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:MOTION.duration.menu,ease:EASE.curtain}}>
+  useEffect(()=>{
+    const previous=document.activeElement;
+    const focusable=()=>Array.from(panel.current?.querySelectorAll('a[href],button:not([disabled])')||[]);
+    const first=focusable()[0];
+    requestAnimationFrame(()=>first?.focus());
+    const trap=e=>{
+      if(e.key!=='Tab')return;
+      const nodes=focusable();if(!nodes.length)return;
+      const firstNode=nodes[0],lastNode=nodes[nodes.length-1];
+      if(e.shiftKey&&document.activeElement===firstNode){e.preventDefault();lastNode.focus();}
+      else if(!e.shiftKey&&document.activeElement===lastNode){e.preventDefault();firstNode.focus();}
+    };
+    window.addEventListener('keydown',trap);
+    return()=>{window.removeEventListener('keydown',trap);if(previous&&typeof previous.focus==='function')previous.focus();};
+  },[]);
+  return <motion.div ref={panel} className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" data-lenis-prevent initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:MOTION.duration.menu,ease:EASE.curtain}}>
     <div className="menu-overlay-top"><BrandMark/><button onClick={onClose} aria-label="Close navigation"><X size={22}/></button></div>
     <nav className="menu-overlay-links">{links.map(([n,label,href])=><a href={href} key={n} onClick={onClose}><small>{n}</small><span>{label}</span><ArrowUpRight/></a>)}</nav>
     <div className="menu-overlay-foot"><span>AMBKESHWAR DIGITAL</span><span>STRATEGY / CONTENT / GROWTH</span></div>
@@ -161,7 +177,7 @@ function CasePanel({item,onOpen}) {
     <button className="case-panel-trigger" onClick={()=>onOpen(item)} onPointerMove={updateSpot} onPointerLeave={clearSpot} data-cursor="OPEN CASE" aria-label={'Open '+item.name+' case study'}>
       <div className="case-topline"><span>{item.id} / 04</span><span>{item.kind}</span><span className="case-index-arrow"><ArrowUpRight size={17}/></span></div>
       <div className="case-panel-body"><div className="case-copy"><span className="case-city">{item.city}</span><h3>{item.name}</h3><p>{item.intro}</p><span className="case-open">VIEW CASE STUDY <ArrowUpRight size={15}/></span></div>
-        <div className="case-image-stage"><span className="case-chapter" aria-hidden="true">{item.id}</span><div className="case-image-rule"/><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 42vw, 34vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 42vw, 34vw"/><img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/></picture><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
+        <div className="case-image-stage"><span className="case-chapter" aria-hidden="true">{item.id}</span><div className="case-image-rule"/><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 42vw, 34vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 42vw, 34vw"/><motion.img layoutId={`case-image-${item.id}`} transition={{layout:{duration:MOTION.duration.modal,ease:EASE.modal}}} src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/></picture><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
       </div>
       <div className="case-footline"><span>STRATEGY &amp; CONTENT</span><span>OPEN THE STORY <ArrowUpRight size={13}/></span></div>
     </button>
@@ -193,7 +209,7 @@ function CaseStudy({item,onClose}) {
     <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" tabIndex={-1} data-lenis-prevent initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:MOTION.duration.modal,ease:EASE.modal}}>
       <div className="case-dialog-head"><span>CASE FILE / {item.id}</span><button ref={closeButton} onClick={onClose} aria-label="Close case study"><X size={19}/><span>CLOSE</span></button></div>
       <div className="case-dialog-main">
-        <div className="case-dialog-image"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 90vw, 42vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 90vw, 42vw"/><img src={media(item.image)} alt={item.alt} decoding="async"/></picture><span>ARCHIVED PROFILE VISUAL</span></div>
+        <div className="case-dialog-image"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 90vw, 42vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 90vw, 42vw"/><motion.img layoutId={`case-image-${item.id}`} transition={{layout:{duration:MOTION.duration.modal,ease:EASE.modal}}} src={media(item.image)} alt={item.alt} decoding="async"/></picture><span>ARCHIVED PROFILE VISUAL</span></div>
         <div className="case-dialog-copy">
           <span className="case-dialog-kicker">{item.kind} <i>—</i> {item.city}</span><h2 id="case-dialog-title">{item.name}</h2><p className="case-dialog-intro">{item.intro}</p>
           <div className="case-story-row"><span>01 / THE PROBLEM</span><p>{item.problem}</p></div>
