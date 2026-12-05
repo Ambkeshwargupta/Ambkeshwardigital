@@ -452,7 +452,17 @@ function PageProgress() {
 export default function App() {
   const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}}),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 899px)').matches);
   const complete=useCallback(()=>{try{sessionStorage.setItem('ambkeshwar-intro-seen','1');}catch{}setLoaded(true);},[]);
-  useEffect(()=>{const root=document.documentElement;root.style.setProperty('--motion-fast',(MOTION.duration.quick*1000)+'ms');root.style.setProperty('--motion-base',(MOTION.duration.base*1000)+'ms');root.style.setProperty('--motion-long',(MOTION.duration.long*1000)+'ms');root.style.setProperty('--ease-editorial',EASE.css);},[]);
+  useEffect(()=>{
+    const root=document.documentElement;
+    Object.entries(MOTION.duration).forEach(([name,value])=>{
+      const cssName=name.replace(/[A-Z]/g,letter=>'-'+letter.toLowerCase());
+      root.style.setProperty('--motion-'+cssName,(value*1000)+'ms');
+    });
+    root.style.setProperty('--ease-editorial',EASE.css);
+    root.style.setProperty('--ease-standard',EASE.standard);
+    root.style.setProperty('--ease-soft',EASE.soft);
+    root.style.setProperty('--ease-smooth',EASE.smooth);
+  },[]);
   useEffect(()=>{
     const query=window.matchMedia('(max-width: 899px)');
     const update=()=>setIsSmall(query.matches);
