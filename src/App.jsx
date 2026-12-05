@@ -8,13 +8,18 @@ import { MOTION, EASE } from './motion.js';
 gsap.registerPlugin(ScrollTrigger);
 const SilkScene = lazy(() => import('./SilkScene.jsx'));
 const media = file => import.meta.env.BASE_URL + 'media/' + file;
+const mediaSrcSet = (file,format) => {
+  const extension = file.lastIndexOf('.');
+  const stem = extension >= 0 ? file.slice(0,extension) : file;
+  return [360,640].map(width => import.meta.env.BASE_URL + 'media/' + stem + '-' + width + '.' + format + ' ' + width + 'w').join(', ');
+};
 const whatsapp = 'https://wa.me/918109669064?text=Hi%20Ambkeshwar%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 
 const cases = [
-  {id:'01',name:'Dheeraj Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',instagram:'https://www.instagram.com/dheerajjewellersrewa/',intro:'Making a local jeweller easier to discover — and easier to trust.',problem:'The business needed a more consistent social presence that could answer everyday jewellery questions, show the work clearly and stay visible to local buyers.',work:['Gold and silver rate-led posts to give people a reason to return.','Educational reels that make product knowledge easier to understand.','Product showcases built around detail, trust and local relevance.']},
-  {id:'02',name:'Priya Makeover',kind:'BEAUTY / JAWA',city:'JAWA, MADHYA PRADESH',instagram:'https://www.instagram.com/priya_makerover_jawa/',intro:'Turning makeup work into a visible, recognisable beauty brand.',problem:'A skilled makeup artist needed to communicate her bridal work, build authority as an educator and give potential clients a clearer view of the studio.',work:['Bridal transformation reels and finished-look showcases.','Mehendi and occasion-led content with a strong visual point of view.','YouTube cross-posting to give useful content another route to discovery.']},
-  {id:'03',name:'Rama Cloth Store',kind:'FASHION / RETAIL',city:'JAWA, MADHYA PRADESH',instagram:'https://www.instagram.com/rama_cloth_store_jawa/',intro:'Giving a neighbourhood clothing store a stronger digital shop window.',problem:'The store had limited online visibility in a competitive local market. Product variety and in-store appeal needed to translate into content that people could act on.',work:['Saree and collection reels shaped around what customers want to see.','Price-reveal formats that make product discovery direct.','Walk-in calls to action that connect the feed with the physical store.']},
-  {id:'04',name:'VK Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',instagram:'https://www.instagram.com/vkjewellersrewa/',intro:'Making craftsmanship, customer confidence and product knowledge visible.',problem:'A premium jeweller needed to communicate trust and product expertise in a category where customers look for clarity before they enquire.',work:['Customer-review highlights to make social proof easier to find.','Product showcase reels focused on diamond, gold and gemstone details.','Education-led posts that give customers more context before a visit.']}
+  {id:'01',name:'Dheeraj Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'dheeraj-jewellers.jpg',alt:'Archived Instagram profile capture for Dheeraj Jewellers, Rewa',instagram:'https://www.instagram.com/dheerajjewellersrewa/',intro:'Making a local jeweller easier to discover — and easier to trust.',problem:'The business needed a more consistent social presence that could answer everyday jewellery questions, show the work clearly and stay visible to local buyers.',work:['Gold and silver rate-led posts to give people a reason to return.','Educational reels that make product knowledge easier to understand.','Product showcases built around detail, trust and local relevance.']},
+  {id:'02',name:'Priya Makeover',kind:'BEAUTY / JAWA',city:'JAWA, MADHYA PRADESH',image:'priya-makeover.jpg',alt:'Archived Instagram profile capture for Priya Makeover, Jawa',instagram:'https://www.instagram.com/priya_makerover_jawa/',intro:'Turning makeup work into a visible, recognisable beauty brand.',problem:'A skilled makeup artist needed to communicate her bridal work, build authority as an educator and give potential clients a clearer view of the studio.',work:['Bridal transformation reels and finished-look showcases.','Mehendi and occasion-led content with a strong visual point of view.','YouTube cross-posting to give useful content another route to discovery.']},
+  {id:'03',name:'Rama Cloth Store',kind:'FASHION / RETAIL',city:'JAWA, MADHYA PRADESH',image:'rama-cloth-store.jpg',alt:'Archived Instagram profile capture for Rama Cloth Store, Jawa',instagram:'https://www.instagram.com/rama_cloth_store_jawa/',intro:'Giving a neighbourhood clothing store a stronger digital shop window.',problem:'The store had limited online visibility in a competitive local market. Product variety and in-store appeal needed to translate into content that people could act on.',work:['Saree and collection reels shaped around what customers want to see.','Price-reveal formats that make product discovery direct.','Walk-in calls to action that connect the feed with the physical store.']},
+  {id:'04',name:'VK Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'vk-jewellers.jpg',alt:'Archived Instagram profile capture for VK Jewellers, Rewa',instagram:'https://www.instagram.com/vkjewellersrewa/',intro:'Making craftsmanship, customer confidence and product knowledge visible.',problem:'A premium jeweller needed to communicate trust and product expertise in a category where customers look for clarity before they enquire.',work:['Customer-review highlights to make social proof easier to find.','Product showcase reels focused on diamond, gold and gemstone details.','Education-led posts that give customers more context before a visit.']}
 ];
 
 const services = [
@@ -48,7 +53,7 @@ function Preloader({onComplete}) {
 }
 
 function BrandMark() {
-  return <a className="brand-mark" href="#top" aria-label="Ambkeshwar Digital home"><span className="brand-monogram">AG</span><span className="brand-name">AMBKESHWAR<br/>DIGITAL</span></a>;
+  return <a className="brand-mark" href="#top" aria-label="Ambkeshwar Digital home"><svg className="brand-monogram" viewBox="0 0 190 112" aria-hidden="true"><path d="M12 91 L55 16 L98 91 M31 59 H79"/><path d="M172 38 C163 22 149 16 133 18 C108 20 94 38 94 59 C94 81 110 96 133 96 C148 96 160 90 168 80 V61 H139"/></svg><span className="brand-name">AMBKESHWAR<br/>DIGITAL</span></a>;
 }
 
 function MenuOverlay({onClose}) {
@@ -139,7 +144,7 @@ function Marquee() {
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const ctx=gsap.context(()=>{
-      gsap.to(track.current,{xPercent:-34,ease:'none',scrollTrigger:{trigger:section.current,start:'top bottom',end:'bottom top',scrub:.65}});
+      gsap.to(track.current,{xPercent:-34,ease:'none',scrollTrigger:{trigger:section.current,start:'top bottom',end:'bottom top',scrub:MOTION.scroll.marquee}});
     },section);
     return()=>ctx.revert();
   },[]);
@@ -156,7 +161,7 @@ function CasePanel({item,onOpen}) {
     <button className="case-panel-trigger" onClick={()=>onOpen(item)} onPointerMove={updateSpot} onPointerLeave={clearSpot} data-cursor="OPEN CASE" aria-label={'Open '+item.name+' case study'}>
       <div className="case-topline"><span>{item.id} / 04</span><span>{item.kind}</span><span className="case-index-arrow"><ArrowUpRight size={17}/></span></div>
       <div className="case-panel-body"><div className="case-copy"><span className="case-city">{item.city}</span><h3>{item.name}</h3><p>{item.intro}</p><span className="case-open">VIEW CASE STUDY <ArrowUpRight size={15}/></span></div>
-        <div className="case-image-stage"><span className="case-chapter" aria-hidden="true">{item.id}</span><div className="case-image-rule"/><img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
+        <div className="case-image-stage"><span className="case-chapter" aria-hidden="true">{item.id}</span><div className="case-image-rule"/><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 42vw, 34vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 42vw, 34vw"/><img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/></picture><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
       </div>
       <div className="case-footline"><span>STRATEGY &amp; CONTENT</span><span>OPEN THE STORY <ArrowUpRight size={13}/></span></div>
     </button>
@@ -188,7 +193,7 @@ function CaseStudy({item,onClose}) {
     <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" tabIndex={-1} data-lenis-prevent initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:MOTION.duration.modal,ease:EASE.modal}}>
       <div className="case-dialog-head"><span>CASE FILE / {item.id}</span><button ref={closeButton} onClick={onClose} aria-label="Close case study"><X size={19}/><span>CLOSE</span></button></div>
       <div className="case-dialog-main">
-        <div className="case-dialog-image"><img src={media(item.image)} alt={item.alt} decoding="async"/><span>ARCHIVED PROFILE VISUAL</span></div>
+        <div className="case-dialog-image"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 90vw, 42vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 90vw, 42vw"/><img src={media(item.image)} alt={item.alt} decoding="async"/></picture><span>ARCHIVED PROFILE VISUAL</span></div>
         <div className="case-dialog-copy">
           <span className="case-dialog-kicker">{item.kind} <i>—</i> {item.city}</span><h2 id="case-dialog-title">{item.name}</h2><p className="case-dialog-intro">{item.intro}</p>
           <div className="case-story-row"><span>01 / THE PROBLEM</span><p>{item.problem}</p></div>
@@ -212,7 +217,7 @@ function Work() {
     if(!desktop||reduced||!section.current||!viewport.current||!track.current)return;
     const ctx=gsap.context(()=>{
       const distance=()=>Math.max(0,track.current.scrollWidth-viewport.current.clientWidth);
-      const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport.current,start:'top top+=86',end:()=>'+='+distance(),pin:viewport.current,scrub:1.15,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
+      const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport.current,start:'top top+=86',end:()=>'+='+distance(),pin:viewport.current,scrub:MOTION.scroll.gallery,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
       gsap.utils.toArray('.case-panel').forEach(panel=>gsap.fromTo(panel,{rotateY:2.5,scale:.975},{rotateY:0,scale:1,ease:'none',scrollTrigger:{trigger:panel,containerAnimation:tween,start:'left 88%',end:'center 54%',scrub:true}}));
       gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img.closest('.case-panel'),containerAnimation:tween,start:'left 88%',once:true}}));
     },section);
@@ -274,7 +279,7 @@ function ReviewAndFaq() {
 function About() {
   return <section className="about-section section-shell" id="about"><div className="section-kicker"><span>05 / ABOUT</span><span>A PERSON, NOT A DECK</span></div>
     <div className="about-grid">
-      <div className="about-photo-wrap"><div className="about-photo-frame"><img src={media('ambkeshwar-portrait.jpg')} alt="Portrait of Ambkeshwar Gupta" loading="lazy" decoding="async"/></div><span className="about-photo-caption">AMBKESHWAR GUPTA <i>—</i> REWA, INDIA</span><span className="about-photo-index">AG / 01</span></div>
+      <div className="about-photo-wrap"><div className="about-photo-frame"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet('ambkeshwar-portrait.jpg',"avif")} sizes="(max-width: 899px) 72vw, 32vw"/><source type="image/webp" srcSet={mediaSrcSet('ambkeshwar-portrait.jpg',"webp")} sizes="(max-width: 899px) 72vw, 32vw"/><img src={media('ambkeshwar-portrait.jpg')} alt="Portrait of Ambkeshwar Gupta" loading="lazy" decoding="async"/></picture></div><span className="about-photo-caption">AMBKESHWAR GUPTA <i>—</i> REWA, INDIA</span><span className="about-photo-index">AG / 01</span></div>
       <div className="about-copy" data-reveal><span className="section-overline">THE THINKING BEHIND THE WORK</span><h2><span className="heading-line-wrap"><span className="heading-line">I care about</span></span><span className="heading-line-wrap"><span className="heading-line">how a brand</span></span><span className="heading-line-wrap"><em className="heading-line">shows up.</em></span></h2>
         <p className="about-lead">I’m Ambkeshwar — a digital marketer based in Madhya Pradesh.</p>
         <p>I work with local businesses to make their online presence clearer, more consistent and more interesting to the people they want to reach. That means understanding the business first, building a useful content direction, and making the work feel like it belongs to the brand.</p>
@@ -340,12 +345,15 @@ function MotionOrchestrator() {
     const desktopGallery=window.matchMedia('(min-width: 900px)').matches;
     const ctx=gsap.context(()=>{
       gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:MOTION.duration.section,ease:EASE.out,scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
+      if(desktopGallery){gsap.to('.silk-curtain-left,.silk-curtain-right',{scaleX:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:MOTION.scroll.curtain}});}
+      const processList=document.querySelector('.process-list');
+      if(processList){gsap.to(processList,{ '--process-progress':1,ease:'none',scrollTrigger:{trigger:processList,start:'top 78%',end:'bottom 68%',scrub:true}});gsap.utils.toArray('.process-row').forEach(row=>gsap.fromTo(row,{color:'rgba(11,10,9,.48)'},{color:'#0B0A09',duration:MOTION.duration.base,ease:EASE.out,scrollTrigger:{trigger:row,start:'top 78%',once:true}}));}
       gsap.utils.toArray('.heading-line').forEach(line=>gsap.fromTo(line,{yPercent:112},{yPercent:0,duration:MOTION.duration.heading,ease:EASE.curtain,scrollTrigger:{trigger:line.closest('h2'),start:'top 88%',once:true}}));
       gsap.utils.toArray('.line-reveal').forEach(el=>gsap.fromTo(el,{yPercent:105},{yPercent:0,duration:MOTION.duration.heading,ease:EASE.curtain,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
       gsap.utils.toArray('.about-photo-frame img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
-      if(!desktopGallery)gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.05,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 88%',once:true}}));
+      if(!desktopGallery)gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img,start:'top 88%',once:true}}));
       gsap.utils.toArray('.image-wipe img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
-      gsap.utils.toArray('.rule-draw').forEach(rule=>gsap.fromTo(rule,{scaleX:0},{scaleX:1,duration:1.15,ease:'power2.inOut',scrollTrigger:{trigger:rule,start:'top 90%',once:true}}));
+      gsap.utils.toArray('.rule-draw').forEach(rule=>gsap.fromTo(rule,{scaleX:0},{scaleX:1,duration:MOTION.duration.ruleDraw,ease:EASE.inOut,scrollTrigger:{trigger:rule,start:'top 90%',once:true}}));
     });
     return()=>ctx.revert();
   },[]);
@@ -361,7 +369,7 @@ function SmoothScroll() {
     import('lenis').then(({default:Lenis})=>{
       if(!active)return;
       lenis=new Lenis({
-        duration:1.12,
+        duration:MOTION.duration.scroll,
         smoothWheel:true,
         wheelMultiplier:.9,
         touchMultiplier:1.05,
@@ -387,9 +395,21 @@ function SmoothScroll() {
   return null;
 }
 
+function PageProgress() {
+  const bar=useRef(null);
+  useEffect(()=>{
+    let frame=0;
+    const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const root=document.documentElement;const max=Math.max(1,root.scrollHeight-window.innerHeight);const progress=Math.min(1,Math.max(0,window.scrollY/max));if(bar.current)bar.current.style.transform='scaleX('+progress+')';});};
+    window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
+    return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update);};
+  },[]);
+  return <div className="page-progress" aria-hidden="true"><i ref={bar}/></div>;
+}
+
 export default function App() {
   const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}}),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
   const complete=useCallback(()=>{try{sessionStorage.setItem('ambkeshwar-intro-seen','1');}catch{}setLoaded(true);},[]);
+  useEffect(()=>{const root=document.documentElement;root.style.setProperty('--motion-fast',(MOTION.duration.quick*1000)+'ms');root.style.setProperty('--motion-base',(MOTION.duration.base*1000)+'ms');root.style.setProperty('--motion-long',(MOTION.duration.long*1000)+'ms');root.style.setProperty('--ease-editorial',EASE.css);},[]);
   useEffect(()=>{
     const query=window.matchMedia('(max-width: 760px)');
     const update=()=>setIsSmall(query.matches);
@@ -399,7 +419,7 @@ export default function App() {
   return <div className="site-root">
     {!loaded&&<Preloader onComplete={complete}/>}
     <SmoothScroll/><MotionOrchestrator/><MagneticButtons/>
-    <div className="film-grain" aria-hidden="true"/><Cursor/><Header/>
+    <div className="film-grain" aria-hidden="true"/><PageProgress/><Cursor/><Header/>
     <main><Hero isSmall={isSmall} isReady={loaded}/><ProofStrip/><Marquee/><Work/><Services/><Process/><Experience/><ReviewAndFaq/><About/><Contact/></main>
     <a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Request a free profile review on WhatsApp"><MessageCircle size={20}/><span>LET'S TALK</span></a>
     <Footer/>
