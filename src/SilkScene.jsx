@@ -4,6 +4,7 @@ import * as THREE from 'three';
 const vertexShader = [
   'uniform float uTime;',
   'uniform vec2 uPointer;',
+  'uniform float uSpeed;',
   'varying vec2 vUv;',
   'varying float vHeight;',
   'varying vec3 vWorld;',
@@ -15,7 +16,7 @@ const vertexShader = [
   '  float c = sin((uv.x + uv.y * 0.72) * 18.0 + uTime * 0.12);',
   '  float cursor = exp(-distance(uv, uPointer) * 5.2);',
   '  float fold = a * 0.115 + b * 0.10 + c * 0.035;',
-  '  fold += sin((uv.x * 4.2 - uv.y * 3.0) + uTime * 0.28) * cursor * 0.13;',
+  '  fold += sin((uv.x * 4.2 - uv.y * 3.0) + uTime * 0.28) * cursor * (0.09 + uSpeed * 0.12);',
   '  p.z += fold;',
   '  p.y += sin(uv.x * 5.0 + uTime * 0.12) * 0.09;',
   '  p.x += cos(uv.y * 5.8 - uTime * 0.10) * 0.045;',
@@ -58,32 +59,54 @@ const fragmentShader = [
 
 export default function SilkScene() {
   const host = useRef(null);
+
   useEffect(() => {
     const root = host.current;
-    if (!root || window.matchMedia('(max-width: 760px)').matches) return;
+    if (!root) return;
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(33, 1, .1, 40);
     camera.position.set(0, .05, 5.8);
+
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: false,
+        powerPreference: 'low-power',
+        failIfMajorPerformanceCaveat: true
+      });
     } catch {
       root.classList.add('silk-scene-fallback');
-      return;
+      return undefined;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(root.clientWidth || 1, root.clientHeight || 1, false);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     root.appendChild(renderer.domElement);
-    const geometry = new THREE.PlaneGeometry(6.4, 4.45, 190, 145);
-    const uniforms = { uTime: { value: 0 }, uPointer: { value: new THREE.Vector2(.5, .5) } };
-    const material = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+
+    const geometry = new THREE.PlaneGeometry(6.4, 4.45, 150, 112);
+    const uniforms = {
+      uTime: { value: 0 },
+      uPointer: { value: new THREE.Vector2(.5, .5) },
+      uSpeed: { value: 0 }
+    };
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader,
+      fragmentShader,
+      transparent: true,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
     const silk = new THREE.Mesh(geometry, material);
     silk.rotation.set(-.20, -.14, -.06);
     silk.position.set(.05, -.03, 0);
     scene.add(silk);
+
     scene.add(new THREE.AmbientLight(0xffffff, .5));
     const goldLight = new THREE.PointLight(0xd4b176, 5, 14);
     goldLight.position.set(2.8, 2.2, 3.2);
@@ -91,34 +114,103 @@ export default function SilkScene() {
     const softLight = new THREE.PointLight(0xf0dfbe, 2.6, 12);
     softLight.position.set(-3, -1.8, 2.4);
     scene.add(softLight);
-    let tx=.5, ty=.5, raf=0;
-    const move=e=>{
-      const rect=root.getBoundingClientRect();
-      tx=THREE.MathUtils.clamp((e.clientX-rect.left)/rect.width,0,1);
-      ty=THREE.MathUtils.clamp(1-(e.clientY-rect.top)/rect.height,0,1);
+
+    let pointerX = .5;
+    let pointerY = .5;
+    let targetSpeed = 0;
+    let previousPointerX = .5;
+    let previousPointerY = .5;
+    let previousPointerAt = 0;
+    let elapsed = 0;
+    let previousFrameAt = 0;
+    let frame = 0;
+    let inView = false;
+    let disposed = false;
+
+    const resize = () => {
+      if (disposed) return;
+      const width = Math.max(1, root.clientWidth);
+      const height = Math.max(1, root.clientHeight);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
     };
-    const resize=()=>{
-      const w=root.clientWidth||1,h=root.clientHeight||1;
-      camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+
+    const onPointerMove = event => {
+      const rect = root.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerX = THREE.MathUtils.clamp((event.clientX - rect.left) / rect.width, 0, 1);
+      pointerY = THREE.MathUtils.clamp(1 - (event.clientY - rect.top) / rect.height, 0, 1);
+      const now = performance.now();
+      if (previousPointerAt) {
+        const distance = Math.hypot(pointerX - previousPointerX, pointerY - previousPointerY);
+        const seconds = Math.max((now - previousPointerAt) / 1000, .016);
+        targetSpeed = THREE.MathUtils.clamp(distance / seconds * .12, 0, 1);
+      }
+      previousPointerX = pointerX;
+      previousPointerY = pointerY;
+      previousPointerAt = now;
     };
-    const observer=new ResizeObserver(resize);
-    observer.observe(root);
-    window.addEventListener('pointermove',move,{passive:true});
-    const clock=new THREE.Clock();
-    const render=()=>{
-      const elapsed=clock.getElapsedTime();
-      uniforms.uTime.value=reduced?0:elapsed;
-      uniforms.uPointer.value.x+=(tx-uniforms.uPointer.value.x)*.035;
-      uniforms.uPointer.value.y+=(ty-uniforms.uPointer.value.y)*.035;
-      silk.rotation.z=Math.sin(elapsed*.11)*.035;
-      renderer.render(scene,camera);
-      if(!reduced)raf=requestAnimationFrame(render);
+
+    const renderFrame = now => {
+      if (disposed || !inView || document.visibilityState === 'hidden') {
+        frame = 0;
+        return;
+      }
+      const delta = previousFrameAt ? Math.min((now - previousFrameAt) / 1000, .05) : 0;
+      previousFrameAt = now;
+      elapsed += delta;
+      uniforms.uTime.value = reduced ? 0 : elapsed;
+      uniforms.uPointer.value.x += (pointerX - uniforms.uPointer.value.x) * .055;
+      uniforms.uPointer.value.y += (pointerY - uniforms.uPointer.value.y) * .055;
+      uniforms.uSpeed.value += (targetSpeed - uniforms.uSpeed.value) * .12;
+      targetSpeed *= .91;
+      silk.rotation.z = reduced ? 0 : Math.sin(elapsed * .11) * .035;
+      renderer.render(scene, camera);
+      if (!reduced) frame = requestAnimationFrame(renderFrame);
+      else frame = 0;
     };
-    render();
-    return ()=>{
-      cancelAnimationFrame(raf);observer.disconnect();window.removeEventListener('pointermove',move);
-      geometry.dispose();material.dispose();renderer.dispose();renderer.domElement.remove();
+
+    const updateActivity = () => {
+      const shouldRun = inView && document.visibilityState !== 'hidden' && !disposed;
+      if (shouldRun && frame === 0) {
+        previousFrameAt = 0;
+        if (reduced) renderFrame(performance.now());
+        else frame = requestAnimationFrame(renderFrame);
+      } else if (!shouldRun && frame !== 0) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        previousFrameAt = 0;
+      }
     };
-  },[]);
-  return <div className="silk-scene" ref={host} role="img" aria-label="Liquid silk surface in champagne gold, reacting to pointer movement"/>;
+
+    const visibilityObserver = new IntersectionObserver(entries => {
+      inView = Boolean(entries[0]?.isIntersecting);
+      updateActivity();
+    }, { root: null, rootMargin: '120px 0px', threshold: 0.01 });
+    const resizeObserver = new ResizeObserver(resize);
+
+    visibilityObserver.observe(root);
+    resizeObserver.observe(root);
+    document.addEventListener('visibilitychange', updateActivity);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    resize();
+
+    return () => {
+      disposed = true;
+      if (frame) cancelAnimationFrame(frame);
+      visibilityObserver.disconnect();
+      resizeObserver.disconnect();
+      document.removeEventListener('visibilitychange', updateActivity);
+      window.removeEventListener('pointermove', onPointerMove);
+      geometry.dispose();
+      material.dispose();
+      scene.clear();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
+    };
+  }, []);
+
+  return <div className="silk-scene" ref={host} role="img" aria-label="Champagne gold silk surface with soft moving folds"/>;
 }
