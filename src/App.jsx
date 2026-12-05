@@ -356,7 +356,7 @@ function Contact() {
 
 function Footer() {
   return <footer className="site-footer section-shell"><div className="footer-main"><BrandMark/><p>Thoughtful digital marketing<br/>for businesses worth noticing.</p>
-    <div className="footer-socials"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a><a href= target="_blank" rel="noreferrer"><Instagram size={13}/> HER VOICE <ArrowUpRight size={12}/></a></div>
+    <div className="footer-socials"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a></div>
     <a className="back-top" href="#top">BACK TO TOP <ArrowUp size={14}/></a>
   </div><div className="footer-legal"><span>© 2026 AMBKESHWAR GUPTA</span><span>BUILT WITH CARE IN MADHYA PRADESH, INDIA</span><span>AMBKESHWAR DIGITAL</span></div></footer>;
 }
