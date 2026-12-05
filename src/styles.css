@@ -150,3 +150,41 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 
 .menu-overlay{overflow-y:auto;overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){.silk-scene{display:block}}
+
+/* Small text on the existing cream surfaces uses a darker gold so it remains readable. */
+.process-section .section-kicker span:first-child,
+.process-number,
+.process-mark,
+.contact-section .section-kicker span:first-child,
+.contact-method>span,
+.contact-form label,
+.form-note,
+.contact-bottomline i{color:#785523}
+.contact-title>span:first-child,
+.contact-bottomline,
+.form-note{color:#6d655a}
+@media(max-width:600px){
+  .hero-description{font-size:clamp(12px,3.4vw,14px)}
+  .case-copy p,
+  .service-main p,
+  .process-row p,
+  .experience-row p,
+  .about-copy>p:not(.about-lead),
+  .contact-direct>p,
+  .contact-form input,
+  .contact-form textarea,
+  .faq-item p{font-size:clamp(11px,3vw,13px)}
+  .section-kicker,
+  .proof-heading,
+  .proof-item>span,
+  .case-topline,
+  .case-city,
+  .case-image-caption,
+  .case-footline,
+  .services-footnote,
+  .experience-kind,
+  .contact-title>span:first-child,
+  .contact-form label,
+  .contact-bottomline,
+  .form-note{font-size:max(8px,1em)}
+}
