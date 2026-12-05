@@ -14,7 +14,7 @@ export default defineConfig({
           if (id.includes('/node_modules/gsap/')) return 'gsap-vendor';
           if (id.includes('/node_modules/motion/')) return 'motion-vendor';
           if (id.includes('/node_modules/lucide-react/')) return 'icons-vendor';
-          if (/node_modules\\/(react|react-dom|scheduler)\\//.test(id)) return 'react-vendor';
+          if (id.includes('/node_modules/react/') || id.includes('/node_modules/react-dom/') || id.includes('/node_modules/scheduler/')) return 'react-vendor';
 
           return undefined;
         }
