@@ -188,3 +188,12 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
   .contact-bottomline,
   .form-note{font-size:max(8px,1em)}
 }
+
+.process-section{position:relative;isolation:isolate}
+.process-curtain{position:absolute;z-index:8;top:0;bottom:0;width:50%;background:#0B0A09;pointer-events:none;transform:scaleX(0)}
+.process-curtain-left{left:0;transform-origin:left center}
+.process-curtain-right{right:0;transform-origin:right center}
+.about-photo-frame{isolation:isolate}
+.about-light-pass{position:absolute;z-index:2;inset:-5% -20%;pointer-events:none;opacity:0;background:linear-gradient(103deg,transparent 38%,rgba(255,247,227,.06) 45%,rgba(255,247,227,.72) 50%,rgba(198,161,91,.24) 53%,transparent 62%);mix-blend-mode:screen;transform:translateX(-125%)}
+@media(max-width:899px){.process-curtain{display:none}}
+@media(prefers-reduced-motion:reduce){.about-light-pass{display:none}.process-curtain{display:none}}
