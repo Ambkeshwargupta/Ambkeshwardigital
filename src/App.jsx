@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 import { AnimatePresence, motion } from 'motion/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight, Instagram, Linkedin, Menu, MessageCircle, Plus, X } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight, Github, Instagram, Linkedin, Menu, MessageCircle, Plus, X } from 'lucide-react';
 import { MOTION, EASE } from './motion.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -358,7 +358,12 @@ function Contact() {
 
 function Footer() {
   return <footer className="site-footer section-shell"><div className="footer-main"><BrandMark/><p>Thoughtful digital marketing<br/>for businesses worth noticing.</p>
-    <div className="footer-socials"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a></div>
+    <nav className="footer-socials" aria-label="Social profiles">
+      <a href="https://x.com/ambkeshwargupta" target="_blank" rel="noreferrer" aria-label="Ambkeshwar Gupta on X"><span className="social-x-mark" aria-hidden="true">𝕏</span><span>X</span><ArrowUpRight size={12}/></a>
+      <a href="https://github.com/ambkeshwargupta" target="_blank" rel="noreferrer" aria-label="Ambkeshwar Gupta on GitHub"><Github size={13}/> GITHUB <ArrowUpRight size={12}/></a>
+      <a href="https://www.instagram.com/ambkeshwargupta/" target="_blank" rel="noreferrer" aria-label="Ambkeshwar Gupta on Instagram"><Instagram size={13}/> INSTAGRAM <ArrowUpRight size={12}/></a>
+      <a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer" aria-label="Ambkeshwar Gupta on LinkedIn"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a>
+    </nav>
     <a className="back-top" href="#top">BACK TO TOP <ArrowUp size={14}/></a>
   </div><div className="footer-legal"><span>© 2026 AMBKESHWAR GUPTA</span><span>BUILT WITH CARE IN MADHYA PRADESH, INDIA</span><span>AMBKESHWAR DIGITAL</span></div></footer>;
 }
