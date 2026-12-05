@@ -53,6 +53,7 @@ try {
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     const errors = [];
+    console.log('QA viewport start:', width);
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(baseURL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
@@ -84,8 +85,9 @@ try {
     assert.deepEqual(layout.missingImages, [], width + 'px has a missing eager image');
     assert.deepEqual(errors, [], width + 'px JavaScript errors: ' + errors.join('; '));
 
-    await page.screenshot({ path: outputDirectory + '/viewport-' + width + '.png', fullPage: true });
+    await page.screenshot({ path: outputDirectory + '/viewport-' + width + '.png', fullPage: false, animations: 'disabled' });
     results.viewports.push({ width, ...layout, pageErrors: errors });
+    console.log('QA viewport passed:', width, JSON.stringify(layout));
     await context.close();
   }
 
@@ -94,6 +96,7 @@ try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
+    console.log('QA keyboard navigation start');
     await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
     await page.locator('.menu-button').focus();
@@ -109,6 +112,7 @@ try {
     const focusReturned = await page.evaluate(() => document.activeElement?.classList?.contains('menu-button') ?? false);
     assert.ok(focusedInside && wrappedFocusInside && focusReturned, 'Keyboard menu focus management failed');
     results.keyboard = { focusedInside, wrappedFocusInside, focusReturned };
+    console.log('QA keyboard navigation passed');
     await context.close();
   }
 
@@ -117,6 +121,7 @@ try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
+    console.log('QA case dialog start');
     await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
     const firstCase = page.locator('.case-panel-trigger').first();
@@ -135,11 +140,13 @@ try {
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'detached', timeout: 3000 });
     results.keyboard.caseDialog = dialogState;
+    console.log('QA case dialog passed:', JSON.stringify(dialogState));
     await context.close();
   }
 
   // Reduced-motion mode: ensure preference is respected and the CSS silk fallback is static.
   {
+    console.log('QA reduced motion start');
     const context = await browser.newContext({
       viewport: { width: 1280, height: 900 },
       reducedMotion: 'reduce'
@@ -156,11 +163,13 @@ try {
     assert.ok(reduced.preference, 'Reduced motion preference did not reach the page');
     assert.ok(reduced.goldSweepDuration === '1e-05s' || reduced.goldSweepDuration === '0.00001s' || reduced.goldSweepDuration === '0s', 'Gold sweep is still animated in reduced-motion mode: ' + reduced.goldSweepDuration);
     results.reducedMotion = reduced;
+    console.log('QA reduced motion passed:', JSON.stringify(reduced));
     await context.close();
   }
 
   // No-WebGL mode: force context creation to fail and verify that the designed fallback appears.
   {
+    console.log('QA no-WebGL start');
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await context.addInitScript(() => {
       const original = HTMLCanvasElement.prototype.getContext;
@@ -176,11 +185,13 @@ try {
     await page.waitForFunction(() => document.querySelector('.silk-scene')?.classList.contains('silk-scene-fallback'), null, { timeout: 10000 });
     results.noWebGL = { fallbackVisible: await page.locator('.silk-scene.silk-scene-fallback').count() === 1 };
     assert.ok(results.noWebGL.fallbackVisible, 'No-WebGL visual fallback was not activated');
+    console.log('QA no-WebGL passed');
     await context.close();
   }
 
   // Throttled mobile 4G: capture lab LCP and CLS observations. These are lab readings, not field CWV.
   {
+    console.log('QA throttled 4G start');
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       deviceScaleFactor: 2,
@@ -226,6 +237,7 @@ try {
       longestObservedEventMs: Math.round(vitals.longestEvent)
     };
     await context.close();
+    console.log('QA throttled 4G passed:', JSON.stringify(results.slow4G));
   }
 
   await writeFile(outputDirectory + '/qa-results.json', JSON.stringify(results, null, 2));
