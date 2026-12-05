@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/prepare-media.mjs && vite build",
-    "preview": "vite preview"
+    "build": "node scripts/prepare-media.mjs && node scripts/generate-og-image.mjs && vite build",
+    "preview": "vite preview",
+    "test:browser": "node scripts/qa-browser.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
@@ -19,5 +20,8 @@
     "three": "^0.182.0",
     "vite": "^6.0.7"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "playwright": "^1.65.2"
+  }
 }

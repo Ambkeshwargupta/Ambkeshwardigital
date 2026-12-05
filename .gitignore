@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+artifacts/qa/
+playwright-report/
+test-results/

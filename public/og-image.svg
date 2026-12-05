@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="74%" cy="48%" r="62%"><stop offset="0" stop-color="#73572f" stop-opacity=".42"/><stop offset=".5" stop-color="#2b2115" stop-opacity=".32"/><stop offset="1" stop-color="#0B0A09" stop-opacity="0"/></radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e5129" stop-opacity="0"/><stop offset=".38" stop-color="#c6a15b" stop-opacity=".48"/><stop offset=".52" stop-color="#f2ebe0" stop-opacity=".76"/><stop offset=".68" stop-color="#9c7440" stop-opacity=".26"/><stop offset="1" stop-color="#0b0a09" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0A09"/><rect width="1200" height="630" fill="url(#glow)"/>
+  <path d="M650 80 C820 8 1010 115 1080 260 S960 490 760 572 C895 445 895 343 790 263 S640 154 650 80Z" fill="url(#silk)" opacity=".82"/>
+  <path d="M630 100 C790 40 930 140 1000 270 S900 455 710 550" fill="none" stroke="#c6a15b" stroke-opacity=".3" stroke-width="2"/>
+  <g fill="none" stroke="#C6A15B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M82 90 L124 18 L166 90 M100 58 H148"/><path d="M226 39 C217 23 203 18 187 20 C162 22 148 40 148 61 C148 83 164 98 187 98 C202 98 214 92 222 82 V62 H193"/></g>
+  <text x="82" y="220" fill="#C6A15B" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">AMBKESHWAR DIGITAL</text>
+  <text x="78" y="355" fill="#F2EBE0" font-family="Georgia,serif" font-size="82" letter-spacing="-2">I make local brands</text>
+  <text x="78" y="445" fill="#F2EBE0" font-family="Georgia,serif" font-size="82" letter-spacing="-2">impossible to</text>
+  <text x="78" y="535" fill="#C6A15B" font-family="Georgia,serif" font-size="92" font-style="italic" letter-spacing="-2">scroll past.</text>
+  <text x="84" y="592" fill="#9C9487" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">DIGITAL MARKETING / REWA, INDIA</text>
+</svg>

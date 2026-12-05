@@ -1,23 +1,41 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const mediaDirectory = resolve(root, 'public', 'media');
 const assets = [
-  ['ambkeshwar-portrait.jpg.b64', 'ambkeshwar-portrait.jpg'],
-  ['dheeraj-jewellers.jpg.b64', 'dheeraj-jewellers.jpg'],
-  ['priya-makeover.jpg.b64', 'priya-makeover.jpg'],
-  ['rama-cloth-store.jpg.b64', 'rama-cloth-store.jpg'],
-  ['vk-jewellers.jpg.b64', 'vk-jewellers.jpg']
+  'ambkeshwar-portrait.jpg',
+  'dheeraj-jewellers.jpg',
+  'priya-makeover.jpg',
+  'rama-cloth-store.jpg',
+  'vk-jewellers.jpg'
 ];
+const widths = [360, 640];
 
-for (const [source, target] of assets) {
-  const encoded = (await readFile(resolve(root, 'media-source', source), 'utf8')).trim();
-  if (!/^[A-Za-z0-9+/=]+$/.test(encoded)) throw new Error('Invalid encoded media source: ' + source);
-  const bytes = Buffer.from(encoded, 'base64');
-  if (bytes.length < 1000 || bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new Error('Media validation failed for ' + source);
-  const destination = resolve(root, 'public', 'media', target);
-  await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, bytes);
-  console.log('Prepared ' + target + ' (' + bytes.length + ' bytes)');
+await mkdir(mediaDirectory, { recursive: true });
+
+for (const filename of assets) {
+  const source = resolve(mediaDirectory, filename);
+  const metadata = await sharp(source, { failOn: 'error' }).metadata();
+  if (!metadata.width || !metadata.height || !['jpeg', 'jpg'].includes(metadata.format)) {
+    throw new Error('Expected a valid JPEG source image: ' + filename);
+  }
+
+  const extension = filename.lastIndexOf('.');
+  const stem = filename.slice(0, extension);
+
+  for (const width of widths) {
+    const resized = sharp(source, { failOn: 'error' })
+      .rotate()
+      .resize({ width, withoutEnlargement: false, fit: 'inside' });
+
+    const webpPath = resolve(mediaDirectory, stem + '-' + width + '.webp');
+    const avifPath = resolve(mediaDirectory, stem + '-' + width + '.avif');
+
+    await resized.clone().webp({ quality: 80, effort: 4 }).toFile(webpPath);
+    await resized.clone().avif({ quality: 52, effort: 4 }).toFile(avifPath);
+    console.log('Optimized ' + filename + ' at ' + width + 'px');
+  }
 }

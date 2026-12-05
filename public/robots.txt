@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ambkeshwargupta.github.io/Ambkeshwardigital/sitemap.xml
