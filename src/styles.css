@@ -147,3 +147,6 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .process-row:hover:before,.process-row:focus-within:before{opacity:1;background:#c6a15b}
 @media(max-width:899px){.process-list:before{left:20px}.process-row:before{left:16px}}
 @media(prefers-reduced-motion:reduce){.process-list:before{transform:scaleY(1)}}
+
+.menu-overlay{overflow-y:auto;overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){.silk-scene{display:block}}
