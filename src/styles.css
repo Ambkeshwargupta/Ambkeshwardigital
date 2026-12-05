@@ -197,3 +197,46 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .about-light-pass{position:absolute;z-index:2;inset:-5% -20%;pointer-events:none;opacity:0;background:linear-gradient(103deg,transparent 38%,rgba(255,247,227,.06) 45%,rgba(255,247,227,.72) 50%,rgba(198,161,91,.24) 53%,transparent 62%);mix-blend-mode:screen;transform:translateX(-125%)}
 @media(max-width:899px){.process-curtain{display:none}}
 @media(prefers-reduced-motion:reduce){.about-light-pass{display:none}.process-curtain{display:none}}
+
+/* Raise micro-labels from the legacy 5–7px range to a readable editorial minimum. */
+.section-kicker,
+.hero-topline,
+.hero-footline,
+.hero-vertical,
+.silk-caption,
+.silk-side-note,
+.proof-heading,
+.gallery-caption,
+.gallery-bottom,
+.case-topline,
+.case-city,
+.case-image-caption,
+.case-footline,
+.services-footnote,
+.service-number,
+.process-number,
+.process-mark,
+.experience-kind,
+.about-photo-caption,
+.about-photo-index,
+.contact-title>span:first-child,
+.contact-method>span,
+.contact-form label,
+.form-note,
+.contact-bottomline,
+.footer-socials a,
+.back-top,
+.footer-legal,
+.case-dialog-head>span,
+.case-dialog-image>span,
+.case-dialog-foot,
+.case-dialog-foot button{font-size:8px}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{color:#6d655a}
+.case-panel:nth-child(2) .case-topline,
+.case-panel:nth-child(2) .case-city,
+.case-panel:nth-child(2) .case-image-caption,
+.case-panel:nth-child(2) .case-footline,
+.case-panel:nth-child(2) .case-open,
+.case-panel:nth-child(2) .case-copy p,
+.case-panel:nth-child(2) .case-index-arrow{color:#62584c}
