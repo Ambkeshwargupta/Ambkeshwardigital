@@ -1,230 +1,339 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Check, Command,
-  Github, Instagram, Layers3, Menu, MoveUpRight, Play, Sparkles, X,
-  Zap, Code2, Palette, Video, Globe2, Plus, Orbit
-} from 'lucide-react';
-import SignalScene from './SignalScene.jsx';
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight, Instagram, Linkedin, Menu, Plus, X } from 'lucide-react';
 
-const projects = [
-  {
-    id: '01', name: 'OfferShield', category: 'TRUST / AI PRODUCT',
-    description: 'A verification layer for the opportunities shaping early careers. Helping students look beyond a polished offer letter.',
-    tags: ['AI', 'Verification', 'Product design'], link: 'https://github.com/Ambkeshwargupta/OfferShield',
-    theme: 'shield', note: 'BUILT TO QUESTION THE UNQUESTIONED.'
-  },
-  {
-    id: '02', name: 'OmniMedia', category: 'CREATIVE AI / PLATFORM',
-    description: 'An AI-powered creative playground bringing multiple content tools into one expressive workflow.',
-    tags: ['Generative AI', 'Creative tools', 'Platform'], link: 'https://omnimedia.allcognix.com/',
-    theme: 'omni', note: 'ONE SPACE. MANY WAYS TO CREATE.'
-  },
-  {
-    id: '03', name: 'FasalSathi AI', category: 'AGRI-TECH / INTELLIGENCE',
-    description: 'Crop disease intelligence and weather-aware insights, designed to turn complex signals into useful decisions for the field.',
-    tags: ['AI', 'Agriculture', 'SIH 2026'], link: 'https://newcoder355.github.io/fasal-sathi-/#language',
-    theme: 'fasal', note: 'TECHNOLOGY WITH ITS FEET ON THE GROUND.'
-  },
-  {
-    id: '04', name: 'PackWise AI', category: 'SUSTAINABILITY / SIH',
-    description: 'A smarter approach to food-packaging recommendations, connecting practical needs with more thoughtful material choices.',
-    tags: ['AI', 'Packaging', 'SIH 2026'], link: 'https://github.com/Ambkeshwargupta',
-    theme: 'pack', note: 'A BETTER QUESTION FOR EVERY PACKAGE.'
-  }
+gsap.registerPlugin(ScrollTrigger);
+const SilkScene = lazy(() => import('./SilkScene.jsx'));
+const media = file => import.meta.env.BASE_URL + 'media/' + file;
+const whatsapp = 'https://wa.me/918109669064?text=Hi%20Ambkeshwar%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+
+const cases = [
+  {id:'01',name:'Dheeraj Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'dheeraj-jewellers.jpg',alt:'Archived Instagram profile screenshot for Dheeraj Jewellers Rewa',instagram:'https://www.instagram.com/dheerajjewellersrewa/',intro:'Making a local jeweller easier to discover — and easier to trust.',problem:'The business needed a more consistent social presence that could answer everyday jewellery questions, show the work clearly and stay visible to local buyers.',work:['Gold and silver rate-led posts to give people a reason to return.','Educational reels that make product knowledge easier to understand.','Product showcases built around detail, trust and local relevance.'],result:'[ADD VERIFIED BUSINESS RESULT / REPORTING PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. Current reach, enquiries and sales are not claimed here.'},
+  {id:'02',name:'Priya Makeover',kind:'BEAUTY / JAWA',city:'JAWA, MADHYA PRADESH',image:'priya-makeover.jpg',alt:'Archived Instagram profile screenshot for Priya Makeover Jawa',instagram:'https://www.instagram.com/priya_makerover_jawa/',intro:'Turning makeup work into a visible, recognisable beauty brand.',problem:'A skilled makeup artist needed to communicate her bridal work, build authority as an educator and give potential clients a clearer view of the studio.',work:['Bridal transformation reels and finished-look showcases.','Mehendi and occasion-led content with a strong visual point of view.','YouTube cross-posting to give useful content another route to discovery.'],result:'[ADD VERIFIED ENQUIRY / BOOKING RESULT AND PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. Current follower counts and bookings are intentionally not stated.'},
+  {id:'03',name:'Rama Cloth Store',kind:'FASHION / RETAIL',city:'JAWA, MADHYA PRADESH',image:'rama-cloth-store.jpg',alt:'Archived Instagram profile screenshot for Rama Cloth Store Jawa',instagram:'https://www.instagram.com/rama_cloth_store_jawa/',intro:'Giving a neighbourhood clothing store a stronger digital shop window.',problem:'The store had limited online visibility in a competitive local market. Product variety and in-store appeal needed to translate into content that people could act on.',work:['Saree and collection reels shaped around what customers want to see.','Price-reveal formats that make product discovery direct.','Walk-in calls to action that connect the feed with the physical store.'],result:'[ADD VERIFIED STORE VISIT / INQUIRY RESULT AND PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. No unverified sales or footfall figures are published.'},
+  {id:'04',name:'VK Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'vk-jewellers.jpg',alt:'Archived Instagram profile screenshot for VK Jewellers Rewa',instagram:'https://www.instagram.com/vkjewellersrewa/',intro:'Making craftsmanship, customer confidence and product knowledge visible.',problem:'A premium jeweller needed to communicate trust and product expertise in a category where customers look for clarity before they enquire.',work:['Customer-review highlights to make social proof easier to find.','Product showcase reels focused on diamond, gold and gemstone details.','Education-led posts that give customers more context before a visit.'],result:'[ADD VERIFIED ENQUIRY / STORE-VISIT RESULT AND PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. Current audience metrics are not inferred from that screenshot.'}
 ];
 
-const disciplines = [
-  { n: '01', icon: Code2, title: 'Build the thing.', text: 'AI products, prototypes, interfaces and experiments. From a rough question to something people can actually use.', label: 'PRODUCT / TECHNOLOGY' },
-  { n: '02', icon: Video, title: 'Make it move.', text: 'Video storytelling, content systems and creative direction designed to earn attention, not interrupt it.', label: 'STORY / CONTENT' },
-  { n: '03', icon: Palette, title: 'Make it matter.', text: 'Digital strategy, brand thinking and community-led growth with people at the centre.', label: 'GROWTH / COMMUNITY' }
+const services = [
+  {n:'01',title:'Social media strategy',detail:'A clear point of view, a useful content rhythm and a page that gives people a reason to stay.',image:'dheeraj-jewellers.jpg',alt:'Jewellery business Instagram profile'},
+  {n:'02',title:'Content & short-form video',detail:'Reels, product stories and edits shaped for how people actually watch and discover.',image:'priya-makeover.jpg',alt:'Beauty business Instagram profile'},
+  {n:'03',title:'Brand presence & design',detail:'A more recognisable visual language across posts, campaigns and everyday touchpoints.',image:'rama-cloth-store.jpg',alt:'Clothing store Instagram profile'},
+  {n:'04',title:'Campaigns & organic growth',detail:'Practical campaigns, sharper calls to action and learning from what the audience does.',image:'vk-jewellers.jpg',alt:'Jewellery brand Instagram profile'}
+];
+const steps = [
+  ['01','Listen','Understand the business, customers, offer and local context before making anything.'],
+  ['02','Position','Find the message, content themes and visual direction worth repeating.'],
+  ['03','Create','Produce the content, publish with intent and make the next action clear.'],
+  ['04','Learn','Review the response, keep what works and improve what does not.']
 ];
 
-const collaborators = ['Afthonia Lab', 'Xportlane', 'Evepaper', 'Schola Classes', 'iLearnings', 'Mentor Sir'];
-
-function Cursor() {
-  const ring = useRef(null);
-  const dot = useRef(null);
-  const label = useRef(null);
+function Preloader({onComplete}) {
+  const node = useRef(null);
   useEffect(() => {
-    const fine = window.matchMedia('(pointer:fine)').matches;
-    if (!fine) return;
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
-    const move = e => { x = e.clientX; y = e.clientY; };
-    const over = e => {
-      const target = e.target.closest('a,button,[data-cursor]');
-      if (target && ring.current) {
-        ring.current.classList.add('is-active');
-        if (label.current) label.current.textContent = target.dataset.cursor || (target.tagName === 'BUTTON' ? 'CLICK' : 'OPEN');
-      }
-    };
-    const out = e => {
-      if (e.target.closest('a,button,[data-cursor]') && !e.relatedTarget?.closest('a,button,[data-cursor]')) {
-        ring.current?.classList.remove('is-active');
-      }
-    };
-    const tick = () => {
-      rx += (x - rx) * .17; ry += (y - ry) * .17;
-      if (ring.current) ring.current.style.transform = 'translate3d(' + (rx - 23) + 'px,' + (ry - 23) + 'px,0)';
-      if (dot.current) dot.current.style.transform = 'translate3d(' + (x - 3) + 'px,' + (y - 3) + 'px,0)';
-      raf = requestAnimationFrame(tick);
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    document.addEventListener('pointerover', over);
-    document.addEventListener('pointerout', out);
-    tick();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', move);
-      document.removeEventListener('pointerover', over);
-      document.removeEventListener('pointerout', out);
-    };
-  }, []);
-  return <><div className="cursor-dot" ref={dot}/><div className="cursor-ring" ref={ring}><span ref={label}>OPEN</span></div></>;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const paths = node.current ? node.current.querySelectorAll('path') : [];
+    const tl = gsap.timeline({onComplete});
+    tl.fromTo(paths,{strokeDashoffset:230,opacity:.4},{strokeDashoffset:0,opacity:1,duration:reduced?.01:.62,stagger:reduced?0:.07,ease:'power2.inOut'})
+      .fromTo('.loader-caption',{autoAlpha:0,y:7},{autoAlpha:1,y:0,duration:reduced?.01:.22,ease:'power2.out'},'-=.12')
+      .to(node.current,{yPercent:-101,duration:reduced?.01:.43,ease:'power4.inOut'},'+=.12');
+    return () => tl.kill();
+  },[onComplete]);
+  return <div className="preloader" ref={node} role="status" aria-label="Loading Ambkeshwar Digital">
+    <svg className="loader-monogram" viewBox="0 0 190 112" aria-hidden="true"><path d="M12 91 L55 16 L98 91 M31 59 H79"/><path d="M172 38 C163 22 149 16 133 18 C108 20 94 38 94 59 C94 81 110 96 133 96 C148 96 160 90 168 80 V61 H139"/></svg>
+    <span className="loader-caption">AMBKESHWAR DIGITAL <i>—</i> REWA, INDIA</span>
+  </div>;
 }
 
-function Brand() {
-  return <a className="brand" href="#top" aria-label="Ambkeshwar Gupta, back to top">
-    <span className="brand-icon">A<span>✳</span></span>
-    <span className="brand-text">AMBKESHWAR<br/>GUPTA<span className="brand-dot">®</span></span>
-  </a>;
+function BrandMark() {
+  return <a className="brand-mark" href="#top" aria-label="Ambkeshwar Digital home"><span className="brand-monogram">AG</span><span className="brand-name">AMBKESHWAR<br/>DIGITAL</span></a>;
+}
+
+function MenuOverlay({onClose}) {
+  const links = [['01','Selected work','#work'],['02','What I do','#services'],['03','The process','#process'],['04','About','#about'],['05','Start a project','#contact']];
+  return <motion.div className="menu-overlay" initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:.65,ease:[.76,0,.24,1]}}>
+    <div className="menu-overlay-top"><BrandMark/><button onClick={onClose} aria-label="Close navigation"><X size={22}/></button></div>
+    <nav className="menu-overlay-links">{links.map(([n,label,href])=><a href={href} key={n} onClick={onClose}><small>{n}</small><span>{label}</span><ArrowUpRight/></a>)}</nav>
+    <div className="menu-overlay-foot"><span>AMBKESHWAR DIGITAL</span><span>STRATEGY / CONTENT / GROWTH</span></div>
+  </motion.div>;
 }
 
 function Header() {
-  const [open, setOpen] = useState(false);
-  const links = [['01', 'WORK', '#work'], ['02', 'PLAYGROUND', '#playground'], ['03', 'ABOUT', '#about'], ['04', 'CONTACT', '#contact']];
+  const [menu,setMenu] = useState(false);
+  useEffect(() => {
+    const key = e => {if(e.key==='Escape')setMenu(false);};
+    window.addEventListener('keydown',key);
+    document.body.classList.toggle('menu-open',menu);
+    return () => {window.removeEventListener('keydown',key);document.body.classList.remove('menu-open');};
+  },[menu]);
   return <header className="site-header">
-    <Brand/>
-    <nav className="nav-links">{links.map(([num, name, href]) => <a href={href} key={num}><small>{num}</small>{name}</a>)}</nav>
-    <div className="header-end"><span className="live-pill"><i/> OPEN TO GOOD IDEAS</span><button className="menu-toggle" onClick={() => setOpen(v => !v)} aria-label="Toggle menu">{open ? <X/> : <Menu/>}</button></div>
-    <AnimatePresence>{open && <motion.div className="mobile-nav" initial={{opacity:0,y:-12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}}>{links.map(([num,name,href]) => <a href={href} key={num} onClick={() => setOpen(false)}><small>{num}</small>{name}<ArrowUpRight/></a>)}</motion.div>}</AnimatePresence>
+    <BrandMark/>
+    <nav className="desktop-nav" aria-label="Main navigation"><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a></nav>
+    <div className="header-actions"><a className="header-contact" href="#contact">START A PROJECT <ArrowUpRight size={14}/></a><button className="menu-button" onClick={()=>setMenu(true)} aria-label="Open full-screen navigation"><span>MENU</span><i><span/><span/></i></button></div>
+    <AnimatePresence>{menu&&<MenuOverlay onClose={()=>setMenu(false)}/>}</AnimatePresence>
   </header>;
 }
 
-function Hero() {
-  const [typed, setTyped] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setTyped(true), 300); return () => clearTimeout(t); }, []);
+function Cursor() {
+  const ring=useRef(null),dot=useRef(null),text=useRef(null);
+  useEffect(()=>{
+    if(!window.matchMedia('(pointer:fine)').matches)return;
+    let x=-80,y=-80,rx=-80,ry=-80,raf=0;
+    const move=e=>{x=e.clientX;y=e.clientY;};
+    const over=e=>{const t=e.target.closest('a,button,[data-cursor]');if(!t)return;ring.current?.classList.add('is-active');if(text.current)text.current.textContent=t.dataset.cursor||'OPEN';};
+    const out=e=>{if(e.target.closest('a,button,[data-cursor]')&&!e.relatedTarget?.closest('a,button,[data-cursor]'))ring.current?.classList.remove('is-active');};
+    const tick=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;if(ring.current)ring.current.style.transform='translate3d('+(rx-22)+'px,'+(ry-22)+'px,0)';if(dot.current)dot.current.style.transform='translate3d('+(x-2.5)+'px,'+(y-2.5)+'px,0)';raf=requestAnimationFrame(tick);};
+    window.addEventListener('pointermove',move,{passive:true});document.addEventListener('pointerover',over);document.addEventListener('pointerout',out);tick();
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('pointermove',move);document.removeEventListener('pointerover',over);document.removeEventListener('pointerout',out);};
+  },[]);
+  return <><div className="cursor-dot" ref={dot}/><div className="cursor-ring" ref={ring}><span ref={text}>OPEN</span></div></>;
+}
+
+function Hero({isSmall}) {
+  const a=useRef(null),b=useRef(null),c=useRef(null),copy=useRef(null),actions=useRef(null);
+  useEffect(()=>{
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+    tl.fromTo([a.current,b.current,c.current],{yPercent:112,opacity:0},{yPercent:0,opacity:1,duration:reduced?.01:.9,stagger:reduced?0:.13})
+      .fromTo(copy.current,{y:24,opacity:0},{y:0,opacity:1,duration:reduced?.01:.7},'-.35')
+      .fromTo(actions.current,{y:15,opacity:0},{y:0,opacity:1,duration:reduced?.01:.55},'-.35');
+    return()=>tl.kill();
+  },[]);
   return <section className="hero" id="top">
-    <div className="hero-gridlines"/>
-    <div className="hero-kicker"><span>INDEPENDENT MIND / DIGITAL PLAYGROUND</span><span>REWA, INDIA <b>↗</b> WORLDWIDE</span></div>
-    <div className="hero-layout">
+    <div className="hero-topline"><span>AMBKESHWAR DIGITAL <b>—</b> DIGITAL MARKETING</span><span>REWA, MADHYA PRADESH <b>·</b> INDIA</span></div>
+    <div className="hero-main">
       <div className="hero-copy">
-        <motion.div className="hero-role" initial={{opacity:0,x:-20}} animate={{opacity:1,x:0}} transition={{delay:.25,duration:.7}}><span className="role-dash"/> CREATIVE TECHNOLOGIST · PRODUCT BUILDER</motion.div>
-        <h1 aria-label="Ideas don't sit still"><span className="hero-line" data-text="IDEAS">IDEAS</span><span className="hero-line hero-line-outline" data-text="DON'T">DON'T</span><span className="hero-line hero-line-last"><i>SIT</i> <b>STILL<span>✳</span></b></span></h1>
-        <motion.p className="hero-summary" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{delay:.8,duration:.7}}>I’m Ambkeshwar. I turn curiosity into <strong>products, stories and digital experiences</strong> — somewhere between technology, creativity and a very healthy disregard for “the usual way”.</motion.p>
-        <motion.div className="hero-ctas" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{delay:1,duration:.7}}>
-          <a className="cta-acid" href="#work">EXPLORE THE WORK <ArrowDownRight size={18}/></a>
-          <a className="cta-quiet" href="#about">GET TO KNOW ME <ArrowUpRight size={16}/></a>
-        </motion.div>
+        <div className="hero-eyebrow"><i/> STRATEGY / SOCIAL / STORYTELLING</div>
+        <h1><span className="hero-line"><span ref={a}>I make local brands</span></span><span className="hero-line"><span ref={b}>impossible to</span></span><span className="hero-line hero-line-last"><span ref={c}>scroll <em>past.</em></span></span></h1>
+        <p className="hero-description" ref={copy}>I help local businesses turn attention into action with <strong>clear strategy, thoughtful content and a stronger social presence.</strong></p>
+        <div className="hero-actions" ref={actions}><a className="button button-gold magnetic" data-magnetic href="#work">SEE THE WORK <ArrowDownRight size={17}/></a><a className="button button-text magnetic" data-magnetic href="#contact">START A PROJECT <ArrowUpRight size={16}/></a></div>
       </div>
-      <div className="hero-visual">
-        <div className="visual-cross cross-one">+</div><div className="visual-cross cross-two">+</div>
-        <div className="visual-stamp stamp-top">FIG 001 <i>—</i> FORM IN MOTION</div>
-        <SignalScene/>
-        <div className="visual-orbit-label orbit-left">THINK<br/>BEYOND.</div>
-        <div className="visual-orbit-label orbit-right">MAKE<br/>REAL.</div>
-        <div className="visual-caption"><span>AN INTERACTIVE STUDY</span><span>OF IDEAS TAKING SHAPE ↗</span></div>
+      <div className="hero-silk-wrap" aria-label="Abstract liquid silk artwork">
+        {!isSmall?<Suspense fallback={<div className="silk-fallback"/>}><SilkScene/></Suspense>:<div className="silk-mobile-fallback" aria-hidden="true"/>}
+        <div className="silk-caption"><span>FIG. 01</span><span>FORM / LIGHT / MOVEMENT</span></div><div className="silk-side-note">A MORE CONSIDERED KIND OF ATTENTION</div>
       </div>
     </div>
-    <div className="hero-footer"><span><i className="scroll-dot"/> SCROLL TO EXPLORE</span><div className="hero-scroll-track"><i/></div><span>PORTFOLIO / 2026</span></div>
-    <div className="hero-side-label">SCROLL TO DISCOVER <b>↓</b></div>
-    <div className="hero-index">AG—001</div>
+    <div className="hero-footline"><span><i className="scroll-indicator"/> SCROLL TO EXPLORE</span><span className="hero-rule"><i/></span><span>INDEPENDENT PRACTICE <b>© 2026</b></span></div><span className="hero-vertical">AMBKESHWAR / DIGITAL</span>
   </section>;
 }
 
-function Ticker() {
-  const words = ['THINK WEIRD', 'BUILD USEFUL', 'MAKE BEAUTIFUL', 'STAY CURIOUS'];
-  return <div className="ticker" aria-label="Think weird, build useful, make beautiful, stay curious"><div className="ticker-track">{Array.from({length:4},(_,i)=><span key={i}>{words.map((w,j)=><React.Fragment key={w}>{w}<b>✳</b></React.Fragment>)}</span>)}</div></div>;
+function ProofStrip() {
+  return <section className="proof-strip" aria-label="Portfolio highlights">
+    <div className="proof-heading"><span>THE WORK, IN CONTEXT</span><span>SELECTED PORTFOLIO RECORDS / 2026</span></div>
+    <div className="proof-grid">
+      <div className="proof-item"><strong>17K<span>+</span></strong><span>FOLLOWERS ACROSS MANAGED PAGES*</span></div>
+      <div className="proof-item"><strong>06<span>+</span></strong><span>INSTAGRAM BUSINESS PAGES</span></div>
+      <div className="proof-item"><strong>20<span>+</span></strong><span>CONTENT PROJECTS DOCUMENTED</span></div>
+      <div className="proof-item"><strong>04</strong><span>LOCAL BRANDS FEATURED HERE</span></div>
+    </div>
+    <p className="proof-note">*Historical figures reported in the previous portfolio and LinkedIn profile. Archived account screenshots are shown as work samples, not live analytics.</p>
+  </section>;
 }
 
-function ProjectVisual({theme}) {
-  if (theme === 'shield') return <div className="project-visual visual-shield"><div className="shield-grid"/><div className="shield-orbit orbit-a"/><div className="shield-orbit orbit-b"/><div className="shield-object"><div className="shield-check"><Check/></div></div><div className="visual-word visual-word-left">TRUST<br/>IS A<br/><em>FEATURE.</em></div><span className="visual-micro">IDENTITY / SIGNAL / PROOF</span><div className="scanline"/></div>;
-  if (theme === 'omni') return <div className="project-visual visual-omni"><div className="omni-sun"/><div className="omni-loop loop-a"/><div className="omni-loop loop-b"/><div className="omni-loop loop-c"/><div className="omni-core">✳</div><div className="visual-word visual-word-light">CREATE<br/>YOUR<br/><em>OWN RULES.</em></div><span className="visual-micro">CREATIVE SYSTEM / 001</span><div className="omni-label">OMNI<br/>MEDIA</div></div>;
-  if (theme === 'fasal') return <div className="project-visual visual-fasal"><div className="fasal-sun"/><div className="fasal-mountain mountain-a"/><div className="fasal-mountain mountain-b"/><div className="field-lines">{Array.from({length:11},(_,i)=><i key={i}/>)}</div><div className="fasal-pin">↗</div><div className="visual-word">GROW<br/><em>FORWARD.</em></div><span className="visual-micro">FIELD INTELLIGENCE / 001</span></div>;
-  return <div className="project-visual visual-pack"><div className="pack-orbit"/><div className="pack-box"><i/><b/><span/></div><div className="pack-leaf">✳</div><div className="visual-word">LESS<br/>WASTE.<br/><em>MORE THOUGHT.</em></div><span className="visual-micro">MATERIAL THINKING / 001</span></div>;
-}
-
-function ProjectCard({project,index}) {
-  return <motion.article className={'project-card project-'+project.theme} initial={{opacity:0,y:70,rotate: index%2 ? 1.5 : -1.5}} whileInView={{opacity:1,y:0,rotate:0}} viewport={{once:true,amount:.14}} transition={{duration:.8,ease:[.2,.7,.2,1]}}>
-    <a href={project.link} target="_blank" rel="noreferrer" className="project-link" data-cursor="VIEW CASE">
-      <div className="project-topline"><span>{project.id} / 04</span><span>{project.category}</span><span className="project-arrow"><ArrowUpRight size={18}/></span></div>
-      <ProjectVisual theme={project.theme}/>
-      <div className="project-bottom">
-        <div><h3>{project.name}<sup>↗</sup></h3><p>{project.description}</p></div>
-        <div className="project-tags">{project.tags.map(t=><span key={t}>{t}</span>)}</div>
+function CasePanel({item,onOpen}) {
+  return <article className="case-panel">
+    <button className="case-panel-trigger" onClick={()=>onOpen(item)} data-cursor="OPEN CASE" aria-label={'Open '+item.name+' case study'}>
+      <div className="case-topline"><span>{item.id} / 04</span><span>{item.kind}</span><span className="case-index-arrow"><ArrowUpRight size={17}/></span></div>
+      <div className="case-panel-body"><div className="case-copy"><span className="case-city">{item.city}</span><h3>{item.name}</h3><p>{item.intro}</p><span className="case-open">VIEW CASE STUDY <ArrowUpRight size={15}/></span></div>
+        <div className="case-image-stage"><div className="case-image-rule"/><img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
       </div>
-      <div className="project-note">{project.note}</div>
-    </a>
-  </motion.article>;
+      <div className="case-footline"><span>STRATEGY &amp; CONTENT</span><span>OPEN THE STORY <ArrowUpRight size={13}/></span></div>
+    </button>
+  </article>;
+}
+
+function CaseStudy({item,onClose}) {
+  const closeButton=useRef(null);
+  useEffect(()=>{
+    const previous=document.activeElement;
+    document.body.classList.add('dialog-open');
+    closeButton.current?.focus();
+    const key=e=>{if(e.key==='Escape')onClose();};
+    window.addEventListener('keydown',key);
+    return()=>{document.body.classList.remove('dialog-open');window.removeEventListener('keydown',key);if(previous&&typeof previous.focus==='function')previous.focus();};
+  },[onClose]);
+  return <motion.div className="case-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <motion.section className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:.5,ease:[.22,.7,.2,1]}}>
+      <div className="case-dialog-head"><span>CASE FILE / {item.id}</span><button ref={closeButton} onClick={onClose} aria-label="Close case study"><X size={19}/><span>CLOSE</span></button></div>
+      <div className="case-dialog-main">
+        <div className="case-dialog-image"><img src={media(item.image)} alt={item.alt} decoding="async"/><span>ARCHIVED PROFILE VISUAL</span></div>
+        <div className="case-dialog-copy">
+          <span className="case-dialog-kicker">{item.kind} <i>—</i> {item.city}</span><h2 id="case-dialog-title">{item.name}</h2><p className="case-dialog-intro">{item.intro}</p>
+          <div className="case-story-row"><span>01 / THE PROBLEM</span><p>{item.problem}</p></div>
+          <div className="case-story-row"><span>02 / WHAT I DID</span><ul>{item.work.map(line=><li key={line}>{line}</li>)}</ul></div>
+          <div className="case-story-row case-result"><span>03 / THE RESULT</span><p>{item.result}</p><small>{item.resultNote}</small></div>
+          <a className="case-live-link" href={item.instagram} target="_blank" rel="noreferrer">VISIT THE INSTAGRAM PAGE <ArrowUpRight size={16}/></a>
+        </div>
+      </div>
+      <div className="case-dialog-foot"><span>AMBKESHWAR DIGITAL</span><span>SELECTED WORK / 2026</span><button onClick={onClose}><ArrowLeft size={14}/> BACK TO THE GALLERY</button></div>
+    </motion.section>
+  </motion.div>;
 }
 
 function Work() {
-  return <section className="work section-pad" id="work">
-    <div className="section-topline"><span>01 / SELECTED WORK</span><span>A FEW THINGS OUT IN THE WORLD <ArrowDownRight size={15}/></span></div>
-    <div className="work-heading"><h2>LESS TALK.<br/><em>MORE</em> <span>MAKING.</span></h2><p>Different problems. Different mediums. One consistent obsession: making the internet a more interesting place to be.</p></div>
-    <div className="work-grid">{projects.map((p,i)=><ProjectCard key={p.id} project={p} index={i}/>)}</div>
-    <div className="work-bottomline"><span>FOUR PROJECTS. MANY MORE QUESTIONS.</span><a href="https://github.com/Ambkeshwargupta" target="_blank" rel="noreferrer">OPEN THE GITHUB ARCHIVE <ArrowUpRight size={16}/></a></div>
+  const section=useRef(null),viewport=useRef(null),track=useRef(null);
+  const [active,setActive]=useState(null);
+  const closeCase=useCallback(()=>setActive(null),[]);
+  useEffect(()=>{
+    const desktop=window.matchMedia('(min-width: 900px)').matches;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!desktop||reduced||!section.current||!viewport.current||!track.current)return;
+    const ctx=gsap.context(()=>{
+      const distance=()=>Math.max(0,track.current.scrollWidth-viewport.current.clientWidth);
+      const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:section.current,start:'top top+=82',end:()=>'+='+distance(),pin:viewport.current,scrub:1.15,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
+      gsap.utils.toArray('.case-panel').forEach(panel=>gsap.fromTo(panel,{rotateY:2.5,scale:.975},{rotateY:0,scale:1,ease:'none',scrollTrigger:{trigger:panel,containerAnimation:tween,start:'left 88%',end:'center 54%',scrub:true}}));
+    },section);
+    const refresh=()=>ScrollTrigger.refresh();
+    window.addEventListener('load',refresh);
+    const timer=window.setTimeout(refresh,700);
+    return()=>{window.clearTimeout(timer);window.removeEventListener('load',refresh);ctx.revert();};
+  },[]);
+  return <section className="work-section" id="work" ref={section}>
+    <div className="section-shell"><div className="section-kicker"><span>01 / SELECTED WORK</span><span>REAL BUSINESSES. REAL CREATIVE WORK.</span></div>
+      <div className="work-heading"><div><span className="section-overline">A LOCAL POINT OF VIEW</span><h2>Work that<br/><em>gets noticed.</em></h2></div><p>Four businesses. Four different audiences. The same starting point: understand what makes the business worth choosing, then make that visible.</p></div>
+      <div className="gallery-caption"><span>THE BRAND ARCHIVE <i>—</i> 01—04</span><span>SCROLL TO MOVE THROUGH THE WORK <ArrowDown size={13}/></span></div>
+    </div>
+    <div className="gallery-viewport" ref={viewport}><div className="gallery-track" ref={track}>{cases.map(item=><CasePanel key={item.id} item={item} onOpen={setActive}/>)}</div></div>
+    <div className="section-shell gallery-bottom"><div className="gallery-progress"><i/></div><span>SELECT A PROJECT TO OPEN ITS CASE FILE</span></div>
+    <AnimatePresence>{active&&<CaseStudy item={active} onClose={closeCase}/>}</AnimatePresence>
   </section>;
 }
 
-function Playground() {
-  return <section className="playground section-pad" id="playground">
-    <div className="section-topline"><span>02 / THE PLAYGROUND</span><span>NOT JUST ONE THING. NEVER JUST ONE THING.</span></div>
-    <div className="playground-intro"><h2>ONE BRAIN.<br/><em>THREE</em> <span>MODES.</span></h2><p>My favourite work happens at the intersections. The code, the craft, the conversation — all part of the same process.</p></div>
-    <div className="discipline-grid">{disciplines.map(({n,icon:Icon,title,text,label},i)=><motion.article className={'discipline-card discipline-'+n} key={n} initial={{opacity:0,y:55}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.12,duration:.7}}><div className="discipline-meta"><span>{n} / 03</span><span>{label}</span></div><div className="discipline-art"><div className="discipline-art-ring ring-one"/><div className="discipline-art-ring ring-two"/><div className="discipline-icon"><Icon size={34}/></div><span className="discipline-art-word">{n==='01'?'BUILD':n==='02'?'STORY':'GROW'}</span></div><h3>{title}</h3><p>{text}</p><div className="discipline-foot"><span>AMBKESHWAR DIGITAL</span><ArrowUpRight size={17}/></div></motion.article>)}</div>
-    <div className="voice-feature"><div className="voice-emblem"><span>HV</span><i>✳</i></div><div className="voice-copy"><span>AN INDEPENDENT MEDIA INITIATIVE</span><h3>HER VOICE<br/><em>Media.</em></h3><p>A space for women's voices, empowerment and conversations that deserve a bigger stage.</p></div><a href="https://www.instagram.com/her_voice_media/" target="_blank" rel="noreferrer" data-cursor="VISIT">VISIT THE CHANNEL <ArrowUpRight size={20}/></a><div className="voice-ghost">VOICE</div></div>
+function Services() {
+  return <section className="services-section section-shell" id="services">
+    <div className="section-kicker"><span>02 / WHAT I DO</span><span>FOCUSED ON THE WORK THAT MOVES A BUSINESS</span></div>
+    <div className="services-heading"><h2>Make every<br/><em>touchpoint</em><br/>count.</h2><p>Not a list of buzzwords. A practical set of services for businesses that want a better presence online — and a clearer path from attention to enquiry.</p></div>
+    <div className="services-list">{services.map(service=><div className="service-row" key={service.n} tabIndex="0" data-cursor="EXPLORE"><span className="service-number">{service.n}</span><div className="service-main"><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-hover-image"><img src={media(service.image)} alt={service.alt} loading="lazy" decoding="async"/></div><span className="service-plus"><Plus size={17}/></span></div>)}</div>
+    <div className="services-footnote"><span>STRATEGY BEFORE OUTPUT.</span><span>CLARITY BEFORE CONTENT.</span></div>
+  </section>;
+}
+
+function Process() {
+  return <section className="process-section" id="process"><div className="section-shell">
+    <div className="section-kicker"><span>03 / THE PROCESS</span><span>THOUGHTFUL, CLEAR, REPEATABLE</span></div>
+    <div className="process-heading"><h2>Good work<br/>has a <em>rhythm.</em></h2><p>Small, deliberate steps. A shared understanding of what we are trying to do — and what success should look like.</p></div>
+    <div className="process-list">{steps.map(([n,title,detail])=><div className="process-row" key={n}><span className="process-number">{n}</span><h3>{title}</h3><p>{detail}</p><span className="process-mark">↗</span></div>)}</div>
+  </div></section>;
+}
+
+function Experience() {
+  return <section className="experience-section section-shell"><div className="section-kicker"><span>04 / EXPERIENCE</span><span>LEARNING BY DOING</span></div>
+    <div className="experience-heading"><h2>Where I’ve<br/><em>worked.</em></h2><p>Marketing work shaped by real briefs, teams and the need to communicate with people clearly.</p></div>
+    <div className="experience-list">
+      <div className="experience-row"><span>01</span><div><h3>Afthonia Lab</h3><p>Marketing Intern</p></div><span className="experience-kind">DIGITAL CONTENT / MARKETING</span><span className="experience-arrow">↗</span></div>
+      <div className="experience-row"><span>02</span><div><h3>Jarurat Care</h3><p>Sales &amp; Marketing Intern</p></div><span className="experience-kind">SALES / MARKETING</span><span className="experience-arrow">↗</span></div>
+    </div>
   </section>;
 }
 
 function About() {
-  const skills = ['AI EXPERIMENTATION','PRODUCT THINKING','CREATIVE TECHNOLOGY','DIGITAL GROWTH','BRAND STORYTELLING','COMMUNITY BUILDING'];
-  return <section className="about section-pad" id="about">
-    <div className="section-topline"><span>03 / THE HUMAN BEHIND IT</span><span>STILL LEARNING. ALWAYS BUILDING.</span></div>
-    <div className="about-layout">
-      <div className="about-title"><span className="about-eyebrow">A LITTLE CONTEXT</span><h2>CURIOUS<br/>BY DEFAULT.<br/><em>BUILDER</em><br/>BY CHOICE.</h2><div className="about-asterisk">✳</div></div>
-      <div className="about-body"><p className="about-lead">I like the space where a big idea meets its first working version.</p><p>I'm a multidisciplinary creator exploring AI-powered products, creative technology, digital marketing and community-led growth. I enjoy learning out loud, connecting unexpected dots and making ambitious ideas feel tangible.</p><p>Not here to collect buzzwords. Here to build, experiment, collaborate and keep getting better.</p><div className="skill-cloud">{skills.map((s,i)=><span key={s}><b>0{i+1}</b>{s}</span>)}</div><a className="about-link" href="https://github.com/Ambkeshwargupta" target="_blank" rel="noreferrer">A CLOSER LOOK AT MY WORK <ArrowUpRight size={17}/></a></div>
+  return <section className="about-section section-shell" id="about"><div className="section-kicker"><span>05 / ABOUT</span><span>A PERSON, NOT A DECK</span></div>
+    <div className="about-grid">
+      <div className="about-photo-wrap"><div className="about-photo-frame"><img src={media('ambkeshwar-portrait.jpg')} alt="Portrait of Ambkeshwar Gupta" loading="lazy" decoding="async"/></div><span className="about-photo-caption">AMBKESHWAR GUPTA <i>—</i> REWA, INDIA</span><span className="about-photo-index">AG / 01</span></div>
+      <div className="about-copy"><span className="section-overline">THE THINKING BEHIND THE WORK</span><h2>I care about<br/>how a brand<br/><em>shows up.</em></h2>
+        <p className="about-lead">I’m Ambkeshwar — a digital marketer based in Madhya Pradesh.</p>
+        <p>I work with local businesses to make their online presence clearer, more consistent and more interesting to the people they want to reach. That means understanding the business first, building a useful content direction, and making the work feel like it belongs to the brand.</p>
+        <p>I believe good marketing should look considered, sound human and give people a reason to take the next step.</p>
+        <a className="about-link" href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">MORE ABOUT ME ON LINKEDIN <ArrowUpRight size={15}/></a>
+      </div>
     </div>
-    <div className="collab-strip"><div className="collab-intro"><span>LEARNING THROUGH COLLABORATION</span><p>Teams, brands and people I've worked with.</p></div><div className="collab-list">{collaborators.map((c,i)=><span key={c}>{c}{i!==collaborators.length-1&&<b>✳</b>}</span>)}</div></div>
-    <div className="recognition-strip"><div className="recognition-symbol"><Layers3 size={25}/></div><div><span>HACKATHON / PROTOTYPE DEVELOPMENT / 2026</span><h3>Ideas tested beyond the screen.</h3><p>FasalSathi AI and PackWise AI — concepts developed for the SIH 2026 internal hackathon at SATI Vidisha.</p></div><span className="recognition-mark">SIH<br/>26</span></div>
   </section>;
 }
 
 function Contact() {
-  return <section className="contact section-pad" id="contact">
-    <div className="contact-topline"><span>04 / YOUR TURN</span><span>NO BORING BRIEFS, PLEASE.</span></div>
-    <div className="contact-title"><span>GOT A</span><h2>GOOD<br/><em>WHAT IF?</em></h2><span className="contact-spark">✳</span></div>
-    <div className="contact-bottom"><p>Have a project, a collaboration, an opportunity or a wonderfully strange idea? Let’s put something interesting into the world.</p><a href="https://github.com/Ambkeshwargupta" target="_blank" rel="noreferrer" className="contact-button" data-cursor="LET'S GO">LET'S MAKE IT HAPPEN <ArrowUpRight size={22}/></a></div>
-    <div className="contact-orbit">GOOD<br/>THINGS<br/>HAPPEN<br/>HERE.</div>
-  </section>;
+  const submit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.currentTarget);
+    const subject='Project enquiry — '+(data.get('business')||data.get('name')||'Ambkeshwar Digital');
+    const body=['Name: '+data.get('name'),'Email: '+data.get('email'),'Business: '+(data.get('business')||'Not provided'),'','Project brief:',data.get('brief')].join('\n');
+    window.location.href='mailto:official.ambkeshwargupta@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  };
+  return <section className="contact-section" id="contact"><div className="contact-inner section-shell">
+    <div className="section-kicker"><span>06 / START A PROJECT</span><span>REWA, MADHYA PRADESH / AVAILABLE TO WORK</span></div>
+    <div className="contact-title"><span>HAVE SOMETHING</span><h2>Let’s make<br/><em>it unforgettable.</em></h2><span className="contact-star">✳</span></div>
+    <div className="contact-grid">
+      <div className="contact-direct"><p>Tell me what you’re building, where the brand is now and what you’d like to change. We can start with a conversation.</p>
+        <a className="contact-method" href={whatsapp} target="_blank" rel="noreferrer"><span>WHATSAPP</span><strong>+91 81096 69064</strong><ArrowUpRight size={18}/></a>
+        <a className="contact-method" href="mailto:official.ambkeshwargupta@gmail.com"><span>EMAIL</span><strong>official.ambkeshwargupta@gmail.com</strong><ArrowUpRight size={18}/></a>
+      </div>
+      <form className="contact-form" onSubmit={submit}>
+        <div className="form-row"><label>YOUR NAME<input name="name" autoComplete="name" required placeholder="Name"/></label><label>EMAIL ADDRESS<input name="email" type="email" autoComplete="email" required placeholder="you@business.com"/></label></div>
+        <label>BUSINESS / BRAND<input name="business" autoComplete="organization" placeholder="Your brand"/></label>
+        <label>WHAT DO YOU HAVE IN MIND?<textarea name="brief" rows="3" required placeholder="A few lines about the project, the challenge or the idea…"/></label>
+        <button className="form-submit magnetic" data-magnetic type="submit">SEND THE BRIEF <ArrowUpRight size={17}/></button>
+        <small className="form-note">This opens a pre-filled email in your mail app. Nothing is stored on this website.</small>
+      </form>
+    </div>
+    <div className="contact-bottomline"><span>GOOD WORK STARTS WITH A GOOD CONVERSATION.</span><span>AMBKESHWAR DIGITAL <i>© 2026</i></span></div>
+  </div></section>;
 }
 
 function Footer() {
-  return <footer className="footer"><div className="footer-top"><Brand/><div className="footer-socials"><a href="https://github.com/Ambkeshwargupta" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/her_voice_media/" target="_blank" rel="noreferrer"><Instagram size={16}/> HER VOICE <ArrowUpRight size={13}/></a></div><a className="back-top" href="#top">BACK TO THE TOP ↑</a></div><div className="footer-bottom"><span>© 2026 AMBKESHWAR GUPTA</span><span>BUILT WITH CURIOSITY & TOO MANY TABS OPEN.</span><span>INDIA / 23.5° N</span></div></footer>;
+  return <footer className="site-footer section-shell"><div className="footer-main"><BrandMark/><p>Thoughtful digital marketing<br/>for businesses worth noticing.</p>
+    <div className="footer-socials"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/her_voice_media/" target="_blank" rel="noreferrer"><Instagram size={13}/> HER VOICE <ArrowUpRight size={12}/></a></div>
+    <a className="back-top" href="#top">BACK TO TOP <ArrowUp size={14}/></a>
+  </div><div className="footer-legal"><span>© 2026 AMBKESHWAR GUPTA</span><span>BUILT WITH CARE IN MADHYA PRADESH, INDIA</span><span>AMBKESHWAR DIGITAL</span></div></footer>;
 }
 
-function CommandPalette() {
-  const [open,setOpen]=useState(false),[query,setQuery]=useState('');
-  const items=useMemo(()=>[['Selected work','#work'],['Creative playground','#playground'],['About Ambkeshwar','#about'],['Start a conversation','#contact'],['GitHub profile','https://github.com/Ambkeshwargupta'],['HER VOICE Media','https://www.instagram.com/her_voice_media/']],[]);
-  const filtered=items.filter(([t])=>t.toLowerCase().includes(query.toLowerCase()));
-  useEffect(()=>{const fn=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setOpen(v=>!v)}if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',fn);return()=>window.removeEventListener('keydown',fn)},[]);
-  useEffect(()=>{if(open)setQuery('')},[open]);
-  return <><button className="quick-nav" onClick={()=>setOpen(true)} aria-label="Open quick navigation"><Command size={14}/><span>QUICK NAV</span><kbd>⌘ K</kbd></button><AnimatePresence>{open&&<motion.div className="palette-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setOpen(false)}><motion.div className="palette" initial={{y:22,scale:.96}} animate={{y:0,scale:1}} exit={{y:12,scale:.98}} onClick={e=>e.stopPropagation()}><div className="palette-heading"><span>WHERE TO?</span><kbd>ESC</kbd></div><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find your way around…"/>{filtered.map(([t,h])=><a href={h} key={t} onClick={()=>setOpen(false)}>{t}<ArrowUpRight size={16}/></a>)}{!filtered.length&&<p>No matches. Try another search.</p>}</motion.div></motion.div>}</AnimatePresence></>;
+function MagneticButtons() {
+  useEffect(()=>{
+    if(!window.matchMedia('(pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const cleanups=gsap.utils.toArray('[data-magnetic]').map(el=>{
+      const move=e=>{const r=el.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2;const dy=e.clientY-r.top-r.height/2;gsap.to(el,{x:dx*.11,y:dy*.13,duration:.45,ease:'power3.out'});};
+      const leave=()=>gsap.to(el,{x:0,y:0,duration:.65,ease:'elastic.out(1,.45)'});
+      el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);
+      return()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);gsap.killTweensOf(el);};
+    });
+    return()=>cleanups.forEach(fn=>fn());
+  },[]);
+  return null;
+}
+
+function MotionOrchestrator() {
+  useEffect(()=>{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const ctx=gsap.context(()=>{
+      gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
+      gsap.utils.toArray('.line-reveal').forEach(el=>gsap.fromTo(el,{yPercent:105},{yPercent:0,duration:1.05,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+      gsap.utils.toArray('.image-wipe img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
+      gsap.utils.toArray('.rule-draw').forEach(rule=>gsap.fromTo(rule,{scaleX:0},{scaleX:1,duration:1.15,ease:'power2.inOut',scrollTrigger:{trigger:rule,start:'top 90%',once:true}}));
+    });
+    return()=>ctx.revert();
+  },[]);
+  return null;
+}
+
+function SmoothScroll() {
+  useEffect(()=>{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    let lenis,active=true,ticker;
+    import('lenis').then(({default:Lenis})=>{
+      if(!active)return;
+      lenis=new Lenis({duration:1.12,smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.05});
+      lenis.on('scroll',ScrollTrigger.update);
+      ticker=time=>lenis?.raf(time*1000);
+      gsap.ticker.add(ticker);gsap.ticker.lagSmoothing(0);
+    });
+    return()=>{active=false;if(ticker)gsap.ticker.remove(ticker);lenis?.destroy();};
+  },[]);
+  return null;
 }
 
 export default function App() {
-  const {scrollYProgress}=useScroll();
-  const progress=useSpring(scrollYProgress,{stiffness:110,damping:28,restDelta:.001});
+  const [loaded,setLoaded]=useState(false),[isSmall,setIsSmall]=useState(false);
+  const complete=useCallback(()=>setLoaded(true),[]);
   useEffect(()=>{
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduced)return;
-    let lenis,raf,alive=true;
-    import('lenis').then(({default:Lenis})=>{if(!alive)return;lenis=new Lenis({duration:1.15,smoothWheel:true,wheelMultiplier:.85});const frame=t=>{lenis?.raf(t);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)});
-    return()=>{alive=false;cancelAnimationFrame(raf);lenis?.destroy()};
+    const query=window.matchMedia('(max-width: 760px)');
+    const update=()=>setIsSmall(query.matches);
+    update();query.addEventListener?.('change',update);
+    return()=>query.removeEventListener?.('change',update);
   },[]);
-  useEffect(()=>{
-    const nodes=[...document.querySelectorAll('[data-reveal]')];
-    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target)}}),{threshold:.14});
-    nodes.forEach(n=>io.observe(n));return()=>io.disconnect();
-  },[]);
-  return <div className="site-shell"><div className="grain-overlay"/><motion.div className="reading-progress" style={{scaleX:progress}}/><Header/><main><Hero/><Ticker/><Work/><Playground/><About/><Contact/></main><Footer/><CommandPalette/><Cursor/></div>;
+  return <div className="site-root">
+    {!loaded&&<Preloader onComplete={complete}/>}
+    <SmoothScroll/><MotionOrchestrator/><MagneticButtons/>
+    <div className="film-grain" aria-hidden="true"/><Cursor/><Header/>
+    <main><Hero isSmall={isSmall}/><ProofStrip/><Work/><Services/><Process/><Experience/><About/><Contact/></main>
+    <Footer/>
+  </div>;
 }
