@@ -19,4 +19,4 @@ jobs:
       - name: Build production bundle
         run: npm run build
       - name: Verify deployment output
-        run: test -f dist/index.html && test -f dist/sitemap.xml && test -f dist/favicon.svg
+        run: test -f dist/index.html && test -f dist/sitemap.xml && test -f dist/favicon.svg && test -f dist/og-image.png && test -f dist/media/ambkeshwar-portrait-360.webp && test -f dist/media/ambkeshwar-portrait-360.avif
