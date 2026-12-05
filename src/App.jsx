@@ -57,6 +57,7 @@ function BrandMark() {
 }
 
 function MenuOverlay({onClose}) {
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const panel=useRef(null);
   const links = [['01','Selected work','#work'],['02','What I do','#services'],['03','The process','#process'],['04','About','#about'],['05','Start a project','#contact']];
   useEffect(()=>{
@@ -74,7 +75,7 @@ function MenuOverlay({onClose}) {
     window.addEventListener('keydown',trap);
     return()=>{cancelAnimationFrame(focusFrame);window.removeEventListener('keydown',trap);if(previous&&typeof previous.focus==='function')previous.focus();};
   },[]);
-  return <motion.div ref={panel} id="site-navigation-dialog" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" data-lenis-prevent initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:MOTION.duration.menu,ease:EASE.curtain}}>
+  return <motion.div ref={panel} id="site-navigation-dialog" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" data-lenis-prevent initial={reduced?false:{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:reduced?MOTION.duration.instant:MOTION.duration.menu,ease:EASE.curtain}}>
     <div className="menu-overlay-top"><BrandMark/><button onClick={onClose} aria-label="Close navigation"><X size={22}/></button></div>
     <nav className="menu-overlay-links">{links.map(([n,label,href])=><a href={href} key={n} onClick={onClose}><small>{n}</small><span>{label}</span><ArrowUpRight/></a>)}</nav>
     <div className="menu-overlay-foot"><span>AMBKESHWAR DIGITAL</span><span>STRATEGY / CONTENT / GROWTH</span></div>
@@ -100,7 +101,7 @@ function Header() {
 function Cursor() {
   const ring=useRef(null),dot=useRef(null),text=useRef(null);
   useEffect(()=>{
-    if(!window.matchMedia('(pointer:fine)').matches)return;
+    if(!window.matchMedia('(pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     let x=-80,y=-80,rx=-80,ry=-80,raf=0;
     const move=e=>{x=e.clientX;y=e.clientY;};
     const over=e=>{const t=e.target.closest('a,button,[data-cursor]');if(!t)return;ring.current?.classList.add('is-active');if(text.current)text.current.textContent=t.dataset.cursor||'OPEN';};
@@ -205,6 +206,7 @@ function CasePanel({item,onOpen}) {
 }
 
 function CaseStudy({item,onClose}) {
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const closeButton=useRef(null);
   const dialog=useRef(null);
   useEffect(()=>{
@@ -225,8 +227,8 @@ function CaseStudy({item,onClose}) {
     window.addEventListener('keydown',key);
     return()=>{document.body.classList.remove('dialog-open');window.removeEventListener('keydown',key);if(previous&&typeof previous.focus==='function')previous.focus();};
   },[onClose]);
-  return <motion.div className="case-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-    <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" tabIndex={-1} data-lenis-prevent initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:MOTION.duration.modal,ease:EASE.modal}}>
+  return <motion.div className="case-overlay" initial={reduced?false:{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?MOTION.duration.instant:MOTION.duration.modal}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" tabIndex={-1} data-lenis-prevent initial={reduced?false:{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:reduced?0:25,opacity:0}} transition={{duration:reduced?MOTION.duration.instant:MOTION.duration.modal,ease:EASE.modal}}>
       <div className="case-dialog-head"><span>CASE FILE / {item.id}</span><button ref={closeButton} onClick={onClose} aria-label="Close case study"><X size={19}/><span>CLOSE</span></button></div>
       <div className="case-dialog-main">
         <div className="case-dialog-image"><picture className="responsive-media"><source type="image/avif" srcSet={mediaSrcSet(item.image,"avif")} sizes="(max-width: 899px) 90vw, 42vw"/><source type="image/webp" srcSet={mediaSrcSet(item.image,"webp")} sizes="(max-width: 899px) 90vw, 42vw"/><motion.img layoutId={`case-image-${item.id}`} transition={{layout:{duration:MOTION.duration.modal,ease:EASE.modal}}} src={media(item.image)} alt={item.alt} decoding="async"/></picture><span>ARCHIVED PROFILE VISUAL</span></div>
