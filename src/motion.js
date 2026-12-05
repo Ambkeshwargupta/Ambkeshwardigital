@@ -1,0 +1,25 @@
+export const MOTION = Object.freeze({
+  duration: Object.freeze({
+    instant: 0.01,
+    quick: 0.22,
+    base: 0.45,
+    preloaderDraw: 0.62,
+    preloaderExit: 0.43,
+    menu: 0.65,
+    modal: 0.5,
+    heroLine: 0.9,
+    section: 0.9,
+    heading: 1.05,
+    reveal: 1.15,
+    long: 0.65
+  }),
+  stagger: Object.freeze({ tight: 0.07, base: 0.13, loose: 0.18 })
+});
+
+export const EASE = Object.freeze({
+  inOut: 'power2.inOut',
+  out: 'power3.out',
+  curtain: [0.76, 0, 0.24, 1],
+  modal: [0.22, 0.7, 0.2, 1],
+  elastic: 'elastic.out(1,.45)'
+});
