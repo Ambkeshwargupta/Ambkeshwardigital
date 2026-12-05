@@ -63,7 +63,7 @@ function MenuOverlay({onClose}) {
     const previous=document.activeElement;
     const focusable=()=>Array.from(panel.current?.querySelectorAll('a[href],button:not([disabled])')||[]);
     const first=focusable()[0];
-    requestAnimationFrame(()=>first?.focus());
+    const focusFrame=requestAnimationFrame(()=>first?.focus());
     const trap=e=>{
       if(e.key!=='Tab')return;
       const nodes=focusable();if(!nodes.length)return;
@@ -72,9 +72,9 @@ function MenuOverlay({onClose}) {
       else if(!e.shiftKey&&document.activeElement===lastNode){e.preventDefault();firstNode.focus();}
     };
     window.addEventListener('keydown',trap);
-    return()=>{window.removeEventListener('keydown',trap);if(previous&&typeof previous.focus==='function')previous.focus();};
+    return()=>{cancelAnimationFrame(focusFrame);window.removeEventListener('keydown',trap);if(previous&&typeof previous.focus==='function')previous.focus();};
   },[]);
-  return <motion.div ref={panel} className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" data-lenis-prevent initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:MOTION.duration.menu,ease:EASE.curtain}}>
+  return <motion.div ref={panel} id="site-navigation-dialog" className="menu-overlay" role="dialog" aria-modal="true" aria-label="Site navigation" data-lenis-prevent initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:MOTION.duration.menu,ease:EASE.curtain}}>
     <div className="menu-overlay-top"><BrandMark/><button onClick={onClose} aria-label="Close navigation"><X size={22}/></button></div>
     <nav className="menu-overlay-links">{links.map(([n,label,href])=><a href={href} key={n} onClick={onClose}><small>{n}</small><span>{label}</span><ArrowUpRight/></a>)}</nav>
     <div className="menu-overlay-foot"><span>AMBKESHWAR DIGITAL</span><span>STRATEGY / CONTENT / GROWTH</span></div>
@@ -92,7 +92,7 @@ function Header() {
   return <header className="site-header">
     <BrandMark/>
     <nav className="desktop-nav" aria-label="Main navigation"><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#about">ABOUT</a></nav>
-    <div className="header-actions"><a className="header-contact" href="#contact">START A PROJECT <ArrowUpRight size={14}/></a><button className="menu-button" onClick={()=>setMenu(true)} aria-label="Open full-screen navigation"><span>MENU</span><i><span/><span/></i></button></div>
+    <div className="header-actions"><a className="header-contact" href="#contact">START A PROJECT <ArrowUpRight size={14}/></a><button className="menu-button" onClick={()=>setMenu(true)} aria-expanded={menu} aria-controls="site-navigation-dialog" aria-label="Open full-screen navigation"><span>MENU</span><i><span/><span/></i></button></div>
     <AnimatePresence>{menu&&<MenuOverlay onClose={()=>setMenu(false)}/>}</AnimatePresence>
   </header>;
 }
@@ -336,7 +336,7 @@ function Contact() {
 
 function Footer() {
   return <footer className="site-footer section-shell"><div className="footer-main"><BrandMark/><p>Thoughtful digital marketing<br/>for businesses worth noticing.</p>
-    <div className="footer-socials"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/her_voice_media/" target="_blank" rel="noreferrer"><Instagram size={13}/> HER VOICE <ArrowUpRight size={12}/></a></div>
+    <div className="footer-socials"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={13}/> LINKEDIN <ArrowUpRight size={12}/></a><a href= target="_blank" rel="noreferrer"><Instagram size={13}/> HER VOICE <ArrowUpRight size={12}/></a></div>
     <a className="back-top" href="#top">BACK TO TOP <ArrowUp size={14}/></a>
   </div><div className="footer-legal"><span>© 2026 AMBKESHWAR GUPTA</span><span>BUILT WITH CARE IN MADHYA PRADESH, INDIA</span><span>AMBKESHWAR DIGITAL</span></div></footer>;
 }
@@ -423,11 +423,11 @@ function PageProgress() {
 }
 
 export default function App() {
-  const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}}),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
+  const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}}),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 899px)').matches);
   const complete=useCallback(()=>{try{sessionStorage.setItem('ambkeshwar-intro-seen','1');}catch{}setLoaded(true);},[]);
   useEffect(()=>{const root=document.documentElement;root.style.setProperty('--motion-fast',(MOTION.duration.quick*1000)+'ms');root.style.setProperty('--motion-base',(MOTION.duration.base*1000)+'ms');root.style.setProperty('--motion-long',(MOTION.duration.long*1000)+'ms');root.style.setProperty('--ease-editorial',EASE.css);},[]);
   useEffect(()=>{
-    const query=window.matchMedia('(max-width: 760px)');
+    const query=window.matchMedia('(max-width: 899px)');
     const update=()=>setIsSmall(query.matches);
     update();query.addEventListener?.('change',update);
     return()=>query.removeEventListener?.('change',update);
