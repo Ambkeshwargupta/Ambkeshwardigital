@@ -80,7 +80,7 @@ const archiveProjects = [
     descriptor:'A short-form brand film with a deliberate hook and pace.',
     description:'A reel created during a brand-selection assignment, focusing on hook structure, CapCut editing, text overlays and visual pacing. The original portfolio notes that the brand had not published this edit.',
     tags:['Brand storytelling','CapCut','Hook structure','Reel editing'],
-    actions:[{label:'WATCH THE EDIT',href:'https://drive.google.com/file/d/1RNAy16Uj4y1LVWbxKkJk-rpEYMCEMtfP/view'}],
+    actions:[{label:'WATCH THE EDIT',href:'https://drive.google.com/file/d/1LNfO5bNKMnFnrE207YwdYQUC3ETHaCBl/view'}],
     resources:[{label:'Brew · Brand destination',href:'https://www.brew.tv/in/collection/movies'}],
     resourceLabel:'BRAND DESTINATION'
   },
@@ -89,7 +89,7 @@ const archiveProjects = [
     descriptor:'A cinematic edit shaped around the feeling of travel.',
     description:'A second assignment reel for a luxury travel-lifestyle brand, built to demonstrate cinematic editing, brand storytelling and a more premium visual rhythm.',
     tags:['Travel','Cinematic editing','Brand storytelling','Reels'],
-    actions:[{label:'WATCH THE EDIT',href:'https://drive.google.com/file/d/1LNfO5bNKMnFnrE207YwdYQUC3ETHaCBl/view'}],
+    actions:[{label:'WATCH THE EDIT',href:'https://drive.google.com/file/d/1RNAy16Uj4y1LVWbxKkJk-rpEYMCEMtfP/view'}],
     resources:[{label:'Lux Travel & Life · Instagram',href:'https://www.instagram.com/luxtravelandlife/'}],
     resourceLabel:'BRAND DESTINATION'
   },
@@ -150,13 +150,6 @@ const archiveProjects = [
     tags:['D2C strategy','Audience research','Content pillars','Organic growth'],
     concept:true
   },
-  {
-    id:'14',category:'VIDEO',art:'edit',kicker:'VIDEO / SELECTED EDIT',name:'Additional Edited Video',
-    descriptor:'A standalone sample of the editing and production workflow.',
-    description:'An additional video created and edited to showcase short-form content production, pacing and CapCut editing craft.',
-    tags:['Video editing','CapCut','Content production'],
-    actions:[{label:'WATCH THE VIDEO',href:'https://drive.google.com/file/d/1RNAy16Uj4y1LVWbxKkJk-rpEYMCEMtfP/view'}]
-  }
 ];
 
 const fieldNotes = [
@@ -448,7 +441,7 @@ function ProjectArtwork({type}) {
 function ProjectCard({item}) {
   return <article className={'archive-card archive-card-'+item.art} data-reveal>
     <div className="archive-art">
-      <div className="archive-art-top"><span>{item.kicker}</span><span>{item.id} / 14</span></div>
+      <div className="archive-art-top"><span>{item.kicker}</span><span>{item.id} / 13</span></div>
       <ProjectArtwork type={item.art}/>
       <span className="archive-art-bottom">{item.descriptor}</span>
     </div>
