@@ -112,6 +112,26 @@ function Cursor() {
   return <><div className="cursor-dot" ref={dot}/><div className="cursor-ring" ref={ring}><span ref={text}>OPEN</span></div></>;
 }
 
+function DeferredSilk() {
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{
+    let timer=0;
+    let idle=0;
+    const load=()=>setReady(true);
+    if(typeof window.requestIdleCallback==='function') {
+      idle=window.requestIdleCallback(load,{timeout:1800});
+    } else {
+      timer=window.setTimeout(load,360);
+    }
+    return()=>{
+      if(idle&&typeof window.cancelIdleCallback==='function')window.cancelIdleCallback(idle);
+      if(timer)window.clearTimeout(timer);
+    };
+  },[]);
+  if(!ready)return <div className="silk-fallback" aria-hidden="true"/>;
+  return <Suspense fallback={<div className="silk-fallback" aria-hidden="true"/>}><SilkScene/></Suspense>;
+}
+
 function Hero({isSmall,isReady}) {
   const a=useRef(null),b=useRef(null),c=useRef(null),copy=useRef(null),actions=useRef(null);
   useEffect(()=>{
@@ -133,7 +153,7 @@ function Hero({isSmall,isReady}) {
         <div className="hero-actions" ref={actions}><a className="button button-gold magnetic" data-magnetic href="#work">SEE THE WORK <ArrowDownRight size={17}/></a><a className="button button-text magnetic" data-magnetic href="#contact">START A PROJECT <ArrowUpRight size={16}/></a></div>
       </div>
       <div className="hero-silk-wrap" aria-label="Abstract liquid silk artwork">
-        {!isSmall?<Suspense fallback={<div className="silk-fallback"/>}><SilkScene/></Suspense>:<div className="silk-mobile-fallback" aria-hidden="true"/>}
+        {isSmall?<div className="silk-mobile-fallback" aria-hidden="true"/>:isReady?<DeferredSilk/>:<div className="silk-fallback" aria-hidden="true"/>}
         <div className="silk-curtain silk-curtain-left" aria-hidden="true"/><div className="silk-curtain silk-curtain-right" aria-hidden="true"/><div className="silk-caption"><span>FIG. 01</span><span>FORM / LIGHT / MOVEMENT</span></div><div className="silk-side-note">A MORE CONSIDERED KIND OF ATTENTION</div>
       </div>
     </div>
