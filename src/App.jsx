@@ -2,7 +2,8 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 import { AnimatePresence, motion } from 'motion/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight, Instagram, Linkedin, Menu, Plus, X } from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowUp, ArrowUpRight, Instagram, Linkedin, Menu, MessageCircle, Plus, X } from 'lucide-react';
+import { MOTION, EASE } from './motion.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const SilkScene = lazy(() => import('./SilkScene.jsx'));
@@ -10,17 +11,17 @@ const media = file => import.meta.env.BASE_URL + 'media/' + file;
 const whatsapp = 'https://wa.me/918109669064?text=Hi%20Ambkeshwar%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 
 const cases = [
-  {id:'01',name:'Dheeraj Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'dheeraj-jewellers.jpg',alt:'Archived Instagram profile screenshot for Dheeraj Jewellers Rewa',instagram:'https://www.instagram.com/dheerajjewellersrewa/',intro:'Making a local jeweller easier to discover — and easier to trust.',problem:'The business needed a more consistent social presence that could answer everyday jewellery questions, show the work clearly and stay visible to local buyers.',work:['Gold and silver rate-led posts to give people a reason to return.','Educational reels that make product knowledge easier to understand.','Product showcases built around detail, trust and local relevance.'],result:'[ADD VERIFIED BUSINESS RESULT / REPORTING PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. Current reach, enquiries and sales are not claimed here.'},
-  {id:'02',name:'Priya Makeover',kind:'BEAUTY / JAWA',city:'JAWA, MADHYA PRADESH',image:'priya-makeover.jpg',alt:'Archived Instagram profile screenshot for Priya Makeover Jawa',instagram:'https://www.instagram.com/priya_makerover_jawa/',intro:'Turning makeup work into a visible, recognisable beauty brand.',problem:'A skilled makeup artist needed to communicate her bridal work, build authority as an educator and give potential clients a clearer view of the studio.',work:['Bridal transformation reels and finished-look showcases.','Mehendi and occasion-led content with a strong visual point of view.','YouTube cross-posting to give useful content another route to discovery.'],result:'[ADD VERIFIED ENQUIRY / BOOKING RESULT AND PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. Current follower counts and bookings are intentionally not stated.'},
-  {id:'03',name:'Rama Cloth Store',kind:'FASHION / RETAIL',city:'JAWA, MADHYA PRADESH',image:'rama-cloth-store.jpg',alt:'Archived Instagram profile screenshot for Rama Cloth Store Jawa',instagram:'https://www.instagram.com/rama_cloth_store_jawa/',intro:'Giving a neighbourhood clothing store a stronger digital shop window.',problem:'The store had limited online visibility in a competitive local market. Product variety and in-store appeal needed to translate into content that people could act on.',work:['Saree and collection reels shaped around what customers want to see.','Price-reveal formats that make product discovery direct.','Walk-in calls to action that connect the feed with the physical store.'],result:'[ADD VERIFIED STORE VISIT / INQUIRY RESULT AND PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. No unverified sales or footfall figures are published.'},
-  {id:'04',name:'VK Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'vk-jewellers.jpg',alt:'Archived Instagram profile screenshot for VK Jewellers Rewa',instagram:'https://www.instagram.com/vkjewellersrewa/',intro:'Making craftsmanship, customer confidence and product knowledge visible.',problem:'A premium jeweller needed to communicate trust and product expertise in a category where customers look for clarity before they enquire.',work:['Customer-review highlights to make social proof easier to find.','Product showcase reels focused on diamond, gold and gemstone details.','Education-led posts that give customers more context before a visit.'],result:'[ADD VERIFIED ENQUIRY / STORE-VISIT RESULT AND PERIOD]',resultNote:'The earlier portfolio archive contains a profile capture. Current audience metrics are not inferred from that screenshot.'}
+  {id:'01',name:'Dheeraj Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',instagram:'https://www.instagram.com/dheerajjewellersrewa/',intro:'Making a local jeweller easier to discover — and easier to trust.',problem:'The business needed a more consistent social presence that could answer everyday jewellery questions, show the work clearly and stay visible to local buyers.',work:['Gold and silver rate-led posts to give people a reason to return.','Educational reels that make product knowledge easier to understand.','Product showcases built around detail, trust and local relevance.']},
+  {id:'02',name:'Priya Makeover',kind:'BEAUTY / JAWA',city:'JAWA, MADHYA PRADESH',instagram:'https://www.instagram.com/priya_makerover_jawa/',intro:'Turning makeup work into a visible, recognisable beauty brand.',problem:'A skilled makeup artist needed to communicate her bridal work, build authority as an educator and give potential clients a clearer view of the studio.',work:['Bridal transformation reels and finished-look showcases.','Mehendi and occasion-led content with a strong visual point of view.','YouTube cross-posting to give useful content another route to discovery.']},
+  {id:'03',name:'Rama Cloth Store',kind:'FASHION / RETAIL',city:'JAWA, MADHYA PRADESH',instagram:'https://www.instagram.com/rama_cloth_store_jawa/',intro:'Giving a neighbourhood clothing store a stronger digital shop window.',problem:'The store had limited online visibility in a competitive local market. Product variety and in-store appeal needed to translate into content that people could act on.',work:['Saree and collection reels shaped around what customers want to see.','Price-reveal formats that make product discovery direct.','Walk-in calls to action that connect the feed with the physical store.']},
+  {id:'04',name:'VK Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',instagram:'https://www.instagram.com/vkjewellersrewa/',intro:'Making craftsmanship, customer confidence and product knowledge visible.',problem:'A premium jeweller needed to communicate trust and product expertise in a category where customers look for clarity before they enquire.',work:['Customer-review highlights to make social proof easier to find.','Product showcase reels focused on diamond, gold and gemstone details.','Education-led posts that give customers more context before a visit.']}
 ];
 
 const services = [
-  {n:'01',title:'Social media strategy',detail:'A clear point of view, a useful content rhythm and a page that gives people a reason to stay.',image:'dheeraj-jewellers.jpg',alt:'Jewellery business Instagram profile'},
-  {n:'02',title:'Content & short-form video',detail:'Reels, product stories and edits shaped for how people actually watch and discover.',image:'priya-makeover.jpg',alt:'Beauty business Instagram profile'},
-  {n:'03',title:'Brand presence & design',detail:'A more recognisable visual language across posts, campaigns and everyday touchpoints.',image:'rama-cloth-store.jpg',alt:'Clothing store Instagram profile'},
-  {n:'04',title:'Campaigns & organic growth',detail:'Practical campaigns, sharper calls to action and learning from what the audience does.',image:'vk-jewellers.jpg',alt:'Jewellery brand Instagram profile'}
+  {n:'01',title:'Social media strategy',detail:'A clear point of view, a useful content rhythm and a page that gives people a reason to stay.'},
+  {n:'02',title:'Content & short-form video',detail:'Reels, product stories and edits shaped for how people actually watch and discover.'},
+  {n:'03',title:'Brand presence & design',detail:'A more recognisable visual language across posts, campaigns and everyday touchpoints.'},
+  {n:'04',title:'Campaigns & organic growth',detail:'Practical campaigns, sharper calls to action and learning from what the audience does.'}
 ];
 const steps = [
   ['01','Listen','Understand the business, customers, offer and local context before making anything.'],
@@ -35,9 +36,9 @@ function Preloader({onComplete}) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const paths = node.current ? node.current.querySelectorAll('path') : [];
     const tl = gsap.timeline({onComplete});
-    tl.fromTo(paths,{strokeDashoffset:230,opacity:.4},{strokeDashoffset:0,opacity:1,duration:reduced?.01:.62,stagger:reduced?0:.07,ease:'power2.inOut'})
-      .fromTo('.loader-caption',{autoAlpha:0,y:7},{autoAlpha:1,y:0,duration:reduced?.01:.22,ease:'power2.out'},'-=.12')
-      .to(node.current,{yPercent:-101,duration:reduced?.01:.43,ease:'power4.inOut'},'+=.12');
+    tl.fromTo(paths,{strokeDashoffset:230,opacity:.4},{strokeDashoffset:0,opacity:1,duration:reduced?MOTION.duration.instant:MOTION.duration.preloaderDraw,stagger:reduced?0:MOTION.stagger.tight,ease:EASE.inOut})
+      .fromTo('.loader-caption',{autoAlpha:0,y:7},{autoAlpha:1,y:0,duration:reduced?MOTION.duration.instant:MOTION.duration.quick,ease:EASE.out},'-=.12')
+      .to(node.current,{yPercent:-101,duration:reduced?MOTION.duration.instant:MOTION.duration.preloaderExit,ease:EASE.inOut},'+=.12');
     return () => tl.kill();
   },[onComplete]);
   return <div className="preloader" ref={node} role="status" aria-label="Loading Ambkeshwar Digital">
@@ -52,7 +53,7 @@ function BrandMark() {
 
 function MenuOverlay({onClose}) {
   const links = [['01','Selected work','#work'],['02','What I do','#services'],['03','The process','#process'],['04','About','#about'],['05','Start a project','#contact']];
-  return <motion.div className="menu-overlay" initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:.65,ease:[.76,0,.24,1]}}>
+  return <motion.div className="menu-overlay" data-lenis-prevent initial={{clipPath:'inset(0 0 100% 0)'}} animate={{clipPath:'inset(0 0 0% 0)'}} exit={{clipPath:'inset(0 0 100% 0)'}} transition={{duration:MOTION.duration.menu,ease:EASE.curtain}}>
     <div className="menu-overlay-top"><BrandMark/><button onClick={onClose} aria-label="Close navigation"><X size={22}/></button></div>
     <nav className="menu-overlay-links">{links.map(([n,label,href])=><a href={href} key={n} onClick={onClose}><small>{n}</small><span>{label}</span><ArrowUpRight/></a>)}</nav>
     <div className="menu-overlay-foot"><span>AMBKESHWAR DIGITAL</span><span>STRATEGY / CONTENT / GROWTH</span></div>
@@ -90,16 +91,17 @@ function Cursor() {
   return <><div className="cursor-dot" ref={dot}/><div className="cursor-ring" ref={ring}><span ref={text}>OPEN</span></div></>;
 }
 
-function Hero({isSmall}) {
+function Hero({isSmall,isReady}) {
   const a=useRef(null),b=useRef(null),c=useRef(null),copy=useRef(null),actions=useRef(null);
   useEffect(()=>{
+    if(!isReady)return;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tl=gsap.timeline({defaults:{ease:'power3.out'}});
-    tl.fromTo([a.current,b.current,c.current],{yPercent:112,opacity:0},{yPercent:0,opacity:1,duration:reduced?.01:.9,stagger:reduced?0:.13})
-      .fromTo(copy.current,{y:24,opacity:0},{y:0,opacity:1,duration:reduced?.01:.7},'-.35')
-      .fromTo(actions.current,{y:15,opacity:0},{y:0,opacity:1,duration:reduced?.01:.55},'-.35');
+    const tl=gsap.timeline({defaults:{ease:EASE.out}});
+    tl.fromTo([a.current,b.current,c.current],{yPercent:112,opacity:0},{yPercent:0,opacity:1,duration:reduced?MOTION.duration.instant:MOTION.duration.heroLine,stagger:reduced?0:MOTION.stagger.base})
+      .fromTo(copy.current,{y:24,opacity:0},{y:0,opacity:1,duration:reduced?MOTION.duration.instant:MOTION.duration.section},'-.35')
+      .fromTo(actions.current,{y:15,opacity:0},{y:0,opacity:1,duration:reduced?MOTION.duration.instant:MOTION.duration.base},'-.35');
     return()=>tl.kill();
-  },[]);
+  },[isReady]);
   return <section className="hero" id="top">
     <div className="hero-topline"><span>AMBKESHWAR DIGITAL <b>—</b> DIGITAL MARKETING</span><span>REWA, MADHYA PRADESH <b>·</b> INDIA</span></div>
     <div className="hero-main">
@@ -111,7 +113,7 @@ function Hero({isSmall}) {
       </div>
       <div className="hero-silk-wrap" aria-label="Abstract liquid silk artwork">
         {!isSmall?<Suspense fallback={<div className="silk-fallback"/>}><SilkScene/></Suspense>:<div className="silk-mobile-fallback" aria-hidden="true"/>}
-        <div className="silk-caption"><span>FIG. 01</span><span>FORM / LIGHT / MOVEMENT</span></div><div className="silk-side-note">A MORE CONSIDERED KIND OF ATTENTION</div>
+        <div className="silk-curtain silk-curtain-left" aria-hidden="true"/><div className="silk-curtain silk-curtain-right" aria-hidden="true"/><div className="silk-caption"><span>FIG. 01</span><span>FORM / LIGHT / MOVEMENT</span></div><div className="silk-side-note">A MORE CONSIDERED KIND OF ATTENTION</div>
       </div>
     </div>
     <div className="hero-footline"><span><i className="scroll-indicator"/> SCROLL TO EXPLORE</span><span className="hero-rule"><i/></span><span>INDEPENDENT PRACTICE <b>© 2026</b></span></div><span className="hero-vertical">AMBKESHWAR / DIGITAL</span>
@@ -119,24 +121,42 @@ function Hero({isSmall}) {
 }
 
 function ProofStrip() {
-  return <section className="proof-strip" aria-label="Portfolio highlights">
-    <div className="proof-heading"><span>THE WORK, IN CONTEXT</span><span>SELECTED PORTFOLIO RECORDS / 2026</span></div>
-    <div className="proof-grid">
-      <div className="proof-item"><strong>17K<span>+</span></strong><span>FOLLOWERS ACROSS MANAGED PAGES*</span></div>
-      <div className="proof-item"><strong>06<span>+</span></strong><span>INSTAGRAM BUSINESS PAGES</span></div>
-      <div className="proof-item"><strong>20<span>+</span></strong><span>CONTENT PROJECTS DOCUMENTED</span></div>
-      <div className="proof-item"><strong>04</strong><span>LOCAL BRANDS FEATURED HERE</span></div>
-    </div>
-    <p className="proof-note">*Historical figures reported in the previous portfolio and LinkedIn profile. Archived account screenshots are shown as work samples, not live analytics.</p>
+  const disciplines=[
+    ['01','JEWELLERY','Product stories, trust and local discovery.'],
+    ['02','BEAUTY','Finished looks, education and occasion-led content.'],
+    ['03','FASHION','Collection-led storytelling and store discovery.'],
+    ['04','LOCAL RETAIL','Clearer social pages and practical calls to action.']
+  ];
+  return <section className="proof-strip" aria-label="Areas represented in selected work">
+    <div className="proof-heading"><span>THE WORK, IN CONTEXT</span><span>SELECTED BUSINESS CATEGORIES</span></div>
+    <div className="proof-grid">{disciplines.map(([number,title,detail])=><div className="proof-item" key={number}><strong>{title}</strong><span>{detail}</span></div>)}</div>
+    <p className="proof-note">Performance figures are not shown until a source and reporting period can be confirmed.</p>
+  </section>;
+}
+
+function Marquee() {
+  const section=useRef(null),track=useRef(null);
+  useEffect(()=>{
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const ctx=gsap.context(()=>{
+      gsap.to(track.current,{xPercent:-34,ease:'none',scrollTrigger:{trigger:section.current,start:'top bottom',end:'bottom top',scrub:.65}});
+    },section);
+    return()=>ctx.revert();
+  },[]);
+  const words=['STRATEGY','CONTENT','REELS','GROWTH'];
+  return <section className="editorial-marquee" ref={section} aria-label="Strategy, content, reels and growth">
+    <div className="marquee-track" ref={track}>{[...words,...words].map((word,index)=><span key={word+index}>{word}<i> / </i></span>)}</div>
   </section>;
 }
 
 function CasePanel({item,onOpen}) {
+  const updateSpot=e=>{if(e.pointerType!=='mouse')return;const card=e.currentTarget.closest('.case-panel');if(!card)return;const rect=card.getBoundingClientRect();card.style.setProperty('--spot-x',(e.clientX-rect.left)+'px');card.style.setProperty('--spot-y',(e.clientY-rect.top)+'px');};
+  const clearSpot=e=>{const card=e.currentTarget.closest('.case-panel');if(card){card.style.removeProperty('--spot-x');card.style.removeProperty('--spot-y');}};
   return <article className="case-panel">
-    <button className="case-panel-trigger" onClick={()=>onOpen(item)} data-cursor="OPEN CASE" aria-label={'Open '+item.name+' case study'}>
+    <button className="case-panel-trigger" onClick={()=>onOpen(item)} onPointerMove={updateSpot} onPointerLeave={clearSpot} data-cursor="OPEN CASE" aria-label={'Open '+item.name+' case study'}>
       <div className="case-topline"><span>{item.id} / 04</span><span>{item.kind}</span><span className="case-index-arrow"><ArrowUpRight size={17}/></span></div>
       <div className="case-panel-body"><div className="case-copy"><span className="case-city">{item.city}</span><h3>{item.name}</h3><p>{item.intro}</p><span className="case-open">VIEW CASE STUDY <ArrowUpRight size={15}/></span></div>
-        <div className="case-image-stage"><div className="case-image-rule"/><img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
+        <div className="case-image-stage"><span className="case-chapter" aria-hidden="true">{item.id}</span><div className="case-image-rule"/><img src={media(item.image)} alt={item.alt} loading="lazy" decoding="async"/><span className="case-image-caption">PROFILE CAPTURE / PORTFOLIO ARCHIVE</span></div>
       </div>
       <div className="case-footline"><span>STRATEGY &amp; CONTENT</span><span>OPEN THE STORY <ArrowUpRight size={13}/></span></div>
     </button>
@@ -165,7 +185,7 @@ function CaseStudy({item,onClose}) {
     return()=>{document.body.classList.remove('dialog-open');window.removeEventListener('keydown',key);if(previous&&typeof previous.focus==='function')previous.focus();};
   },[onClose]);
   return <motion.div className="case-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-    <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:.5,ease:[.22,.7,.2,1]}}>
+    <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" tabIndex={-1} data-lenis-prevent initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:MOTION.duration.modal,ease:EASE.modal}}>
       <div className="case-dialog-head"><span>CASE FILE / {item.id}</span><button ref={closeButton} onClick={onClose} aria-label="Close case study"><X size={19}/><span>CLOSE</span></button></div>
       <div className="case-dialog-main">
         <div className="case-dialog-image"><img src={media(item.image)} alt={item.alt} decoding="async"/><span>ARCHIVED PROFILE VISUAL</span></div>
@@ -173,7 +193,7 @@ function CaseStudy({item,onClose}) {
           <span className="case-dialog-kicker">{item.kind} <i>—</i> {item.city}</span><h2 id="case-dialog-title">{item.name}</h2><p className="case-dialog-intro">{item.intro}</p>
           <div className="case-story-row"><span>01 / THE PROBLEM</span><p>{item.problem}</p></div>
           <div className="case-story-row"><span>02 / WHAT I DID</span><ul>{item.work.map(line=><li key={line}>{line}</li>)}</ul></div>
-          <div className="case-story-row case-result"><span>03 / THE RESULT</span><p>{item.result}</p><small>{item.resultNote}</small></div>
+          {item.result&&<div className="case-story-row case-result"><span>03 / THE RESULT</span><p>{item.result}</p>{item.resultNote&&<small>{item.resultNote}</small>}</div>}
           <a className="case-live-link" href={item.instagram} target="_blank" rel="noreferrer">VISIT THE INSTAGRAM PAGE <ArrowUpRight size={16}/></a>
         </div>
       </div>
@@ -194,7 +214,7 @@ function Work() {
       const distance=()=>Math.max(0,track.current.scrollWidth-viewport.current.clientWidth);
       const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport.current,start:'top top+=86',end:()=>'+='+distance(),pin:viewport.current,scrub:1.15,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
       gsap.utils.toArray('.case-panel').forEach(panel=>gsap.fromTo(panel,{rotateY:2.5,scale:.975},{rotateY:0,scale:1,ease:'none',scrollTrigger:{trigger:panel,containerAnimation:tween,start:'left 88%',end:'center 54%',scrub:true}}));
-      gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.0,ease:'power3.inOut',scrollTrigger:{trigger:img.closest('.case-panel'),containerAnimation:tween,start:'left 88%',once:true}}));
+      gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img.closest('.case-panel'),containerAnimation:tween,start:'left 88%',once:true}}));
     },section);
     const refresh=()=>ScrollTrigger.refresh();
     window.addEventListener('load',refresh);
@@ -216,7 +236,7 @@ function Services() {
   return <section className="services-section section-shell" id="services">
     <div className="section-kicker"><span>02 / WHAT I DO</span><span>FOCUSED ON THE WORK THAT MOVES A BUSINESS</span></div>
     <div className="services-heading"><h2><span className="heading-line-wrap"><span className="heading-line">Make every</span></span><span className="heading-line-wrap"><em className="heading-line">touchpoint</em></span><span className="heading-line-wrap"><span className="heading-line">count.</span></span></h2><p>Not a list of buzzwords. A practical set of services for businesses that want a better presence online — and a clearer path from attention to enquiry.</p></div>
-    <div className="services-list">{services.map(service=><div className="service-row" data-reveal key={service.n} tabIndex="0" data-cursor="EXPLORE"><span className="service-number">{service.n}</span><div className="service-main"><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-hover-image"><img src={media(service.image)} alt={service.alt} loading="lazy" decoding="async"/></div><span className="service-plus"><Plus size={17}/></span></div>)}</div>
+    <div className="services-list">{services.map(service=><div className="service-row" data-reveal key={service.n} tabIndex="0" data-cursor="EXPLORE"><span className="service-number">{service.n}</span><div className="service-main"><h3>{service.title}</h3><p>{service.detail}</p></div><span className="service-plus"><Plus size={17}/></span></div>)}</div>
     <div className="services-footnote"><span>STRATEGY BEFORE OUTPUT.</span><span>CLARITY BEFORE CONTENT.</span></div>
   </section>;
 }
@@ -236,6 +256,18 @@ function Experience() {
       <div className="experience-row" data-reveal><span>01</span><div><h3>Afthonia Lab</h3><p>Marketing Intern</p></div><span className="experience-kind">DIGITAL CONTENT / MARKETING</span><span className="experience-arrow">↗</span></div>
       <div className="experience-row" data-reveal><span>02</span><div><h3>Jarurat Care</h3><p>Sales &amp; Marketing Intern</p></div><span className="experience-kind">SALES / MARKETING</span><span className="experience-arrow">↗</span></div>
     </div>
+  </section>;
+}
+
+function ReviewAndFaq() {
+  const questions=[
+    ['What can you help with?','Social media strategy, content direction, short-form video, brand communication and organic campaigns.'],
+    ['How long does a project take?','It depends on the scope, the amount of content and the approval process. I will outline the timing before work begins.'],
+    ['How do we start?','Send your business profile and tell me what you want to improve. We can begin with a short conversation.']
+  ];
+  return <section className="review-faq section-shell" id="profile-review">
+    <div className="review-band"><div><span className="section-overline">A FIRST LOOK, WITHOUT A FEE</span><h2>Could your profile be doing more?</h2><p>Get a free profile review. I will look at how your business comes across online and share a few practical places to start.</p></div><a className="button button-gold" href={whatsapp} target="_blank" rel="noreferrer">REQUEST A FREE REVIEW <ArrowUpRight size={16}/></a></div>
+    <div className="faq-wrap"><div className="faq-heading"><span className="section-overline">A FEW THINGS TO KNOW</span><h3>Before we begin.</h3></div><div className="faq-list">{questions.map(([question,answer],index)=><details className="faq-item" key={question}><summary><span>0{index+1}</span>{question}<Plus size={16}/></summary><p>{answer}</p></details>)}</div></div>
   </section>;
 }
 
@@ -292,8 +324,8 @@ function MagneticButtons() {
   useEffect(()=>{
     if(!window.matchMedia('(pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const cleanups=gsap.utils.toArray('[data-magnetic]').map(el=>{
-      const move=e=>{const r=el.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2;const dy=e.clientY-r.top-r.height/2;gsap.to(el,{x:dx*.11,y:dy*.13,duration:.45,ease:'power3.out'});};
-      const leave=()=>gsap.to(el,{x:0,y:0,duration:.65,ease:'elastic.out(1,.45)'});
+      const move=e=>{const r=el.getBoundingClientRect();const dx=e.clientX-r.left-r.width/2;const dy=e.clientY-r.top-r.height/2;gsap.to(el,{x:dx*.11,y:dy*.13,duration:MOTION.duration.base,ease:EASE.out});};
+      const leave=()=>gsap.to(el,{x:0,y:0,duration:MOTION.duration.long,ease:EASE.elastic});
       el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);
       return()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);gsap.killTweensOf(el);};
     });
@@ -307,12 +339,12 @@ function MotionOrchestrator() {
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const desktopGallery=window.matchMedia('(min-width: 900px)').matches;
     const ctx=gsap.context(()=>{
-      gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
-      gsap.utils.toArray('.heading-line').forEach(line=>gsap.fromTo(line,{yPercent:112},{yPercent:0,duration:1.05,ease:'power4.out',scrollTrigger:{trigger:line.closest('h2'),start:'top 88%',once:true}}));
-      gsap.utils.toArray('.line-reveal').forEach(el=>gsap.fromTo(el,{yPercent:105},{yPercent:0,duration:1.05,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
-      gsap.utils.toArray('.about-photo-frame img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
+      gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:MOTION.duration.section,ease:EASE.out,scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
+      gsap.utils.toArray('.heading-line').forEach(line=>gsap.fromTo(line,{yPercent:112},{yPercent:0,duration:MOTION.duration.heading,ease:EASE.curtain,scrollTrigger:{trigger:line.closest('h2'),start:'top 88%',once:true}}));
+      gsap.utils.toArray('.line-reveal').forEach(el=>gsap.fromTo(el,{yPercent:105},{yPercent:0,duration:MOTION.duration.heading,ease:EASE.curtain,scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+      gsap.utils.toArray('.about-photo-frame img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
       if(!desktopGallery)gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.05,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 88%',once:true}}));
-      gsap.utils.toArray('.image-wipe img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
+      gsap.utils.toArray('.image-wipe img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:MOTION.duration.reveal,ease:EASE.inOut,scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
       gsap.utils.toArray('.rule-draw').forEach(rule=>gsap.fromTo(rule,{scaleX:0},{scaleX:1,duration:1.15,ease:'power2.inOut',scrollTrigger:{trigger:rule,start:'top 90%',once:true}}));
     });
     return()=>ctx.revert();
@@ -323,22 +355,41 @@ function MotionOrchestrator() {
 function SmoothScroll() {
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    let lenis,active=true,ticker;
+    let lenis,active=true,ticker,observer;
+    const isLocked=()=>document.body.classList.contains('menu-open')||document.body.classList.contains('dialog-open');
+    const syncLock=()=>{if(!lenis)return;if(isLocked())lenis.stop();else lenis.start();};
     import('lenis').then(({default:Lenis})=>{
       if(!active)return;
-      lenis=new Lenis({duration:1.12,smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.05});
+      lenis=new Lenis({
+        duration:1.12,
+        smoothWheel:true,
+        wheelMultiplier:.9,
+        touchMultiplier:1.05,
+        anchors:true,
+        stopInertiaOnNavigate:true,
+        prevent:node=>Boolean(node?.closest?.('[data-lenis-prevent]'))
+      });
       lenis.on('scroll',ScrollTrigger.update);
       ticker=time=>lenis?.raf(time*1000);
-      gsap.ticker.add(ticker);gsap.ticker.lagSmoothing(0);
+      gsap.ticker.add(ticker);
+      gsap.ticker.lagSmoothing(0);
+      syncLock();
+      observer=new MutationObserver(syncLock);
+      observer.observe(document.body,{attributes:true,attributeFilter:['class']});
     });
-    return()=>{active=false;if(ticker)gsap.ticker.remove(ticker);lenis?.destroy();};
+    return()=>{
+      active=false;
+      observer?.disconnect();
+      if(ticker)gsap.ticker.remove(ticker);
+      lenis?.destroy();
+    };
   },[]);
   return null;
 }
 
 export default function App() {
-  const [loaded,setLoaded]=useState(false),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
-  const complete=useCallback(()=>setLoaded(true),[]);
+  const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}}),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 760px)').matches);
+  const complete=useCallback(()=>{try{sessionStorage.setItem('ambkeshwar-intro-seen','1');}catch{}setLoaded(true);},[]);
   useEffect(()=>{
     const query=window.matchMedia('(max-width: 760px)');
     const update=()=>setIsSmall(query.matches);
@@ -349,7 +400,8 @@ export default function App() {
     {!loaded&&<Preloader onComplete={complete}/>}
     <SmoothScroll/><MotionOrchestrator/><MagneticButtons/>
     <div className="film-grain" aria-hidden="true"/><Cursor/><Header/>
-    <main><Hero isSmall={isSmall}/><ProofStrip/><Work/><Services/><Process/><Experience/><About/><Contact/></main>
+    <main><Hero isSmall={isSmall} isReady={loaded}/><ProofStrip/><Marquee/><Work/><Services/><Process/><Experience/><ReviewAndFaq/><About/><Contact/></main>
+    <a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Request a free profile review on WhatsApp"><MessageCircle size={20}/><span>LET'S TALK</span></a>
     <Footer/>
   </div>;
 }
