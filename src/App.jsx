@@ -194,6 +194,7 @@ function Work() {
       const distance=()=>Math.max(0,track.current.scrollWidth-viewport.current.clientWidth);
       const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport.current,start:'top top+=86',end:()=>'+='+distance(),pin:viewport.current,scrub:1.15,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
       gsap.utils.toArray('.case-panel').forEach(panel=>gsap.fromTo(panel,{rotateY:2.5,scale:.975},{rotateY:0,scale:1,ease:'none',scrollTrigger:{trigger:panel,containerAnimation:tween,start:'left 88%',end:'center 54%',scrub:true}}));
+      gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.0,ease:'power3.inOut',scrollTrigger:{trigger:img.closest('.case-panel'),containerAnimation:tween,start:'left 88%',once:true}}));
     },section);
     const refresh=()=>ScrollTrigger.refresh();
     window.addEventListener('load',refresh);
@@ -202,7 +203,7 @@ function Work() {
   },[]);
   return <section className="work-section" id="work" ref={section}>
     <div className="section-shell"><div className="section-kicker"><span>01 / SELECTED WORK</span><span>REAL BUSINESSES. REAL CREATIVE WORK.</span></div>
-      <div className="work-heading"><div><span className="section-overline">A LOCAL POINT OF VIEW</span><h2>Work that<br/><em>gets noticed.</em></h2></div><p>Four businesses. Four different audiences. The same starting point: understand what makes the business worth choosing, then make that visible.</p></div>
+      <div className="work-heading"><div><span className="section-overline">A LOCAL POINT OF VIEW</span><h2><span className="heading-line-wrap"><span className="heading-line">Work that</span></span><span className="heading-line-wrap"><em className="heading-line">gets noticed.</em></span></h2></div><p>Four businesses. Four different audiences. The same starting point: understand what makes the business worth choosing, then make that visible.</p></div>
       <div className="gallery-caption"><span>THE BRAND ARCHIVE <i>—</i> 01—04</span><span>SCROLL TO MOVE THROUGH THE WORK <ArrowDown size={13}/></span></div>
     </div>
     <div className="gallery-viewport" ref={viewport}><div className="gallery-track" ref={track}>{cases.map(item=><CasePanel key={item.id} item={item} onOpen={setActive}/>)}</div></div>
@@ -214,8 +215,8 @@ function Work() {
 function Services() {
   return <section className="services-section section-shell" id="services">
     <div className="section-kicker"><span>02 / WHAT I DO</span><span>FOCUSED ON THE WORK THAT MOVES A BUSINESS</span></div>
-    <div className="services-heading"><h2>Make every<br/><em>touchpoint</em><br/>count.</h2><p>Not a list of buzzwords. A practical set of services for businesses that want a better presence online — and a clearer path from attention to enquiry.</p></div>
-    <div className="services-list">{services.map(service=><div className="service-row" key={service.n} tabIndex="0" data-cursor="EXPLORE"><span className="service-number">{service.n}</span><div className="service-main"><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-hover-image"><img src={media(service.image)} alt={service.alt} loading="lazy" decoding="async"/></div><span className="service-plus"><Plus size={17}/></span></div>)}</div>
+    <div className="services-heading"><h2><span className="heading-line-wrap"><span className="heading-line">Make every</span></span><span className="heading-line-wrap"><em className="heading-line">touchpoint</em></span><span className="heading-line-wrap"><span className="heading-line">count.</span></span></h2><p>Not a list of buzzwords. A practical set of services for businesses that want a better presence online — and a clearer path from attention to enquiry.</p></div>
+    <div className="services-list">{services.map(service=><div className="service-row" data-reveal key={service.n} tabIndex="0" data-cursor="EXPLORE"><span className="service-number">{service.n}</span><div className="service-main"><h3>{service.title}</h3><p>{service.detail}</p></div><div className="service-hover-image"><img src={media(service.image)} alt={service.alt} loading="lazy" decoding="async"/></div><span className="service-plus"><Plus size={17}/></span></div>)}</div>
     <div className="services-footnote"><span>STRATEGY BEFORE OUTPUT.</span><span>CLARITY BEFORE CONTENT.</span></div>
   </section>;
 }
@@ -223,17 +224,17 @@ function Services() {
 function Process() {
   return <section className="process-section" id="process"><div className="section-shell">
     <div className="section-kicker"><span>03 / THE PROCESS</span><span>THOUGHTFUL, CLEAR, REPEATABLE</span></div>
-    <div className="process-heading"><h2>Good work<br/>has a <em>rhythm.</em></h2><p>Small, deliberate steps. A shared understanding of what we are trying to do — and what success should look like.</p></div>
-    <div className="process-list">{steps.map(([n,title,detail])=><div className="process-row" key={n}><span className="process-number">{n}</span><h3>{title}</h3><p>{detail}</p><span className="process-mark">↗</span></div>)}</div>
+    <div className="process-heading"><h2><span className="heading-line-wrap"><span className="heading-line">Good work</span></span><span className="heading-line-wrap"><span className="heading-line">has a <em>rhythm.</em></span></span></h2><p>Small, deliberate steps. A shared understanding of what we are trying to do — and what success should look like.</p></div>
+    <div className="process-list">{steps.map(([n,title,detail])=><div className="process-row" data-reveal key={n}><span className="process-number">{n}</span><h3>{title}</h3><p>{detail}</p><span className="process-mark">↗</span></div>)}</div>
   </div></section>;
 }
 
 function Experience() {
   return <section className="experience-section section-shell"><div className="section-kicker"><span>04 / EXPERIENCE</span><span>LEARNING BY DOING</span></div>
-    <div className="experience-heading"><h2>Where I’ve<br/><em>worked.</em></h2><p>Marketing work shaped by real briefs, teams and the need to communicate with people clearly.</p></div>
+    <div className="experience-heading"><h2><span className="heading-line-wrap"><span className="heading-line">Where I’ve</span></span><span className="heading-line-wrap"><em className="heading-line">worked.</em></span></h2><p>Marketing work shaped by real briefs, teams and the need to communicate with people clearly.</p></div>
     <div className="experience-list">
-      <div className="experience-row"><span>01</span><div><h3>Afthonia Lab</h3><p>Marketing Intern</p></div><span className="experience-kind">DIGITAL CONTENT / MARKETING</span><span className="experience-arrow">↗</span></div>
-      <div className="experience-row"><span>02</span><div><h3>Jarurat Care</h3><p>Sales &amp; Marketing Intern</p></div><span className="experience-kind">SALES / MARKETING</span><span className="experience-arrow">↗</span></div>
+      <div className="experience-row" data-reveal><span>01</span><div><h3>Afthonia Lab</h3><p>Marketing Intern</p></div><span className="experience-kind">DIGITAL CONTENT / MARKETING</span><span className="experience-arrow">↗</span></div>
+      <div className="experience-row" data-reveal><span>02</span><div><h3>Jarurat Care</h3><p>Sales &amp; Marketing Intern</p></div><span className="experience-kind">SALES / MARKETING</span><span className="experience-arrow">↗</span></div>
     </div>
   </section>;
 }
@@ -242,7 +243,7 @@ function About() {
   return <section className="about-section section-shell" id="about"><div className="section-kicker"><span>05 / ABOUT</span><span>A PERSON, NOT A DECK</span></div>
     <div className="about-grid">
       <div className="about-photo-wrap"><div className="about-photo-frame"><img src={media('ambkeshwar-portrait.jpg')} alt="Portrait of Ambkeshwar Gupta" loading="lazy" decoding="async"/></div><span className="about-photo-caption">AMBKESHWAR GUPTA <i>—</i> REWA, INDIA</span><span className="about-photo-index">AG / 01</span></div>
-      <div className="about-copy"><span className="section-overline">THE THINKING BEHIND THE WORK</span><h2>I care about<br/>how a brand<br/><em>shows up.</em></h2>
+      <div className="about-copy" data-reveal><span className="section-overline">THE THINKING BEHIND THE WORK</span><h2><span className="heading-line-wrap"><span className="heading-line">I care about</span></span><span className="heading-line-wrap"><span className="heading-line">how a brand</span></span><span className="heading-line-wrap"><em className="heading-line">shows up.</em></span></h2>
         <p className="about-lead">I’m Ambkeshwar — a digital marketer based in Madhya Pradesh.</p>
         <p>I work with local businesses to make their online presence clearer, more consistent and more interesting to the people they want to reach. That means understanding the business first, building a useful content direction, and making the work feel like it belongs to the brand.</p>
         <p>I believe good marketing should look considered, sound human and give people a reason to take the next step.</p>
@@ -262,13 +263,13 @@ function Contact() {
   };
   return <section className="contact-section" id="contact"><div className="contact-inner section-shell">
     <div className="section-kicker"><span>06 / START A PROJECT</span><span>REWA, MADHYA PRADESH / AVAILABLE TO WORK</span></div>
-    <div className="contact-title"><span>HAVE SOMETHING</span><h2>Let’s make<br/><em>it unforgettable.</em></h2><span className="contact-star">✳</span></div>
+    <div className="contact-title"><span>HAVE SOMETHING</span><h2><span className="heading-line-wrap"><span className="heading-line">Let’s make</span></span><span className="heading-line-wrap"><em className="heading-line">it unforgettable.</em></span></h2><span className="contact-star">✳</span></div>
     <div className="contact-grid">
-      <div className="contact-direct"><p>Tell me what you’re building, where the brand is now and what you’d like to change. We can start with a conversation.</p>
+      <div className="contact-direct" data-reveal><p>Tell me what you’re building, where the brand is now and what you’d like to change. We can start with a conversation.</p>
         <a className="contact-method" href={whatsapp} target="_blank" rel="noreferrer"><span>WHATSAPP</span><strong>+91 81096 69064</strong><ArrowUpRight size={18}/></a>
         <a className="contact-method" href="mailto:official.ambkeshwargupta@gmail.com"><span>EMAIL</span><strong>official.ambkeshwargupta@gmail.com</strong><ArrowUpRight size={18}/></a>
       </div>
-      <form className="contact-form" onSubmit={submit}>
+      <form className="contact-form" data-reveal onSubmit={submit}>
         <div className="form-row"><label>YOUR NAME<input name="name" autoComplete="name" required placeholder="Name"/></label><label>EMAIL ADDRESS<input name="email" type="email" autoComplete="email" required placeholder="you@business.com"/></label></div>
         <label>BUSINESS / BRAND<input name="business" autoComplete="organization" placeholder="Your brand"/></label>
         <label>WHAT DO YOU HAVE IN MIND?<textarea name="brief" rows="3" required placeholder="A few lines about the project, the challenge or the idea…"/></label>
@@ -304,9 +305,13 @@ function MagneticButtons() {
 function MotionOrchestrator() {
   useEffect(()=>{
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const desktopGallery=window.matchMedia('(min-width: 900px)').matches;
     const ctx=gsap.context(()=>{
       gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
+      gsap.utils.toArray('.heading-line').forEach(line=>gsap.fromTo(line,{yPercent:112},{yPercent:0,duration:1.05,ease:'power4.out',scrollTrigger:{trigger:line.closest('h2'),start:'top 88%',once:true}}));
       gsap.utils.toArray('.line-reveal').forEach(el=>gsap.fromTo(el,{yPercent:105},{yPercent:0,duration:1.05,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+      gsap.utils.toArray('.about-photo-frame img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
+      if(!desktopGallery)gsap.utils.toArray('.case-image-stage img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.05,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 88%',once:true}}));
       gsap.utils.toArray('.image-wipe img').forEach(img=>gsap.fromTo(img,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.15,ease:'power3.inOut',scrollTrigger:{trigger:img,start:'top 86%',once:true}}));
       gsap.utils.toArray('.rule-draw').forEach(rule=>gsap.fromTo(rule,{scaleX:0},{scaleX:1,duration:1.15,ease:'power2.inOut',scrollTrigger:{trigger:rule,start:'top 90%',once:true}}));
     });
