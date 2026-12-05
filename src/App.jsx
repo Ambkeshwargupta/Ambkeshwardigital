@@ -49,13 +49,15 @@ const archiveProjects = [
     id:'04',category:'SOCIAL',art:'fashion',kicker:'FASHION / ALGERIA',name:'Swan Elegant Clothes',
     descriptor:'A collection-led social presence with a clear route to enquiry.',
     description:'A fashion-brand content project centred on product drops, community trust, direct-message calls to action and transparent return-policy communication — designed around a DM-led buying journey.',
-    tags:['Fashion','Product storytelling','DM-led sales','Community']
+    tags:['Fashion','Product storytelling','DM-led sales','Community'],
+    actions:[{label:'VISIT INSTAGRAM',href:'https://www.instagram.com/swan.elegant.clothes/'}]
   },
   {
     id:'05',category:'SOCIAL',art:'fabric',kicker:'ABAYA / PERSONAL BRAND',name:'Rewa A&C · Marwa',
     descriptor:'Personal storytelling woven into the collection.',
     description:'A personal-brand and store hybrid shaped through blog-style posts, abaya lookbooks, collection drops and travel-led fashion content — balancing an authentic voice with product discovery.',
-    tags:['Fashion','Personal branding','Lookbooks','Collection launches']
+    tags:['Fashion','Personal branding','Lookbooks','Collection launches'],
+    actions:[{label:'VISIT INSTAGRAM',href:'https://www.instagram.com/rewa_a_and_c/'}]
   },
   {
     id:'06',category:'VIDEO',art:'film',kicker:'VIDEO CONTENT / EDUCATION',name:'Mentor Sir',
