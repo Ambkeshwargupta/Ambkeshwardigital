@@ -145,16 +145,27 @@ function CasePanel({item,onOpen}) {
 
 function CaseStudy({item,onClose}) {
   const closeButton=useRef(null);
+  const dialog=useRef(null);
   useEffect(()=>{
     const previous=document.activeElement;
     document.body.classList.add('dialog-open');
     closeButton.current?.focus();
-    const key=e=>{if(e.key==='Escape')onClose();};
+    const key=e=>{
+      if(e.key==='Escape'){onClose();return;}
+      if(e.key==='Tab'){
+        const nodes=dialog.current?.querySelectorAll('a[href],button:not([disabled]),input,textarea,[tabindex]:not([tabindex="-1"])');
+        const list=nodes?Array.from(nodes).filter(el=>!el.hasAttribute('hidden')):[];
+        if(!list.length)return;
+        const first=list[0],last=list[list.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+      }
+    };
     window.addEventListener('keydown',key);
     return()=>{document.body.classList.remove('dialog-open');window.removeEventListener('keydown',key);if(previous&&typeof previous.focus==='function')previous.focus();};
   },[onClose]);
   return <motion.div className="case-overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
-    <motion.section className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:.5,ease:[.22,.7,.2,1]}}>
+    <motion.section ref={dialog} className="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-dialog-title" initial={{y:42,opacity:0}} animate={{y:0,opacity:1}} exit={{y:25,opacity:0}} transition={{duration:.5,ease:[.22,.7,.2,1]}}>
       <div className="case-dialog-head"><span>CASE FILE / {item.id}</span><button ref={closeButton} onClick={onClose} aria-label="Close case study"><X size={19}/><span>CLOSE</span></button></div>
       <div className="case-dialog-main">
         <div className="case-dialog-image"><img src={media(item.image)} alt={item.alt} decoding="async"/><span>ARCHIVED PROFILE VISUAL</span></div>
@@ -181,7 +192,7 @@ function Work() {
     if(!desktop||reduced||!section.current||!viewport.current||!track.current)return;
     const ctx=gsap.context(()=>{
       const distance=()=>Math.max(0,track.current.scrollWidth-viewport.current.clientWidth);
-      const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:section.current,start:'top top+=82',end:()=>'+='+distance(),pin:viewport.current,scrub:1.15,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
+      const tween=gsap.to(track.current,{x:()=>-distance(),ease:'none',scrollTrigger:{trigger:viewport.current,start:'top top+=86',end:()=>'+='+distance(),pin:viewport.current,scrub:1.15,invalidateOnRefresh:true,onUpdate:self=>{const fill=section.current.querySelector('.gallery-progress i');if(fill)gsap.set(fill,{scaleX:self.progress});}}});
       gsap.utils.toArray('.case-panel').forEach(panel=>gsap.fromTo(panel,{rotateY:2.5,scale:.975},{rotateY:0,scale:1,ease:'none',scrollTrigger:{trigger:panel,containerAnimation:tween,start:'left 88%',end:'center 54%',scrub:true}}));
     },section);
     const refresh=()=>ScrollTrigger.refresh();
