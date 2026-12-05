@@ -13,6 +13,10 @@ export const MOTION = Object.freeze({
     reveal: 1.15,
     ruleDraw: 1.15,
     scroll: 1.12,
+    goldSweep: 8,
+    silkDrift: 9,
+    silkFold: 7,
+    scrollIndicator: 3.8,
     long: 0.65
   }),
   scroll: Object.freeze({ marquee: 0.65, gallery: 1.15, curtain: 0.72 }),
@@ -25,5 +29,8 @@ export const EASE = Object.freeze({
   css: 'cubic-bezier(.76,0,.24,1)',
   curtain: [0.76, 0, 0.24, 1],
   modal: [0.22, 0.7, 0.2, 1],
-  elastic: 'elastic.out(1,.45)'
+  elastic: 'elastic.out(1,.45)',
+  standard: 'ease',
+  soft: 'cubic-bezier(.2,.7,.2,1)',
+  smooth: 'ease-in-out'
 });
