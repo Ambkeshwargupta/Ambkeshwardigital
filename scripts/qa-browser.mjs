@@ -51,12 +51,13 @@ try {
       reducedMotion: 'no-preference'
     });
     const page = await context.newPage();
+    page.setDefaultTimeout(8000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(baseURL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
     await page.locator('.hero h1').waitFor({ state: 'visible', timeout: 10000 });
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => Promise.race([document.fonts.ready.then(() => true), new Promise(resolve => setTimeout(() => resolve(false), 2500))]));
 
     if (width <= 899) {
       await page.locator('.silk-mobile-fallback').waitFor({ state: 'visible', timeout: 3000 });
@@ -92,6 +93,7 @@ try {
   {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
+    page.setDefaultTimeout(8000);
     await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
     await page.locator('.menu-button').focus();
@@ -114,6 +116,7 @@ try {
   {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
+    page.setDefaultTimeout(8000);
     await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 8000 }).catch(() => {});
     const firstCase = page.locator('.case-panel-trigger').first();
@@ -142,6 +145,7 @@ try {
       reducedMotion: 'reduce'
     });
     const page = await context.newPage();
+    page.setDefaultTimeout(8000);
     await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
     await page.locator('.preloader').waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
     const reduced = await page.evaluate(() => ({
