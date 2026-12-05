@@ -469,6 +469,10 @@ function ProjectArchive() {
   const [filter,setFilter]=useState('ALL');
   const filters=[['ALL','ALL WORK'],['TECH','TECH'],['SOCIAL','SOCIAL'],['VIDEO','VIDEO'],['DESIGN','DESIGN'],['STRATEGY','STRATEGY']];
   const visible=filter==='ALL'?archiveProjects:archiveProjects.filter(item=>item.category===filter);
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>ScrollTrigger.refresh());
+    return()=>cancelAnimationFrame(frame);
+  },[filter]);
   return <section className="project-archive" id="projects">
     <div className="section-shell">
       <div className="section-kicker"><span>02 / PROJECT ARCHIVE</span><span>STRATEGY / TECHNOLOGY / CONTENT / DESIGN</span></div>
