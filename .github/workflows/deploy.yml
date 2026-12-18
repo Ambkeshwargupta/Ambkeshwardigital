@@ -22,6 +22,10 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Install API dependencies
+        run: npm --prefix server install
+      - name: Run API tests
+        run: npm --prefix server test
       - name: Build
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}

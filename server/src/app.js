@@ -25,7 +25,7 @@ app.use(cors({
 app.use(express.json({limit:'12kb'}));
 
 const contactLimiter=rateLimit({
-  windowMs:15*60*1000,limit:5,standardHeaders:'draft-7',legacyHeaders:false,
+  windowMs:15*60*1000,limit:5,standardHeaders:true,legacyHeaders:false,
   message:{ok:false,message:'Too many enquiries. Please try again in a little while.'}
 });
 const contactSchema=z.object({

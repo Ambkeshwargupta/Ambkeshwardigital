@@ -354,7 +354,7 @@ function Contact() {
     }
     const payload={name:data.get('name'),email:data.get('email'),business:data.get('business'),brief:data.get('brief'),website:data.get('website')};
     const subject='Project enquiry — '+(payload.business||payload.name||'Ambkeshwar Digital');
-    const body=['Name: '+payload.name,'Email: '+payload.email,'Business: '+(payload.business||'Not provided'),'','Project brief:',payload.brief].join('\\n');
+    const body=['Name: '+payload.name,'Email: '+payload.email,'Business: '+(payload.business||'Not provided'),'','Project brief:',payload.brief].join('\n');
     if(contactApi){
       setSending(true);
       setStatus('Sending your brief…');
