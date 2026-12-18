@@ -13,7 +13,7 @@ The result is original to Ambkeshwar Digital. It does not copy another studio's 
 ## Portfolio contents
 
 1. Seven selected brand and creator projects.
-2. Six digital product and prototype initiatives.
+2. Six digital product and prototype initiatives, each with a custom homepage-style interface preview and a direct project link.
 3. Six capabilities and a four-step working approach.
 4. Six professional experiences.
 5. Four campus ambassador selections/approvals: Naukri Campus, E-Summit ’27 at MNIT Jaipur, Avantika University and CampusCrew.
@@ -27,6 +27,10 @@ The result is original to Ambkeshwar Digital. It does not copy another studio's 
 13. Seven Canva practice concepts with a full-screen preview.
 14. Six marketing field notes.
 15. Résumé download and contact enquiry form.
+
+## Digital product homepage previews
+
+The product and prototype section uses six bespoke, responsive interface studies: OmniMedia creator studio, CogniCloud enterprise workspace, OfferShield due-diligence interface, FasalSathi field assistant, PACKWISE packaging flow and VayuGuard city-air desk. During deployment, Playwright attempts to capture each public homepage and layer the real capture into its card. When a destination blocks automated capture or is unavailable, the hand-built interface study remains as a fallback and is not presented as a screenshot. Each preview and its primary call-to-action links directly to the project homepage; source links are shown where a GitHub repository is available.
 
 ## Campus & community selections
 

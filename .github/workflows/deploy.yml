@@ -26,6 +26,12 @@ jobs:
         run: npm --prefix server install
       - name: Run API tests
         run: npm --prefix server test
+      - name: Install Chromium for project homepage captures
+        run: npx playwright install --with-deps chromium
+        continue-on-error: true
+      - name: Capture linked project homepages (keep designed fallbacks on failure)
+        run: node scripts/capture-project-previews.mjs
+        continue-on-error: true
       - name: Build
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}

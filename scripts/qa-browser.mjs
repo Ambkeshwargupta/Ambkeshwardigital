@@ -43,7 +43,10 @@ try{
       sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#notes','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
-      productCount:document.querySelectorAll('.product-row').length,
+      productCount:document.querySelectorAll('.product-card').length,
+      productPreviews:document.querySelectorAll('.product-preview').length,
+      productHomeLinks:document.querySelectorAll('.product-open-link').length,
+      productPreviewLinks:document.querySelectorAll('.product-preview-link').length,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       credentials:document.querySelectorAll('.credential-card').length,
       campusPrograms:document.querySelectorAll('.campus-card').length,
@@ -57,6 +60,9 @@ try{
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
     assert.equal(layout.productCount,6,width+'px product projects are missing.');
+    assert.equal(layout.productPreviews,6,width+'px product homepage previews are missing.');
+    assert.equal(layout.productHomeLinks,6,width+'px direct project homepage links are missing.');
+    assert.equal(layout.productPreviewLinks,6,width+'px clickable homepage previews are missing.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
     assert.equal(layout.credentials,3,width+'px credentials are missing.');
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
