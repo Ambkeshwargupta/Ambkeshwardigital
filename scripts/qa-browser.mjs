@@ -47,6 +47,8 @@ try{
       productPreviews:document.querySelectorAll('.product-preview').length,
       productHomeLinks:document.querySelectorAll('.product-open-link').length,
       productPreviewLinks:document.querySelectorAll('.product-preview-link').length,
+      documentRows:document.querySelectorAll('.document-row').length,
+      documentThumbnails:document.querySelectorAll('.document-thumb img').length,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       credentials:document.querySelectorAll('.credential-card').length,
       campusPrograms:document.querySelectorAll('.campus-card').length,
@@ -63,6 +65,8 @@ try{
     assert.equal(layout.productPreviews,6,width+'px product homepage previews are missing.');
     assert.equal(layout.productHomeLinks,6,width+'px direct project homepage links are missing.');
     assert.equal(layout.productPreviewLinks,6,width+'px clickable homepage previews are missing.');
+    assert.equal(layout.documentRows,6,width+'px archive documents are missing.');
+    assert.equal(layout.documentThumbnails,6,width+'px generated archive thumbnails are missing.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
     assert.equal(layout.credentials,3,width+'px credentials are missing.');
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');

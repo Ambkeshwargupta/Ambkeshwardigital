@@ -97,3 +97,6 @@ The browser suite checks desktop/tablet/mobile widths, all project imagery, navi
 - Canva designs are independent practice concepts, not commissioned, endorsed or published brand campaigns.
 - The D2C growth plan is a self-initiated strategy exercise, not a claimed client result.
 - Project descriptions avoid unpublished client data and unsupported performance claims.
+
+
+The Documents, Research & Reports archive includes six original, generated editorial thumbnails: market research, EvePaper planning, iLearnings calendar, Schola content plan, managed-page portfolio and video editing. The thumbnails are optimized WebP assets, have descriptive alt text, preserve the dark archive palette, and sit beside direct links to the corresponding original Google Drive or document files.
