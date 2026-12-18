@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ambkeshwar-digital-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: FRONTEND_ORIGINS
+        value: https://ambkeshwargupta.github.io,http://localhost:5173
