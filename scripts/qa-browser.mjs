@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const root=process.cwd();
 const baseURL='http://127.0.0.1:4173/Ambkeshwardigital/';
 const outputDirectory=root+'/artifacts/qa';
-const widths=[360,390,768,1280,1920];
+const widths=[360,390,688,768,1033,1280,1920];
 const results={viewports:[],keyboard:{},dialog:{},reducedMotion:{},visualMode:{},slow4G:{}};
 await mkdir(outputDirectory,{recursive:true});
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4173','--strictPort'],{cwd:root,stdio:['ignore','pipe','pipe']});
@@ -119,6 +119,45 @@ try{
       projectImageFit:getComputedStyle(document.querySelector('.project-image img')).objectFit
     }));
     assert.deepEqual(results.visualMode,{canvasCount:0,globalWorldCount:0,editorialHero:true,caseStudyCount:6,projectImageFit:'contain'});
+    await context.close();
+  }
+  {
+    const context=await browser.newContext({viewport:{width:1033,height:900}});
+    const page=await context.newPage();
+    await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('.about-photo-frame img')?.naturalWidth>0);
+    const state=await page.evaluate(()=>{
+      const main=document.querySelector('.about-main');
+      const photo=document.querySelector('.about-photo-frame');
+      const copy=document.querySelector('.about-copy');
+      return {
+        columns:getComputedStyle(main).gridTemplateColumns.split(' ').length,
+        portraitLoaded:document.querySelector('.about-photo-frame img').naturalWidth>0,
+        portraitWidth:Math.round(photo.getBoundingClientRect().width),
+        copyWidth:Math.round(copy.getBoundingClientRect().width),
+        skillGroups:document.querySelectorAll('.about-skill-group').length,
+        credentials:document.querySelectorAll('.credential-row').length
+      };
+    });
+    assert.ok(state.columns===2&&state.portraitLoaded&&state.portraitWidth>250&&state.copyWidth>350,'Tablet About section lost its editorial two-column layout: '+JSON.stringify(state));
+    assert.ok(state.skillGroups===3&&state.credentials===5,'About detail cards are incomplete.');
+    results.aboutLayout=state;
+    await page.screenshot({path:outputDirectory+'/about-1033.png',fullPage:false,animations:'disabled'});
+    await context.close();
+  }
+  {
+    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const page=await context.newPage();
+    await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    const state=await page.evaluate(()=>({
+      columns:getComputedStyle(document.querySelector('.about-main')).gridTemplateColumns.split(' ').length,
+      photoVisible:document.querySelector('.about-photo-frame').getBoundingClientRect().width>0,
+      noOverflow:document.documentElement.scrollWidth<=window.innerWidth+1
+    }));
+    assert.ok(state.columns===1&&state.photoVisible&&state.noOverflow,'Mobile About layout is broken: '+JSON.stringify(state));
+    results.aboutMobile=state;
     await context.close();
   }
   {

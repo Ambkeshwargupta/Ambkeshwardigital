@@ -70,7 +70,54 @@ function Experience(){const roles=[
 {n:'05',org:'iLearnings',role:'Digital Marketing Intern',period:'MAY — JUL 2026',focus:'Social content and promotional campaign support'},
 {n:'06',org:'Schola Classes',role:'Social Media & Outreach Intern',period:'APR — JUN 2026',focus:'Produced a 30-page EdTech market research report'}
 ];return <section className="experience-section" id="experience"><div className="section-wrap experience-inner"><div className="experience-heading" data-reveal><span className="section-index">05 / EXPERIENCE</span><h2>Learning by<br/><em>doing the work.</em></h2><p>Hands-on work across SaaS, education, creator content, market research and independent brand growth.</p></div><div className="experience-list">{roles.map(role=><article className="experience-row" data-reveal key={role.n}><span className="experience-number">{role.n}</span><div className="experience-main"><small>{role.period}</small><h3>{role.org}</h3><p>{role.role}</p><b>{role.focus}</b></div></article>)}</div></div></section>;}
-function About(){return <section className="about-section section-wrap" id="about"><div className="about-photo" data-reveal><div className="about-photo-frame"><Image file="ambkeshwar-portrait.jpg" alt="Portrait of Ambkeshwar Gupta" sizes="(max-width: 760px) 80vw, 36vw"/></div><div className="about-photo-caption"><span>AMBKESHWAR GUPTA</span><span>MADHYA PRADESH, INDIA</span></div></div><div className="about-copy" data-reveal><span className="section-index">06 / A LITTLE ABOUT ME</span><h2>Marketing mind.<br/>Builder’s <em>curiosity.</em></h2><p className="about-lead">I’m Ambkeshwar — a digital marketer and B.Tech CSE (AI & Data Science) student. I work at the intersection of digital growth, clear communication and practical technology.</p><p>My work moves between helping local businesses grow their social presence, supporting B2B marketing and outreach, creating AI-assisted content, and building early-stage products. I like understanding the problem first, finding the useful angle and then making the work tangible.</p><p>I’m especially interested in the connection between what a product can do, what people actually need and how a brand explains that value.</p><div className="about-education"><span>EDUCATION</span><strong>B.Tech · Computer Science & Engineering (AI & Data Science)</strong><small>Samrat Ashok Technological Institute (SATI), Vidisha · Class XII: 84.40% (2024)</small></div><div className="about-toolkit"><div><span>MARKETING & GROWTH</span><p>Social media growth · Content strategy · LinkedIn marketing · SEO fundamentals · B2B outreach · Market research</p></div><div><span>CREATIVE TOOLKIT</span><p>Canva · CapCut · VN Editor · AI-assisted UGC video · Reels · Shorts · Carousels</p></div><div><span>TECH & AI</span><p>JavaScript · React · Vite · Node.js · Cloudflare Workers & D1 · Supabase · Gemini API · REST integrations</p></div></div><div className="credential-block"><span>SELECTED CREDENTIALS & CHALLENGES</span><ul><li>Afthonia Lab — Digital Content Management Internship Certificate · 2026</li><li>EvePaper — Marketing & Research Internship Completion · rated 4/5</li><li>Schola Classes — Marketing Internship Completion · rated Excellent</li><li>Smart India Hackathon 2026 · SIH26131 & SIH26236 project prototypes</li><li>PromptWars Challenge 6 · VayuGuard prototype</li></ul></div><div className="about-tags"><span>STRATEGY</span><span>CREATIVITY</span><span>COMMUNICATION</span><span>EXECUTION</span><span>PRODUCT THINKING</span></div><a className="text-link" href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16}/></a></div></section>;}
+function About(){
+return <section className="about-section section-wrap" id="about">
+  <div className="about-main">
+    <div className="about-visual" data-reveal>
+      <div className="about-photo-frame">
+        <Image file="ambkeshwar-portrait.jpg" alt="Portrait of Ambkeshwar Gupta" loading="lazy" sizes="(max-width: 620px) 84vw, (max-width: 1050px) 32vw, 34vw"/>
+        <span className="about-photo-kicker">THE PERSON BEHIND THE WORK</span>
+      </div>
+      <div className="about-photo-stat"><strong>17K+</strong><div><b>organic followers</b><small>across six business pages</small></div></div>
+      <div className="about-photo-caption"><span>AMBKESHWAR GUPTA</span><span>REWA · INDIA</span></div>
+    </div>
+    <div className="about-copy" data-reveal>
+      <span className="section-index">06 / A LITTLE ABOUT ME</span>
+      <h2>Marketing at heart.<br/>Building by <em>curiosity.</em></h2>
+      <p className="about-lead">I’m Ambkeshwar — a digital marketer and B.Tech CSE (AI & Data Science) student at SATI, Vidisha. My work sits where digital growth, clear communication and practical technology meet.</p>
+      <p>From growing local business pages organically to supporting B2B marketing, creating AI-assisted content and prototyping digital products, I enjoy turning an unclear problem into work people can understand and use.</p>
+      <div className="about-education">
+        <span>EDUCATION</span>
+        <div><strong>B.Tech · Computer Science & Engineering</strong><small>Artificial Intelligence & Data Science · Samrat Ashok Technological Institute, Vidisha</small></div>
+        <ArrowUpRight size={18}/>
+      </div>
+      <a className="text-link about-connect" href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">More about my work on LinkedIn <ArrowUpRight size={16}/></a>
+    </div>
+  </div>
+
+  <div className="about-details">
+    <article className="about-detail-card about-toolkit-card" data-reveal>
+      <div className="about-detail-heading"><span>THE TOOLKIT</span><h3>What I bring to the work.</h3></div>
+      <div className="about-skill-groups">
+        <div className="about-skill-group"><span>MARKETING & GROWTH</span><div><b>Social media strategy</b><b>Content planning</b><b>LinkedIn marketing</b><b>SEO fundamentals</b><b>B2B outreach</b><b>Market research</b></div></div>
+        <div className="about-skill-group"><span>CREATIVE PRODUCTION</span><div><b>Canva</b><b>CapCut</b><b>VN Editor</b><b>Short-form video</b><b>Reels & carousels</b><b>AI-assisted content</b></div></div>
+        <div className="about-skill-group"><span>TECH & AI</span><div><b>JavaScript</b><b>React & Vite</b><b>Node.js</b><b>Cloudflare</b><b>Supabase</b><b>Gemini API</b></div></div>
+      </div>
+    </article>
+
+    <article className="about-detail-card about-credentials-card" data-reveal>
+      <div className="about-detail-heading"><span>SELECTED CREDENTIALS</span><h3>Learning put into practice.</h3></div>
+      <div className="credential-list">
+        <div className="credential-row"><small>01</small><p><strong>Afthonia Lab</strong><span>Digital Content Management · 2026</span></p></div>
+        <div className="credential-row"><small>02</small><p><strong>EvePaper</strong><span>Marketing & Research · rated 4/5</span></p></div>
+        <div className="credential-row"><small>03</small><p><strong>Schola Classes</strong><span>Marketing Internship · rated Excellent</span></p></div>
+        <div className="credential-row"><small>04</small><p><strong>Smart India Hackathon 2026</strong><span>SIH26131 · SIH26236 prototypes</span></p></div>
+        <div className="credential-row"><small>05</small><p><strong>PromptWars Challenge 6</strong><span>VayuGuard · air-quality prototype</span></p></div>
+      </div>
+    </article>
+  </div>
+</section>;
+}
 function Contact(){
 const [status,setStatus]=useState('');const [sending,setSending]=useState(false);
 const submit=async event=>{event.preventDefault();if(sending)return;const form=event.currentTarget;const data=new FormData(form);if(data.get('website')){form.reset();setStatus('Thank you — your message has been received.');return;}
