@@ -1,23 +1,39 @@
-# Ambkeshwar Digital — Portfolio v3
+# Ambkeshwar Digital
 
-A professional editorial portfolio for **Ambkeshwar Gupta** focused on digital marketing, content strategy and B2B business development.
+A responsive, editorial portfolio for Ambkeshwar Gupta — focused on digital marketing, brand growth, creative production and business development.
 
 **Live site:** https://ambkeshwargupta.github.io/Ambkeshwardigital/
 
-## Portfolio content\n\nThe portfolio includes six independently managed brand pages (17,000+ combined followers, organically grown without paid advertising), product and AI prototypes including OfferShield, FasalSathi AI, PACKWISE AI and VayuGuard, plus selected platform work with OmniMedia and CogniCloud. Experience and reported outcomes are aligned to the latest supplied resume.\n\n## Creative direction
+## Design direction
 
-This edition moves away from a full-screen 3D/WebGL concept. The visual language is more credible and business-focused: confident typography, generous spacing, a disciplined cobalt-blue palette, real project imagery, editorial case studies and restrained motion. It remains readable and responsive on mobile.
+Warm paper, deep ink and muted brass. The portfolio prioritises original project captures, clear project storytelling, generous spacing and quiet motion. Its design takes cues from high-end editorial and photography-led portfolios without copying another studio's identity or exact layouts.
 
-## Stack
+The site deliberately avoids a 3D/WebGL hero, animated gradients, stock 3D objects and generic AI-styled illustration. It uses original portfolio material supplied with the previous website.
+
+## Portfolio contents
+
+1. Seven selected pages/projects: six managed business pages and HER VOICE Media.
+2. Product and prototype work: OmniMedia, CogniCloud, OfferShield, FasalSathi, PACKWISE and VayuGuard.
+3. Capabilities and working approach.
+4. Six professional experiences.
+5. A short About section and a separate marketing/creative/research/toolkit section.
+6. Archive: two edited brand reels, a HER VOICE carousel, campaign documents, a 30-page research report and managed-pages portfolio.
+7. Three original appointment/offer-letter previews with a document lightbox.
+8. Selected testimonials from the previous portfolio.
+9. A clearly labelled independent D2C strategy exercise.
+10. Seven Canva practice concepts with a full-screen image preview and a clear non-commissioned-work disclaimer.
+11. Marketing field notes, final CTA and contact enquiry form.
+12. Downloadable résumé.
+
+## Technology
 
 - React 19 + Vite
-- GSAP + ScrollTrigger for purposeful entrance and scroll reveals
+- GSAP + ScrollTrigger for restrained reveal motion
 - Lucide icons
-- Responsive AVIF/WebP media generated with Sharp
-- Optional Express 5 + MongoDB/Mongoose API for projects and contact submissions
-- GitHub Actions + GitHub Pages
+- Optional Express + MongoDB contact API
+- GitHub Actions + GitHub Pages deployment
 
-There is no Three.js runtime, 3D canvas or WebGL requirement in this version.
+There is no Three.js runtime or WebGL canvas.
 
 ## Run locally
 
@@ -28,61 +44,66 @@ npm install
 npm run dev
 ```
 
-Open the URL shown by Vite (normally `http://localhost:5173/Ambkeshwardigital/`). Do not open `index.html` directly. Keep the development terminal open while viewing.
+Open the Vite URL shown in the terminal. Do not open `index.html` directly. Keep the development terminal running while previewing the site.
 
-Production build: `npm run build` then `npm run preview`.
+Production build:
 
-## Optional API
+```bash
+npm run build
+npm run preview
+```
 
-The GitHub Pages frontend and Node backend are deployed separately. API source is in `server/`.
+## Optional contact API
+
+The front end uses a mail-draft fallback when `VITE_API_BASE_URL` is not set. To use the Express contact API:
 
 ```bash
 npm run server:install
 ```
 
-Copy `server/.env.example` to `server/.env`, set `MONGO_URI`, and start the API:
+Copy `server/.env.example` to `server/.env`, set `MONGO_URI`, then run:
 
 ```bash
 npm run server:dev
 npm run server:test
 ```
 
-The API listens on `http://localhost:3001`. For the frontend to fetch projects and submit enquiries, create a root `.env` file with:
+Create a root `.env` file with the deployed API base URL:
 
 ```bash
-VITE_API_BASE_URL=http://localhost:3001
+VITE_API_BASE_URL=https://your-api.example.com
 ```
 
-Restart Vite after changing environment values. If this variable is absent, the portfolio uses bundled project content and the contact form opens a pre-filled email draft.
+Restart Vite after changing environment values.
 
-### API routes
+## Deploy
 
-- `GET /api/health` — API and database status
-- `GET /api/projects` — published case studies (seed fallback is available)
-- `GET /api/projects/:slug` — one case study
-- `POST /api/contact` — validated enquiry; requires MongoDB
-
-### Deploy backend to Render
-
-1. Create a MongoDB Atlas cluster and database user.
-2. Create a Render Blueprint from this repository using `render.yaml` (or create a Web Service with root directory `server`, build command `npm install`, start command `npm start`).
-3. Set `MONGO_URI` in Render. Keep credentials private.
-4. Set `FRONTEND_ORIGINS` to `https://ambkeshwargupta.github.io,http://localhost:5173`.
-5. Copy the deployed API base URL.
-6. In GitHub **Settings → Secrets and variables → Actions → Variables**, add `VITE_API_BASE_URL`.
-7. Push to `main` or manually run the Pages workflow.
-
-The API uses Helmet, an explicit CORS allowlist, Zod validation, a JSON body limit, contact rate limiting and a honeypot. Contact submissions are only reported as successful after database persistence; otherwise the frontend falls back to email.
+The static site is deployed by GitHub Actions to GitHub Pages on pushes to `main`. The optional Express API should be deployed separately (for example, Render) with MongoDB Atlas. See `render.yaml` and `server/.env.example`.
 
 ## Browser QA
 
-Install Chromium once with `npx playwright install chromium`. Build and run `npm run test:browser`. The suite checks five viewport sizes, eager image loading, keyboard navigation, the case-study dialog, reduced motion and a throttled mobile connection.
+Install Chromium once with:
 
-## Content integrity
+```bash
+npx playwright install chromium
+npm run build
+npm run test:browser
+```
 
-Client case studies use existing public profile captures and clearly labelled editorial covers where a source capture was not available. Reported follower and campaign figures are sourced from the supplied resume. Do not add further performance claims without a source and reporting period; publish client work only when approved.
+The browser suite checks desktop/tablet/mobile widths, navigation focus handling, image loading, the case-study modal, reduced-motion preferences and layout overflow.
 
-- Page content: `src/App.jsx`
-- Design system: `src/styles.css`
-- Metadata: `index.html`
-- Backend: `server/src/`
+## Content and attribution
+
+- Follower counts are historical snapshots from the original portfolio, not live analytics.
+- Testimonials are reproduced from the previous portfolio and retain the attribution shown there.
+- Canva designs are practice concepts, not commissioned, endorsed or published brand campaigns.
+- The D2C growth plan is a self-initiated strategy exercise, not a claimed client result.
+- Project descriptions avoid unpublished client data and unsupported performance claims.
+
+## Main files
+
+- `src/App.jsx` — portfolio sections and content
+- `src/styles.css` — editorial design system and responsive rules
+- `index.html` — SEO and social metadata
+- `public/media/` — original portfolio images, captures, documents and creative work
+- `server/src/` — optional contact API

@@ -39,7 +39,7 @@ try{
       documentWidth:document.documentElement.scrollWidth,
       bodyWidth:document.body.scrollWidth,
       heroVisible:Boolean(document.querySelector('.hero h1')?.getBoundingClientRect().width),
-      sections:['#work','#services','#process','#about','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
+      sections:['#work','#services','#process','#experience','#about','#skills','#archive','#credentials','#testimonials','#strategy','#creative','#notes','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       eagerImagesMissing:[...document.images].filter(img=>img.loading!=='lazy'&&(!img.complete||img.naturalWidth===0)).map(img=>img.currentSrc||img.src),
       canvasCount:document.querySelectorAll('canvas').length,
       initiativeCards:document.querySelectorAll('.initiative-row').length,
@@ -124,7 +124,7 @@ try{
       caseStudyCount:document.querySelectorAll('.project-image img').length,
       projectImageFit:getComputedStyle(document.querySelector('.project-image img')).objectFit
     }));
-    assert.deepEqual(results.visualMode,{canvasCount:0,globalWorldCount:0,editorialHero:true,caseStudyCount:6,projectImageFit:'contain'});
+    assert.deepEqual(results.visualMode,{canvasCount:0,globalWorldCount:0,editorialHero:true,caseStudyCount:7,projectImageFit:'contain'});
     await context.close();
   }
   {
@@ -142,12 +142,12 @@ try{
         portraitLoaded:document.querySelector('.about-photo-frame img').naturalWidth>0,
         portraitWidth:Math.round(photo.getBoundingClientRect().width),
         copyWidth:Math.round(copy.getBoundingClientRect().width),
-        skillGroups:document.querySelectorAll('.about-skill-group').length,
-        credentials:document.querySelectorAll('.credential-row').length
+        skillPanels:document.querySelectorAll('.skill-panel').length,
+        credentialCards:document.querySelectorAll('.credential-card').length
       };
     });
     assert.ok(state.columns===2&&state.portraitLoaded&&state.portraitWidth>250&&state.copyWidth>350,'Tablet About section lost its editorial two-column layout: '+JSON.stringify(state));
-    assert.ok(state.skillGroups===3&&state.credentials===5,'About detail cards are incomplete.');
+    assert.ok(state.skillPanels===4&&state.credentialCards===3,'Toolkit or credential sections are incomplete.');
     results.aboutLayout=state;
     await page.screenshot({path:outputDirectory+'/about-1033.png',fullPage:false,animations:'disabled'});
     await context.close();
@@ -160,9 +160,12 @@ try{
     const state=await page.evaluate(()=>({
       columns:getComputedStyle(document.querySelector('.about-main')).gridTemplateColumns.split(' ').length,
       photoVisible:document.querySelector('.about-photo-frame').getBoundingClientRect().width>0,
-      noOverflow:document.documentElement.scrollWidth<=window.innerWidth+1
+      noOverflow:document.documentElement.scrollWidth<=window.innerWidth+1,
+      skillPanels:document.querySelectorAll('.skill-panel').length,
+      credentialCards:document.querySelectorAll('.credential-card').length
     }));
     assert.ok(state.columns===1&&state.photoVisible&&state.noOverflow,'Mobile About layout is broken: '+JSON.stringify(state));
+    assert.ok(state.skillPanels===4&&state.credentialCards===3,'Mobile toolkit or credentials are missing.');
     results.aboutMobile=state;
     await context.close();
   }
