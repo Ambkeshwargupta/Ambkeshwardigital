@@ -4,7 +4,7 @@ A professional editorial portfolio for **Ambkeshwar Gupta** focused on digital m
 
 **Live site:** https://ambkeshwargupta.github.io/Ambkeshwardigital/
 
-## Creative direction
+## Portfolio content\n\nThe portfolio includes six independently managed brand pages (17,000+ combined followers, organically grown without paid advertising), product and AI prototypes including OfferShield, FasalSathi AI, PACKWISE AI and VayuGuard, plus selected platform work with OmniMedia and CogniCloud. Experience and reported outcomes are aligned to the latest supplied resume.\n\n## Creative direction
 
 This edition moves away from a full-screen 3D/WebGL concept. The visual language is more credible and business-focused: confident typography, generous spacing, a disciplined cobalt-blue palette, real project imagery, editorial case studies and restrained motion. It remains readable and responsive on mobile.
 
@@ -80,7 +80,7 @@ Install Chromium once with `npx playwright install chromium`. Build and run `npm
 
 ## Content integrity
 
-The case studies use the existing public content and images in `public/media`. Performance figures are not invented. Add only verifiable results with a clear source and reporting period, and publish client work only when approved.
+Client case studies use existing public profile captures and clearly labelled editorial covers where a source capture was not available. Reported follower and campaign figures are sourced from the supplied resume. Do not add further performance claims without a source and reporting period; publish client work only when approved.
 
 - Page content: `src/App.jsx`
 - Design system: `src/styles.css`
