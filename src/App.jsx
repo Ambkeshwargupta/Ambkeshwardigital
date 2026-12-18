@@ -130,11 +130,11 @@ function DeferredSilk() {
       if(timer)window.clearTimeout(timer);
     };
   },[]);
-  if(!ready)return <div className="silk-fallback" aria-hidden="true"/>;
-  return <Suspense fallback={<div className="silk-fallback" aria-hidden="true"/>}><SilkScene/></Suspense>;
+  if(!ready)return null;
+  return <Suspense fallback={null}><SilkScene/></Suspense>;
 }
 
-function Hero({isSmall,isReady}) {
+function Hero({isReady}) {
   const a=useRef(null),b=useRef(null),c=useRef(null),copy=useRef(null),actions=useRef(null);
   useEffect(()=>{
     if(!isReady)return;
@@ -155,7 +155,7 @@ function Hero({isSmall,isReady}) {
         <div className="hero-actions" ref={actions}><a className="button button-gold magnetic" data-magnetic href="#work">SEE THE WORK <ArrowDownRight size={17}/></a><a className="button button-text magnetic" data-magnetic href="#contact">START A PROJECT <ArrowUpRight size={16}/></a></div>
       </div>
       <div className="hero-silk-wrap" aria-label="Abstract liquid silk artwork">
-        {isSmall?<div className="silk-mobile-fallback" aria-hidden="true"/>:isReady?<DeferredSilk/>:<div className="silk-fallback" aria-hidden="true"/>}
+
         <div className="silk-curtain silk-curtain-left" aria-hidden="true"/><div className="silk-curtain silk-curtain-right" aria-hidden="true"/><div className="silk-caption"><span>FIG. 01</span><span>FORM / LIGHT / MOVEMENT</span></div><div className="silk-side-note">A MORE CONSIDERED KIND OF ATTENTION</div>
       </div>
     </div>
@@ -193,8 +193,27 @@ function Marquee() {
 }
 
 function CasePanel({item,onOpen}) {
-  const updateSpot=e=>{if(e.pointerType!=='mouse')return;const card=e.currentTarget.closest('.case-panel');if(!card)return;const rect=card.getBoundingClientRect();card.style.setProperty('--spot-x',(e.clientX-rect.left)+'px');card.style.setProperty('--spot-y',(e.clientY-rect.top)+'px');};
-  const clearSpot=e=>{const card=e.currentTarget.closest('.case-panel');if(card){card.style.removeProperty('--spot-x');card.style.removeProperty('--spot-y');}};
+  const updateSpot=e=>{
+    if(e.pointerType!=='mouse')return;
+    const card=e.currentTarget.closest('.case-panel');
+    if(!card)return;
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/Math.max(1,rect.width);
+    const y=(e.clientY-rect.top)/Math.max(1,rect.height);
+    card.style.setProperty('--spot-x',(e.clientX-rect.left)+'px');
+    card.style.setProperty('--spot-y',(e.clientY-rect.top)+'px');
+    card.style.setProperty('--tilt-x',((0.5-y)*8).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-y',((x-0.5)*9).toFixed(2)+'deg');
+  };
+  const clearSpot=e=>{
+    const card=e.currentTarget.closest('.case-panel');
+    if(card){
+      card.style.removeProperty('--spot-x');
+      card.style.removeProperty('--spot-y');
+      card.style.removeProperty('--tilt-x');
+      card.style.removeProperty('--tilt-y');
+    }
+  };
   return <article className="case-panel">
     <button className="case-panel-trigger" onClick={()=>onOpen(item)} onPointerMove={updateSpot} onPointerLeave={clearSpot} data-cursor="OPEN CASE" aria-label={'Open '+item.name+' case study'}>
       <div className="case-topline"><span>{item.id} / 04</span><span>{item.kind}</span><span className="case-index-arrow"><ArrowUpRight size={17}/></span></div>
@@ -496,7 +515,7 @@ function PageProgress() {
 }
 
 export default function App() {
-  const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}}),[isSmall,setIsSmall]=useState(()=>window.matchMedia('(max-width: 899px)').matches);
+  const [loaded,setLoaded]=useState(()=>{try{return sessionStorage.getItem('ambkeshwar-intro-seen')==='1';}catch{return false;}});
   const complete=useCallback(()=>{try{sessionStorage.setItem('ambkeshwar-intro-seen','1');}catch{}setLoaded(true);},[]);
   useEffect(()=>{
     const root=document.documentElement;
@@ -509,17 +528,12 @@ export default function App() {
     root.style.setProperty('--ease-soft',EASE.soft);
     root.style.setProperty('--ease-smooth',EASE.smooth);
   },[]);
-  useEffect(()=>{
-    const query=window.matchMedia('(max-width: 899px)');
-    const update=()=>setIsSmall(query.matches);
-    update();query.addEventListener?.('change',update);
-    return()=>query.removeEventListener?.('change',update);
-  },[]);
   return <div className="site-root">
-    {!loaded&&<Preloader onComplete={complete}/>}
+    <DeferredSilk/>
+    {!loaded&&<Preloader onComplete={complete}/>
     <SmoothScroll/><MotionOrchestrator/><MagneticButtons/>
     <div className="film-grain" aria-hidden="true"/><PageProgress/><Cursor/><Header/>
-    <main><Hero isSmall={isSmall} isReady={loaded}/><ProofStrip/><Marquee/><Work/><Services/><Process/><Experience/><ReviewAndFaq/><About/><Contact/></main>
+    <main><Hero isReady={loaded}/><ProofStrip/><Marquee/><Work/><Services/><Process/><Experience/><ReviewAndFaq/><About/><Contact/></main>
     <a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Request a free profile review on WhatsApp"><MessageCircle size={20}/><span>LET'S TALK</span></a>
     <Footer/>
   </div>;

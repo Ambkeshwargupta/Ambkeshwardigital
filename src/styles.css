@@ -256,3 +256,26 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
 .form-honeypot{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .form-status{min-height:1.4em;margin:12px 0 4px;color:var(--gold);font:10px/1.6 var(--mono);letter-spacing:.025em}
 .form-submit:disabled{opacity:.55;cursor:wait}
+
+/* One fixed 3D world sits behind every section; content remains above it. */
+.site-root{isolation:isolate;background:var(--ink)}
+.site-root>main,.site-root>footer{position:relative;z-index:2}
+.global-world{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;opacity:.92}
+.global-world canvas{display:block;width:100%;height:100%;pointer-events:none}
+.global-world:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 24%,rgba(7,6,5,.18) 100%)}
+.global-world-fallback:before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 75% 42%,rgba(198,161,91,.22),transparent 35%),radial-gradient(ellipse at 18% 72%,rgba(111,84,45,.17),transparent 42%);filter:blur(26px)}
+.hero{background:radial-gradient(ellipse at 78% 55%,rgba(198,161,91,.075),transparent 38%),rgba(11,10,9,.34)}
+.work-section{background:rgba(11,10,9,.82)}
+.process-section,.contact-section{background:rgba(242,235,224,.965)}
+.case-panel-trigger{position:relative;transform-style:preserve-3d;transform:perspective(1250px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.case-panel:before{transition:opacity .22s ease}
+@media(max-width:760px){
+  .global-world{opacity:.78}
+  .global-world:after{background:linear-gradient(90deg,rgba(7,6,5,.12),transparent 72%)}
+  .process-section,.contact-section{background:rgba(242,235,224,.985)}
+  .case-panel-trigger{transform:none;transition:none;will-change:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .global-world{opacity:.5}
+  .case-panel-trigger{transform:none!important;transition:none!important}
+}
