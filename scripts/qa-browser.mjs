@@ -47,6 +47,8 @@ try{
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       credentials:document.querySelectorAll('.credential-card').length,
       campusPrograms:document.querySelectorAll('.campus-card').length,
+      campusProofs:document.querySelectorAll('.campus-proof-image img').length,
+      orientationProof:document.querySelectorAll('.campus-extra-image img').length,
       campusOrientation:document.querySelectorAll('.campus-extra').length,
       canvasCount:document.querySelectorAll('canvas').length
     }));
@@ -58,6 +60,8 @@ try{
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
     assert.equal(layout.credentials,3,width+'px credentials are missing.');
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
+    assert.equal(layout.campusProofs,4,width+'px original campus-selection email screenshots are missing.');
+    assert.equal(layout.orientationProof,1,width+'px original Careers360 orientation screenshot is missing.');
     assert.equal(layout.campusOrientation,1,width+'px Careers360 orientation note is missing.');
     assert.deepEqual(layout.missingImages,[],width+'px has missing portfolio images.');
     assert.equal(layout.canvasCount,0,'Portfolio should not load a WebGL canvas.');

@@ -30,7 +30,7 @@ The result is original to Ambkeshwar Digital. It does not copy another studio's 
 
 ## Campus & community selections
 
-The Campus & Community section records four selection/approval announcements received in December 2026. The E-Summit ’27 MNIT Jaipur confirmation includes the referral code AMBKESHWAR50 and its referral URL. CampusCrew is labelled selected with portal onboarding/activation still requested. A Careers360 orientation-session reminder is explicitly labelled as an invitation, not a separate confirmed ambassador appointment. These distinctions are retained to keep the record accurate.
+The Campus & Community section records four selection/approval announcements received in December 2026. Each announcement includes its original uploaded email screenshot, displayed as a portfolio image preview and available in a click-to-enlarge lightbox. The Careers360 orientation invitation is also shown with its original email screenshot. The E-Summit ’27 MNIT Jaipur confirmation includes the referral code AMBKESHWAR50 and its referral URL. CampusCrew is labelled selected with portal onboarding/activation still requested. A Careers360 orientation-session reminder is explicitly labelled as an invitation, not a separate confirmed ambassador appointment. These distinctions are retained to keep the record accurate.
 
 ## Design details
 

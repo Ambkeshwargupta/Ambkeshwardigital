@@ -94,3 +94,56 @@
 .campus-extra-tag{grid-column:1}
 .campus-extra p{font-size:8px}
 }
+
+
+/* Real campus email evidence — the proof is part of the story */
+.campus-grid-proof{align-items:stretch}
+.campus-proof-card{min-width:0}
+.campus-proof-image{position:relative;display:block;width:100%;height:auto;aspect-ratio:1.72;padding:9px;border:1px solid rgba(217,189,141,.24);background:#F5F1E9;cursor:zoom-in;overflow:hidden;text-align:left}
+.campus-proof-image img{display:block;width:100%;height:100%;object-fit:contain;background:#F8F6F1;transition:transform .45s var(--ease)}
+.campus-proof-image:hover img{transform:scale(1.018)}
+.campus-proof-image>span{position:absolute;left:9px;right:9px;bottom:9px;display:flex;align-items:center;justify-content:space-between;padding:11px 12px;background:rgba(23,20,16,.91);color:var(--gold-light);font:7px var(--mono);letter-spacing:.11em;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}
+.campus-proof-image:hover>span,.campus-proof-image:focus-visible>span{opacity:1;transform:translateY(0)}
+.campus-card-content{min-width:0;display:flex;flex-direction:column}
+.campus-card-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:stretch;gap:24px;min-height:0;padding:17px}
+.campus-card-featured .campus-proof-image{height:100%;min-height:280px;aspect-ratio:auto;padding:12px}
+.campus-card-featured .campus-proof-image>span{left:12px;right:12px;bottom:12px}
+.campus-card-featured .campus-card-content{padding:5px 8px 2px 0}
+.campus-card:not(.campus-card-featured){padding:13px}
+.campus-card:not(.campus-card-featured) .campus-card-content{padding:0 8px 5px}
+.campus-card:not(.campus-card-featured) .campus-card-top{padding-top:16px}
+.campus-card:not(.campus-card-featured) .campus-card-copy{padding:18px 0 16px}
+.campus-card:not(.campus-card-featured) .campus-card-copy h3{font-size:29px}
+.campus-card:not(.campus-card-featured) .campus-card-bottom{margin-top:auto}
+.campus-code{align-items:center}
+.campus-extra-proof{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;gap:0;padding:0;border:1px solid #D8CCB9;background:var(--cream)}
+.campus-extra-image{position:relative;display:block;min-width:0;width:100%;min-height:225px;padding:11px;border:0;border-right:1px solid #D8CCB9;background:#F5F1E9;cursor:zoom-in;overflow:hidden}
+.campus-extra-image img{width:100%;height:100%;min-height:202px;object-fit:contain;background:#F8F6F1;transition:transform .4s var(--ease)}
+.campus-extra-image:hover img{transform:scale(1.015)}
+.campus-extra-image>span{position:absolute;left:11px;right:11px;bottom:11px;display:flex;justify-content:space-between;align-items:center;padding:10px 11px;background:rgba(23,20,16,.92);color:var(--gold-light);font:6px var(--mono);letter-spacing:.1em;opacity:0;transition:opacity .2s}
+.campus-extra-image:hover>span,.campus-extra-image:focus-visible>span{opacity:1}
+.campus-extra-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;padding:24px}
+.campus-extra-copy>small{color:#947A54;font:7px var(--mono);letter-spacing:.12em}
+.campus-extra-copy h3{margin:3px 0;color:var(--ink);font:500 28px/1 var(--serif)}
+.campus-extra-copy p{max-width:560px;margin:0;color:#776E62;font-size:9px;line-height:1.8;font-weight:300}
+.campus-extra-copy .campus-extra-tag{margin-top:7px;padding:7px 9px;border:1px solid #CFC2AE;color:#806644;font:6px var(--mono);letter-spacing:.1em;white-space:normal}
+.campus-footnote{margin-top:17px}
+@media(max-width:760px){
+.campus-card-featured{grid-template-columns:1fr;gap:15px;padding:13px}
+.campus-card-featured .campus-proof-image{min-height:0;aspect-ratio:1.7}
+.campus-card-featured .campus-card-content{padding:0 5px 4px}
+.campus-card:not(.campus-card-featured){padding:12px}
+.campus-proof-image>span,.campus-extra-image>span{opacity:1;transform:none}
+.campus-extra-proof{grid-template-columns:1fr}
+.campus-extra-image{min-height:0;aspect-ratio:1.65;border-right:0;border-bottom:1px solid #D8CCB9}
+.campus-extra-image img{min-height:0}
+.campus-extra-copy{padding:19px}
+}
+@media(max-width:480px){
+.campus-card-featured .campus-proof-image{aspect-ratio:1.45;padding:7px}
+.campus-card:not(.campus-card-featured) .campus-proof-image{aspect-ratio:1.55;padding:7px}
+.campus-card-featured .campus-card-copy h3{font-size:27px}
+.campus-extra-image{aspect-ratio:1.35;padding:8px}
+.campus-extra-copy h3{font-size:24px}
+.campus-extra-copy p{font-size:8px}
+}
