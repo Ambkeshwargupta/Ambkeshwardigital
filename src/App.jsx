@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const media=file=>import.meta.env.BASE_URL+'media/'+file;
 const resumeUrl=import.meta.env.BASE_URL+'Ambkeshwar_Gupta_Resume.docx';
-const apiBase=(import.meta.env.VITE_API_BASE_URL||'').replace(/\\/+$/,'');
+const apiBase=(import.meta.env.VITE_API_BASE_URL||'').replace(/\/+$/,'');
 const email='official.ambkeshwargupta@gmail.com';
 const whatsapp='https://wa.me/918109669064?text=Hi%20Ambkeshwar%2C%20I%27d%20like%20to%20discuss%20a%20project.';
 
