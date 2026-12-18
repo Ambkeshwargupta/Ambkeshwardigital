@@ -36,14 +36,16 @@ const contactSchema=z.object({
   website:z.string().max(200).optional().default('')
 });
 const connected=()=>mongoose.connection.readyState===1;
-const publicProject=p=>({id:p.id,slug:p.slug,name:p.name,kind:p.kind,city:p.city,image:p.image,alt:p.alt,instagram:p.instagram,intro:p.intro,problem:p.problem,work:p.work||[]});
+const publicProject=p=>{const fallback=seedProjects.find(seed=>seed.slug===p.slug)||{};return {id:p.id,slug:p.slug,name:p.name,kind:p.kind,city:p.city,image:p.image,alt:p.alt,instagram:p.instagram,intro:p.intro,problem:p.problem,result:p.result||fallback.result,work:p.work||[]};};
 
 app.get('/api/health',(_req,res)=>res.json({ok:true,status:'ok',database:connected()?'connected':'demo-mode',timestamp:new Date().toISOString()}));
 app.get('/api/projects',async(_req,res,next)=>{
   try{
     if(connected()){
       const docs=await Project.find({featured:true}).sort({id:1}).lean();
-      if(docs.length)return res.json({projects:docs.map(publicProject),source:'database'});
+      const storedSlugs=new Set(docs.map(project=>project.slug));
+      const complete=[...docs,...seedProjects.filter(project=>!storedSlugs.has(project.slug))];
+      if(complete.length)return res.json({projects:complete.map(publicProject),source:docs.length?'database+seed':'seed'});
     }
     return res.json({projects:seedProjects.map(publicProject),source:'seed'});
   }catch(error){return next(error);}

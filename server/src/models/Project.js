@@ -6,6 +6,7 @@ const schema = new mongoose.Schema({
   kind:{type:String,required:true,trim:true,maxlength:80},
   city:{type:String,required:true,trim:true,maxlength:100},
   image:{type:String,required:true,trim:true},
+  result:{type:String,trim:true,maxlength:160},
   alt:{type:String,required:true,trim:true,maxlength:180},
   instagram:{type:String,trim:true,maxlength:300},
   intro:{type:String,required:true,trim:true,maxlength:240},

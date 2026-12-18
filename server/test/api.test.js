@@ -8,9 +8,11 @@ test('health endpoint reports API status',async()=>{
   assert.equal(response.body.ok,true);
   assert.equal(response.body.status,'ok');
 });
-test('projects endpoint returns the four published case studies in demo mode',async()=>{
+test('projects endpoint returns all six published client case studies in demo mode',async()=>{
   const response=await request(app).get('/api/projects').expect(200);
-  assert.equal(response.body.projects.length,4);
+  assert.equal(response.body.projects.length,6);
+  assert.equal(response.body.projects[4].slug,'rewa-ac');
+  assert.equal(response.body.projects[4].result,'5,879 Instagram followers');
   assert.equal(response.body.projects[0].slug,'dheeraj-jewellers');
 });
 test('contact endpoint validates required fields',async()=>{

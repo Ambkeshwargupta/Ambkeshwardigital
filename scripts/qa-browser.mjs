@@ -115,9 +115,10 @@ try{
       canvasCount:document.querySelectorAll('canvas').length,
       globalWorldCount:document.querySelectorAll('.global-world').length,
       editorialHero:Boolean(document.querySelector('.hero-content h1 em')),
-      caseStudyCount:document.querySelectorAll('.project-image img').length
+      caseStudyCount:document.querySelectorAll('.project-image img').length,
+      projectImageFit:getComputedStyle(document.querySelector('.project-image img')).objectFit
     }));
-    assert.deepEqual(results.visualMode,{canvasCount:0,globalWorldCount:0,editorialHero:true,caseStudyCount:4});
+    assert.deepEqual(results.visualMode,{canvasCount:0,globalWorldCount:0,editorialHero:true,caseStudyCount:6,projectImageFit:'contain'});
     await context.close();
   }
   {
