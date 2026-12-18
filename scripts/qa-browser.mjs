@@ -41,9 +41,15 @@ try{
       heroVisible:Boolean(document.querySelector('.hero h1')?.getBoundingClientRect().width),
       sections:['#work','#services','#process','#about','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       eagerImagesMissing:[...document.images].filter(img=>img.loading!=='lazy'&&(!img.complete||img.naturalWidth===0)).map(img=>img.currentSrc||img.src),
-      canvasCount:document.querySelectorAll('canvas').length
+      canvasCount:document.querySelectorAll('canvas').length,
+      initiativeCards:document.querySelectorAll('.initiative-row').length,
+      projectInfoLayout:getComputedStyle(document.querySelector('.project-info')).display,
+      titleInsideCard:(()=>{const title=document.querySelector('.project-info h3')?.getBoundingClientRect();const card=document.querySelector('.project-card')?.getBoundingClientRect();return Boolean(title&&card&&title.left>=card.left&&title.right<=card.right);})()
     }));
     assert.ok(layout.documentWidth<=width+1,width+'px viewport has horizontal overflow: '+layout.documentWidth);
+    assert.equal(layout.initiativeCards,6,width+'px initiative cards are missing.');
+    assert.equal(layout.projectInfoLayout,'flex',width+'px project metadata is not laid out in a row.');
+    assert.ok(layout.titleInsideCard,width+'px project title overflowed its card.');
     assert.ok(layout.heroVisible,width+'px hero heading is not visible');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.deepEqual(layout.eagerImagesMissing,[],width+'px has a missing eager image');
