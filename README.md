@@ -16,15 +16,21 @@ The result is original to Ambkeshwar Digital. It does not copy another studio's 
 2. Six digital product and prototype initiatives.
 3. Six capabilities and a four-step working approach.
 4. Six professional experiences.
-5. About and education.
-6. Four skill/toolkit groups.
-7. Reels, research reports, campaign documents and page-growth archive.
-8. Three original appointment and offer-letter previews.
-9. Three testimonials reproduced from the previous portfolio.
-10. A clearly labelled independent D2C strategy exercise.
-11. Seven Canva practice concepts with a full-screen preview.
-12. Six marketing field notes.
-13. Résumé download and contact enquiry form.
+5. Four campus ambassador selections/approvals: Naukri Campus, E-Summit ’27 at MNIT Jaipur, Avantika University and CampusCrew.
+6. A separate Careers360 campus ambassador orientation invitation note (not represented as a confirmed selection).
+7. About and education.
+8. Four skill/toolkit groups.
+9. Reels, research reports, campaign documents and page-growth archive.
+10. Three original appointment and offer-letter previews.
+11. Three testimonials reproduced from the previous portfolio.
+12. A clearly labelled independent D2C strategy exercise.
+13. Seven Canva practice concepts with a full-screen preview.
+14. Six marketing field notes.
+15. Résumé download and contact enquiry form.
+
+## Campus & community selections
+
+The Campus & Community section records four selection/approval announcements received in December 2026. The E-Summit ’27 MNIT Jaipur confirmation includes the referral code AMBKESHWAR50 and its referral URL. CampusCrew is labelled selected with portal onboarding/activation still requested. A Careers360 orientation-session reminder is explicitly labelled as an invitation, not a separate confirmed ambassador appointment. These distinctions are retained to keep the record accurate.
 
 ## Design details
 

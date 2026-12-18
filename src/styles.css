@@ -35,3 +35,62 @@
 @media(max-width:480px){.section-inner{width:calc(100% - 32px)}.nav-wrap{width:calc(100% - 32px)}.hero{padding-top:47px}.hero-shell{width:calc(100% - 32px)}.hero h1{font-size:clamp(58px,13vw,72px)}.hero-description{font-size:12px}.hero-pretitle{font-size:6px;gap:7px}.hero-stage{min-height:345px}.hero-main-card{width:68%;height:74%;right:10%;padding:7px}.hero-main-card:after{inset:7px}.hero-image-caption{left:7px;right:7px;bottom:7px;padding:9px}.hero-image-caption b{font-size:15px}.hero-image-caption span{font-size:5px}.hero-float-one{width:30%;height:27%}.hero-float-two{width:25%;height:31%}.hero-orbit{width:61px;height:61px;font-size:23px}.hero-stage-top,.hero-stage-bottom{font-size:6px}.hero-footnote{font-size:6px;flex-direction:column;align-items:flex-start}.hero-scroll{font-size:6px}.intro-copy h2{font-size:clamp(37px,9vw,48px)}.impact-inner{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-intro{min-height:92px}.impact-cell{min-height:104px}.impact-cell strong{font-size:31px}.project-grid{grid-template-columns:1fr;gap:32px}.project-visual{aspect-ratio:.86}.project-title-row h3{font-size:26px}.product-row{grid-template-columns:22px 1fr 58px;gap:8px}.product-main h3{font-size:24px}.product-main>span{font-size:5px;letter-spacing:.015em}.product-link{font-size:6px;gap:4px}.product-row>p{font-size:8px}.capability-grid{grid-template-columns:1fr}.capability-card{min-height:165px}.capability-card h3{margin-top:25px}.capability-footer{flex-direction:column;gap:7px}.approach-grid{grid-template-columns:1fr}.approach-card,.approach-card+.approach-card,.approach-card:nth-child(3){min-height:155px;padding:16px 0 18px;border-left:0}.approach-card+.approach-card{border-top:1px solid rgba(217,189,141,.18)}.approach-card h3{margin-top:38px}.experience-detail h3{font-size:21px}.about-collage{min-height:345px}.about-facts{grid-template-columns:1fr}.archive-visuals{grid-template-columns:1fr}.archive-visual-image{aspect-ratio:1.2}.credential-card{grid-template-columns:1fr}.credential-image{border-right:0;border-bottom:1px solid #D8CCB9}.credential-image img{aspect-ratio:1.18}.credential-image>span{font-size:6px}.credential-text p{margin-bottom:3px}.testimonial{padding:20px}.strategy-signoff{padding:15px}.creative-grid{gap:17px 10px}.creative-card-meta strong{font-size:17px}.creative-card-meta>span{font-size:8px}.notes-grid{grid-template-columns:1fr}.note-card{min-height:0}.note-card h3{margin-top:23px}.contact-line{grid-template-columns:69px 1fr 15px}.contact-line strong{font-size:8px}.floating-contact{width:45px;height:45px;justify-content:center;padding:0}.floating-contact span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.marquee-track{animation:none}.intro-loader{display:none}.hero-scroll{animation:none}}
 @media(hover:none),(pointer:coarse){.custom-cursor{display:none}.project-hover-caption,.project-visual-arrow,.creative-card-image>span{opacity:1;transform:none}}
+
+
+/* Campus selections — an editorial record of student representation */
+.campus-section{background:var(--ink-2);color:var(--cream);position:relative;overflow:hidden}
+.campus-section:before{content:"";position:absolute;top:-260px;right:-180px;width:620px;height:620px;border:1px solid rgba(217,189,141,.13);border-radius:50%;box-shadow:0 0 0 38px rgba(217,189,141,.018),0 0 0 82px rgba(217,189,141,.014),0 0 0 128px rgba(217,189,141,.01);pointer-events:none}
+.campus-section .section-heading{position:relative;z-index:1}
+.campus-section .eyebrow{color:var(--gold-light)}
+.campus-section .section-heading h2{color:var(--cream)}
+.campus-section .section-heading h2 em{color:var(--gold-light)}
+.campus-section .section-heading>p{color:#B8AEA0;max-width:390px}
+.campus-topline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid rgba(217,189,141,.28);border-bottom:1px solid rgba(217,189,141,.28);color:#A99D8B;font:7px var(--mono);letter-spacing:.15em}
+.campus-topline span:last-child{color:var(--gold-light)}
+.campus-topline i{font-style:normal;color:#8F7958}
+.campus-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.campus-card{position:relative;min-height:292px;padding:22px 23px 18px;display:flex;flex-direction:column;background:linear-gradient(135deg,#29231b 0%,#211c16 100%);border:1px solid rgba(217,189,141,.24);transition:transform .35s var(--ease),border-color .3s,background .3s}
+.campus-card:hover{transform:translateY(-4px);border-color:rgba(217,189,141,.63);background:linear-gradient(135deg,#30271c 0%,#241e17 100%)}
+.campus-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.campus-mark{width:47px;height:47px;display:grid;place-items:center;border:1px solid rgba(217,189,141,.65);color:var(--gold-light);font:italic 16px var(--serif);letter-spacing:-.04em}
+.campus-number{padding-top:5px;color:#918574;font:7px var(--mono);letter-spacing:.12em}
+.campus-card-copy{padding:24px 0 17px}
+.campus-card-copy>small{display:flex;gap:8px;flex-wrap:wrap;color:#B9A27F;font:7px/1.7 var(--mono);letter-spacing:.1em}
+.campus-card-copy>small i{font-style:normal;color:#79694F}
+.campus-card-copy h3{margin:10px 0 5px;color:var(--cream);font:500 clamp(25px,2.8vw,34px)/.98 var(--serif);letter-spacing:-.02em}
+.campus-program{margin:0;color:var(--gold-light);font-size:10px;font-weight:500}
+.campus-detail{max-width:540px;margin:13px 0 0;color:#B7AEA1;font-size:9px;line-height:1.8;font-weight:300}
+.campus-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(217,189,141,.17)}
+.campus-status{display:flex;align-items:center;gap:8px;color:#D5C9B7;font:7px var(--mono);letter-spacing:.12em}
+.campus-status i{width:6px;height:6px;border-radius:50%;background:#AAB18A;box-shadow:0 0 0 4px rgba(170,177,138,.1)}
+.campus-card-bottom>a{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(217,189,141,.3);color:var(--gold-light);transition:background .2s,color .2s}
+.campus-card-bottom>a:hover{background:var(--gold-light);color:var(--ink)}
+.campus-code{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin-top:15px;padding:10px 12px;background:rgba(217,189,141,.08);border:1px solid rgba(217,189,141,.2)}
+.campus-code>span{color:#A89A84;font:6px var(--mono);letter-spacing:.13em}
+.campus-code strong{color:var(--gold-light);font:500 12px var(--mono);letter-spacing:.1em}
+.campus-code>a{margin-left:auto;display:flex;align-items:center;gap:5px;color:#D9C6A7;font:6px var(--mono);letter-spacing:.08em}
+.campus-extra{position:relative;z-index:1;display:grid;grid-template-columns:65px 1fr auto;align-items:center;gap:18px;margin-top:18px;padding:19px 21px;background:var(--cream);color:var(--ink)}
+.campus-extra-mark{width:49px;height:49px;display:grid;place-items:center;border:1px solid #B99A6C;color:#826B4B;font:italic 15px var(--serif)}
+.campus-extra>div:nth-child(2)>small{color:#947A54;font:7px var(--mono);letter-spacing:.12em}
+.campus-extra h3{margin:6px 0 4px;font:500 22px/1 var(--serif)}
+.campus-extra p{max-width:710px;margin:0;color:#776E62;font-size:8px;line-height:1.7;font-weight:300}
+.campus-extra-tag{padding:7px 9px;border:1px solid #CFC2AE;color:#806644;font:6px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.campus-footnote{position:relative;z-index:1;margin:15px 0 0;color:#948979;font:7px/1.7 var(--mono);letter-spacing:.03em}
+@media(max-width:760px){
+.campus-grid{grid-template-columns:1fr;gap:11px}
+.campus-card{min-height:0;padding:19px 18px 16px}
+.campus-card-copy{padding:19px 0 16px}
+.campus-card-copy h3{font-size:30px}
+.campus-extra{grid-template-columns:44px 1fr;gap:12px;padding:16px}
+.campus-extra-mark{width:40px;height:40px;font-size:13px}
+.campus-extra h3{font-size:20px}
+.campus-extra-tag{grid-column:2;justify-self:start}
+}
+@media(max-width:480px){
+.campus-topline{font-size:6px}
+.campus-card{padding:17px 15px 14px}
+.campus-card-copy h3{font-size:27px}
+.campus-extra{grid-template-columns:1fr;gap:10px}
+.campus-extra-tag{grid-column:1}
+.campus-extra p{font-size:8px}
+}

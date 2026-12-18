@@ -40,12 +40,14 @@ try{
       documentWidth:document.documentElement.scrollWidth,
       bodyWidth:document.body.scrollWidth,
       heroVisible:Boolean(document.querySelector('.hero h1')?.getBoundingClientRect().width),
-      sections:['#work','#products','#capabilities','#approach','#experience','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#notes','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
+      sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#notes','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
       productCount:document.querySelectorAll('.product-row').length,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       credentials:document.querySelectorAll('.credential-card').length,
+      campusPrograms:document.querySelectorAll('.campus-card').length,
+      campusOrientation:document.querySelectorAll('.campus-extra').length,
       canvasCount:document.querySelectorAll('canvas').length
     }));
     assert.ok(layout.documentWidth<=width+1,width+'px viewport has horizontal overflow: '+layout.documentWidth);
@@ -55,6 +57,8 @@ try{
     assert.equal(layout.productCount,6,width+'px product projects are missing.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
     assert.equal(layout.credentials,3,width+'px credentials are missing.');
+    assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
+    assert.equal(layout.campusOrientation,1,width+'px Careers360 orientation note is missing.');
     assert.deepEqual(layout.missingImages,[],width+'px has missing portfolio images.');
     assert.equal(layout.canvasCount,0,'Portfolio should not load a WebGL canvas.');
     assert.deepEqual(errors,[],width+'px JavaScript errors: '+errors.join('; '));
