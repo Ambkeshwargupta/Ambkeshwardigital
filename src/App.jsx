@@ -14,6 +14,7 @@ const mediaSrcSet = (file,format) => {
   return [360,640].map(width => import.meta.env.BASE_URL + 'media/' + stem + '-' + width + '.' + format + ' ' + width + 'w').join(', ');
 };
 const whatsapp = 'https://wa.me/918109669064?text=Hi%20Ambkeshwar%2C%20I%27d%20like%20to%20discuss%20a%20project.';
+const contactApi = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 const cases = [
   {id:'01',name:'Dheeraj Jewellers',kind:'JEWELLERY / REWA',city:'REWA, MADHYA PRADESH',image:'dheeraj-jewellers.jpg',alt:'Archived Instagram profile capture for Dheeraj Jewellers, Rewa',instagram:'https://www.instagram.com/dheerajjewellersrewa/',intro:'Making a local jeweller easier to discover — and easier to trust.',problem:'The business needed a more consistent social presence that could answer everyday jewellery questions, show the work clearly and stay visible to local buyers.',work:['Gold and silver rate-led posts to give people a reason to return.','Educational reels that make product knowledge easier to understand.','Product showcases built around detail, trust and local relevance.']},
@@ -248,7 +249,17 @@ function CaseStudy({item,onClose}) {
 function Work() {
   const section=useRef(null),viewport=useRef(null),track=useRef(null);
   const [active,setActive]=useState(null);
+  const [projectItems,setProjectItems]=useState(cases);
   const closeCase=useCallback(()=>setActive(null),[]);
+  useEffect(()=>{
+    if(!contactApi)return;
+    let cancelled=false;
+    fetch(contactApi+'/api/projects')
+      .then(response=>{if(!response.ok)throw new Error('Project API unavailable');return response.json();})
+      .then(payload=>{if(!cancelled&&Array.isArray(payload.projects)&&payload.projects.length)setProjectItems(payload.projects);})
+      .catch(()=>{});
+    return()=>{cancelled=true;};
+  },[]);
   useEffect(()=>{
     const desktop=window.matchMedia('(min-width: 900px)').matches;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -269,7 +280,7 @@ function Work() {
       <div className="work-heading"><div><span className="section-overline">A LOCAL POINT OF VIEW</span><h2><span className="heading-line-wrap"><span className="heading-line">Work that</span></span><span className="heading-line-wrap"><em className="heading-line">gets noticed.</em></span></h2></div><p>Four businesses. Four different audiences. The same starting point: understand what makes the business worth choosing, then make that visible.</p></div>
       <div className="gallery-caption"><span>THE BRAND ARCHIVE <i>—</i> 01—04</span><span>SCROLL TO MOVE THROUGH THE WORK <ArrowDown size={13}/></span></div>
     </div>
-    <div className="gallery-viewport" ref={viewport}><div className="gallery-track" ref={track}>{cases.map(item=><CasePanel key={item.id} item={item} onOpen={setActive}/>)}</div></div>
+    <div className="gallery-viewport" ref={viewport}><div className="gallery-track" ref={track}>{projectItems.map(item=><CasePanel key={item.id} item={item} onOpen={setActive}/>)}</div></div>
     <div className="section-shell gallery-bottom"><div className="gallery-progress"><i/></div><span>SELECT A PROJECT TO OPEN ITS CASE FILE</span></div>
     <AnimatePresence>{active&&<CaseStudy item={active} onClose={closeCase}/>}</AnimatePresence>
   </section>;
@@ -329,11 +340,39 @@ function About() {
 }
 
 function Contact() {
-  const submit=e=>{
+  const [status,setStatus]=useState('');
+  const [sending,setSending]=useState(false);
+  const submit=async e=>{
     e.preventDefault();
-    const data=new FormData(e.currentTarget);
-    const subject='Project enquiry — '+(data.get('business')||data.get('name')||'Ambkeshwar Digital');
-    const body=['Name: '+data.get('name'),'Email: '+data.get('email'),'Business: '+(data.get('business')||'Not provided'),'','Project brief:',data.get('brief')].join('\n');
+    if(sending)return;
+    const form=e.currentTarget;
+    const data=new FormData(form);
+    if(data.get('website')){
+      form.reset();
+      setStatus('Thank you — your message has been received.');
+      return;
+    }
+    const payload={name:data.get('name'),email:data.get('email'),business:data.get('business'),brief:data.get('brief'),website:data.get('website')};
+    const subject='Project enquiry — '+(payload.business||payload.name||'Ambkeshwar Digital');
+    const body=['Name: '+payload.name,'Email: '+payload.email,'Business: '+(payload.business||'Not provided'),'','Project brief:',payload.brief].join('\\n');
+    if(contactApi){
+      setSending(true);
+      setStatus('Sending your brief…');
+      try{
+        const response=await fetch(contactApi+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const result=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(result.message||'The contact service is unavailable.');
+        form.reset();
+        setStatus('Thank you — your brief has been sent. I’ll be in touch soon.');
+        return;
+      }catch(error){
+        setStatus('The online form is unavailable right now. Opening an email draft as a backup.');
+      }finally{
+        setSending(false);
+      }
+    }else{
+      setStatus('Opening a pre-filled email draft in your mail app…');
+    }
     window.location.href='mailto:official.ambkeshwargupta@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   };
   return <section className="contact-section" id="contact"><div className="contact-inner section-shell">
@@ -345,11 +384,13 @@ function Contact() {
         <a className="contact-method" href="mailto:official.ambkeshwargupta@gmail.com"><span>EMAIL</span><strong>official.ambkeshwargupta@gmail.com</strong><ArrowUpRight size={18}/></a>
       </div>
       <form className="contact-form" data-reveal onSubmit={submit}>
+        <div className="form-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
         <div className="form-row"><label>YOUR NAME<input name="name" autoComplete="name" required placeholder="Name"/></label><label>EMAIL ADDRESS<input name="email" type="email" autoComplete="email" required placeholder="you@business.com"/></label></div>
         <label>BUSINESS / BRAND<input name="business" autoComplete="organization" placeholder="Your brand"/></label>
         <label>WHAT DO YOU HAVE IN MIND?<textarea name="brief" rows="3" required placeholder="A few lines about the project, the challenge or the idea…"/></label>
-        <button className="form-submit magnetic" data-magnetic type="submit">SEND THE BRIEF <ArrowUpRight size={17}/></button>
-        <small className="form-note">This opens a pre-filled email in your mail app. Nothing is stored on this website.</small>
+        <button className="form-submit magnetic" data-magnetic type="submit" disabled={sending}>{sending?'SENDING…':'SEND THE BRIEF'} <ArrowUpRight size={17}/></button>
+        <p className="form-status" role="status" aria-live="polite">{status}</p>
+        <small className="form-note">{contactApi?'Messages are sent securely through the portfolio contact service.':'This opens a pre-filled email in your mail app. No message is stored on this website.'}</small>
       </form>
     </div>
     <div className="contact-bottomline"><span>GOOD WORK STARTS WITH A GOOD CONVERSATION.</span><span>AMBKESHWAR DIGITAL <i>© 2026</i></span></div>

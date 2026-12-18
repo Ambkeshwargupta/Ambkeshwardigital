@@ -251,3 +251,8 @@ html.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
   .footer-socials{gap:10px 12px}
   .footer-socials a{font-size:7px}
 }
+
+/* Contact API feedback + accessible anti-spam field */
+.form-honeypot{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.form-status{min-height:1.4em;margin:12px 0 4px;color:var(--gold);font:10px/1.6 var(--mono);letter-spacing:.025em}
+.form-submit:disabled{opacity:.55;cursor:wait}
