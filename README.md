@@ -1,39 +1,48 @@
 # Ambkeshwar Digital
 
-A responsive, editorial portfolio for Ambkeshwar Gupta — focused on digital marketing, brand growth, creative production and business development.
+A responsive, premium editorial portfolio for Ambkeshwar Gupta — focused on digital marketing, brand strategy, creative production and business development.
 
 **Live site:** https://ambkeshwargupta.github.io/Ambkeshwardigital/
 
-## Design direction
+## Creative direction
 
-Warm paper, deep ink and muted brass. The portfolio prioritises original project captures, clear project storytelling, generous spacing and quiet motion. Its design takes cues from high-end editorial and photography-led portfolios without copying another studio's identity or exact layouts.
+The site's original ink, cream and gold identity has been retained and art-directed into a more cinematic editorial system. The visual approach draws on design principles seen in premium independent portfolios: restrained colour, expressive typography, art-directed image layouts, distinct project storytelling and intentional motion.
 
-The site deliberately avoids a 3D/WebGL hero, animated gradients, stock 3D objects and generic AI-styled illustration. It uses original portfolio material supplied with the previous website.
+The result is original to Ambkeshwar Digital. It does not copy another studio's exact layout, brand identity or assets. It prioritises Ambkeshwar's supplied project images, page captures, creative work, documents and credentials over stock illustration or generic AI imagery.
 
 ## Portfolio contents
 
-1. Seven selected pages/projects: six managed business pages and HER VOICE Media.
-2. Product and prototype work: OmniMedia, CogniCloud, OfferShield, FasalSathi, PACKWISE and VayuGuard.
-3. Capabilities and working approach.
+1. Seven selected brand and creator projects.
+2. Six digital product and prototype initiatives.
+3. Six capabilities and a four-step working approach.
 4. Six professional experiences.
-5. A short About section and a separate marketing/creative/research/toolkit section.
-6. Archive: two edited brand reels, a HER VOICE carousel, campaign documents, a 30-page research report and managed-pages portfolio.
-7. Three original appointment/offer-letter previews with a document lightbox.
-8. Selected testimonials from the previous portfolio.
-9. A clearly labelled independent D2C strategy exercise.
-10. Seven Canva practice concepts with a full-screen image preview and a clear non-commissioned-work disclaimer.
-11. Marketing field notes, final CTA and contact enquiry form.
-12. Downloadable résumé.
+5. About and education.
+6. Four skill/toolkit groups.
+7. Reels, research reports, campaign documents and page-growth archive.
+8. Three original appointment and offer-letter previews.
+9. Three testimonials reproduced from the previous portfolio.
+10. A clearly labelled independent D2C strategy exercise.
+11. Seven Canva practice concepts with a full-screen preview.
+12. Six marketing field notes.
+13. Résumé download and contact enquiry form.
+
+## Design details
+
+- Ink-black, warm cream and muted gold palette.
+- Cormorant Garamond editorial display typography, Manrope body text and DM Mono labels.
+- Custom AG monogram, animated intro mark, contour-line ornament and social-preview artwork.
+- Asymmetric project collage, category filtering and project case-study overlays.
+- Subtle GSAP reveal motion, responsive navigation, desktop custom cursor and reduced-motion support.
+- No Three.js or WebGL dependency.
+- Original portfolio assets rather than generated stock graphics.
 
 ## Technology
 
 - React 19 + Vite
-- GSAP + ScrollTrigger for restrained reveal motion
+- GSAP + ScrollTrigger
 - Lucide icons
 - Optional Express + MongoDB contact API
 - GitHub Actions + GitHub Pages deployment
-
-There is no Three.js runtime or WebGL canvas.
 
 ## Run locally
 
@@ -44,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal. Do not open `index.html` directly. Keep the development terminal running while previewing the site.
+Open the Vite URL shown in the terminal. Do not open `index.html` directly.
 
 Production build:
 
@@ -55,34 +64,13 @@ npm run preview
 
 ## Optional contact API
 
-The front end uses a mail-draft fallback when `VITE_API_BASE_URL` is not set. To use the Express contact API:
-
-```bash
-npm run server:install
-```
-
-Copy `server/.env.example` to `server/.env`, set `MONGO_URI`, then run:
-
-```bash
-npm run server:dev
-npm run server:test
-```
-
-Create a root `.env` file with the deployed API base URL:
-
-```bash
-VITE_API_BASE_URL=https://your-api.example.com
-```
-
-Restart Vite after changing environment values.
+The front end uses a mail-draft fallback when `VITE_API_BASE_URL` is not set. To use the Express contact API, install the server dependencies with `npm run server:install`, configure `server/.env` from `server/.env.example`, and set `VITE_API_BASE_URL` in the root `.env` file.
 
 ## Deploy
 
-The static site is deployed by GitHub Actions to GitHub Pages on pushes to `main`. The optional Express API should be deployed separately (for example, Render) with MongoDB Atlas. See `render.yaml` and `server/.env.example`.
+GitHub Actions publishes the static site to GitHub Pages on pushes to `main`. The optional Express API should be deployed separately.
 
 ## Browser QA
-
-Install Chromium once with:
 
 ```bash
 npx playwright install chromium
@@ -90,20 +78,12 @@ npm run build
 npm run test:browser
 ```
 
-The browser suite checks desktop/tablet/mobile widths, navigation focus handling, image loading, the case-study modal, reduced-motion preferences and layout overflow.
+The browser suite checks desktop/tablet/mobile widths, all project imagery, navigation focus handling, case-study modal behaviour, reduced-motion preferences and responsive layout overflow.
 
-## Content and attribution
+## Content notes
 
-- Follower counts are historical snapshots from the original portfolio, not live analytics.
-- Testimonials are reproduced from the previous portfolio and retain the attribution shown there.
-- Canva designs are practice concepts, not commissioned, endorsed or published brand campaigns.
+- Follower counts are historical snapshots from the supplied portfolio, not live analytics.
+- Testimonials are reproduced from the previous portfolio, retaining the attribution shown there.
+- Canva designs are independent practice concepts, not commissioned, endorsed or published brand campaigns.
 - The D2C growth plan is a self-initiated strategy exercise, not a claimed client result.
 - Project descriptions avoid unpublished client data and unsupported performance claims.
-
-## Main files
-
-- `src/App.jsx` — portfolio sections and content
-- `src/styles.css` — editorial design system and responsive rules
-- `index.html` — SEO and social metadata
-- `public/media/` — original portfolio images, captures, documents and creative work
-- `server/src/` — optional contact API
