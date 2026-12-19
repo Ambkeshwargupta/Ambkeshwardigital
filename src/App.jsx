@@ -237,6 +237,8 @@ const canvas=canvasRef.current;
 const hero=canvas?.closest('.hero');
 if(!canvas||!hero||window.matchMedia('(max-width: 760px)').matches)return;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lowPower=(navigator.hardwareConcurrency||8)<=4||((navigator.deviceMemory||8)<=4);
+if(lowPower&&!reduced)return;
 let gl=null,program=null,buffer=null,raf=0,timer=0,resizeObserver=null,intersectionObserver=null;
 let isInView=false,isPageVisible=document.visibilityState==='visible';
 let mouseX=.78,mouseY=.52,uniforms={};
@@ -318,7 +320,7 @@ return true;
 const resize=()=>{
 if(!gl)return;
 const rect=canvas.getBoundingClientRect();
-const areaScale=Math.min(1,1100/Math.max(1,rect.width),660/Math.max(1,rect.height));
+const areaScale=Math.min(.88,900/Math.max(1,rect.width),540/Math.max(1,rect.height));
 const ratio=Math.min(window.devicePixelRatio||1,1)*areaScale;
 const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
 if(canvas.width!==width||canvas.height!==height){
@@ -335,7 +337,7 @@ if(reduced||!isInView||!isPageVisible||raf||timer||!gl)return;
 timer=window.setTimeout(()=>{
 timer=0;
 if(isInView&&isPageVisible)raf=requestAnimationFrame(draw);
-},42);
+},55);
 };
 const draw=now=>{
 raf=0;
@@ -889,11 +891,22 @@ useEffect(()=>{
 const mm=gsap.matchMedia();
 mm.add('(prefers-reduced-motion: no-preference)',()=>{
 const cleanups=[];
+const marquee=document.querySelector('.marquee');
+const marqueeTrack=marquee?.querySelector('.marquee-track');
+let marqueeObserver=null;
+if(marquee&&marqueeTrack&&'IntersectionObserver'in window){
+marqueeObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{marqueeTrack.style.animationPlayState=entry.isIntersecting?'running':'paused';});
+},{threshold:0});
+marqueeObserver.observe(marquee);
+cleanups.push(()=>{marqueeObserver?.disconnect();marqueeTrack.style.removeProperty('animation-play-state');});
+}
+
 const ctx=gsap.context(()=>{
 const heroTimeline=gsap.timeline({defaults:{ease:'power3.out'}});
 heroTimeline
-.fromTo('.hero-pretitle',{y:18,autoAlpha:0,filter:'blur(5px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:.7},0)
-.fromTo('.hero-title-line > span',{yPercent:118,rotationX:-17,filter:'blur(9px)'},{yPercent:0,rotationX:0,filter:'blur(0px)',duration:1.18,stagger:.13,ease:'power4.out'},.12)
+.fromTo('.hero-pretitle',{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.62},0)
+.fromTo('.hero-title-line > span',{yPercent:112,rotationX:-10,autoAlpha:0},{yPercent:0,rotationX:0,autoAlpha:1,duration:.92,stagger:.1,ease:'power3.out'},.1)
 .fromTo('.hero-description,.hero-ctas,.hero-proof-strip,.hero-footnote',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.11,ease:'power3.out'},.48)
 .fromTo('.hero-stage',{y:42,autoAlpha:0,scale:.94,rotationY:-9,rotationX:3},{y:0,autoAlpha:1,scale:1,rotationY:0,rotationX:0,duration:1.35,ease:'power3.out'},.18);
 gsap.to('.hero-stage',{y:-22,scale:.99,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.65}});
@@ -950,14 +963,36 @@ const nodes=visual.querySelectorAll('.reveal-node');
 if(paths.length)gsap.to(paths,{strokeDashoffset:0,duration:1.45,stagger:.07,ease:'power2.inOut',scrollTrigger:{trigger:visual,start:'top 88%',once:true}});
 if(nodes.length)gsap.fromTo(nodes,{scale:.35,transformOrigin:'50% 50%',autoAlpha:0},{scale:1,autoAlpha:1,duration:.65,stagger:.1,ease:'back.out(1.6)',scrollTrigger:{trigger:visual,start:'top 85%',once:true,delay:index*.04}});
 });
-gsap.to('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring',{rotation:360,transformOrigin:'50% 50%',duration:34,ease:'none',repeat:-1});
-gsap.utils.toArray('.hero-float-card').forEach((el,i)=>gsap.to(el,{y:i?'-=8':'+=8',duration:4+i*.7,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+// Infinite decorative motion runs only while its own section is visible.
+const orbitTargets=gsap.utils.toArray('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring');
+orbitTargets.forEach(target=>{
+const section=target.closest('section')||target;
+const orbit=gsap.to(target,{rotation:360,transformOrigin:'50% 50%',duration:42,ease:'none',repeat:-1,paused:true});
+const trigger=ScrollTrigger.create({
+trigger:section,start:'top bottom',end:'bottom top',
+onEnter:()=>orbit.play(),onEnterBack:()=>orbit.play(),
+onLeave:()=>orbit.pause(),onLeaveBack:()=>orbit.pause()
+});
+cleanups.push(()=>{trigger.kill();orbit.kill();});
+});
+const floatCards=gsap.utils.toArray('.hero-float-card');
+if(floatCards.length){
+const floatTimeline=gsap.timeline({repeat:-1,yoyo:true,paused:true});
+floatCards.forEach((el,i)=>floatTimeline.to(el,{y:i?'-=6':'+=6',duration:5+i*.7,ease:'sine.inOut'},0));
+const heroLoopTrigger=ScrollTrigger.create({
+trigger:'.hero',start:'top bottom',end:'bottom top',
+onEnter:()=>floatTimeline.play(),onEnterBack:()=>floatTimeline.play(),
+onLeave:()=>floatTimeline.pause(),onLeaveBack:()=>floatTimeline.pause()
+});
+cleanups.push(()=>{heroLoopTrigger.kill();floatTimeline.kill();});
+}
 gsap.to('.hero-contours',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+
 
 [['.archive-visuals','.archive-visual-image img'],['.document-list','.document-thumb img']].forEach(([containerSelector,imageSelector])=>{
 gsap.utils.toArray(containerSelector).forEach(container=>{
 const images=container.querySelectorAll(imageSelector);
-if(images.length)gsap.fromTo(images,{scale:1.055,filter:'saturate(.82)'},{scale:1,filter:'saturate(1)',duration:.95,stagger:.075,ease:'power2.out',clearProps:'transform,filter',scrollTrigger:{trigger:container,start:'top 86%',once:true}});
+if(images.length)gsap.fromTo(images,{scale:1.035},{scale:1,duration:.72,stagger:.06,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:container,start:'top 86%',once:true}});
 });
 });
 
