@@ -100,7 +100,10 @@ try{
       orientationProof:document.querySelectorAll('.campus-extra-image .campus-email-preview').length,
       campusOrientation:document.querySelectorAll('.campus-extra').length,
       campusEmailVariants:[...document.querySelectorAll('.campus-proof-image .campus-email-preview')].map(el=>[...el.classList].find(name=>name.startsWith('campus-email-'))||'').length,
-      canvasCount:document.querySelectorAll('canvas').length
+      heroAtmosphereCanvasCount:document.querySelectorAll('.hero-atmosphere-canvas').length,
+      projectReelTrackDisplay:getComputedStyle(document.querySelector('.project-reel-viewport .project-grid')||document.body).display,
+      projectReelPinned:Boolean(document.querySelector('[data-project-reel]')?.parentElement?.classList.contains('pin-spacer')),
+      canvasCount:document.querySelectorAll('canvas:not(.hero-atmosphere-canvas)').length
     }));
     assert.ok(layout.documentWidth<=width+1,width+'px viewport has horizontal overflow: '+layout.documentWidth);
     assert.ok(layout.heroVisible,width+'px hero heading is not visible');
@@ -162,7 +165,10 @@ try{
     assert.equal(layout.campusOrientation,1,width+'px Careers360 selection explanation is missing.');
     assert.equal(layout.campusEmailVariants,4,width+'px campus email preview variants are missing.');
     assert.deepEqual(layout.missingImages,[],width+'px has missing portfolio images.');
-    assert.equal(layout.canvasCount,0,'Portfolio should not load a WebGL canvas.');
+    assert.equal(layout.canvasCount,0,'Portfolio should not load an unapproved canvas.');
+    assert.equal(layout.heroAtmosphereCanvasCount,1,width+'px interactive hero atmosphere is missing.');
+    if(width>=1100)assert.equal(layout.projectReelTrackDisplay,'flex',width+'px work reel did not switch to its horizontal layout.');
+    if(width>=1100)assert.ok(layout.projectReelPinned,width+'px work reel is not pinned for scroll choreography.');
     assert.deepEqual(errors,[],width+'px JavaScript errors: '+errors.join('; '));
     await page.screenshot({path:outputDirectory+'/viewport-'+width+'.png',fullPage:false,animations:'disabled'});
     results.viewports.push(layout);
@@ -261,7 +267,8 @@ try{
     const state=await page.evaluate(()=>({
       preference:matchMedia('(prefers-reduced-motion: reduce)').matches,
       marqueeAnimation:getComputedStyle(document.querySelector('.marquee-track')).animationDuration,
-      canvasCount:document.querySelectorAll('canvas').length
+      heroAtmosphere:document.querySelectorAll('.hero-atmosphere-canvas').length===1,
+      canvasCount:document.querySelectorAll('canvas:not(.hero-atmosphere-canvas)').length
     }));
     assert.ok(state.preference,'Reduced-motion preference was not applied.');
     assert.ok(['1e-05s','0.00001s','0s'].includes(state.marqueeAnimation),'Reduced motion was not respected.');
