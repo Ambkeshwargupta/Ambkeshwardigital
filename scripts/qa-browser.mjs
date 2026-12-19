@@ -80,7 +80,7 @@ try{
       certificationGroups:document.querySelectorAll('.learning-provider-group').length,
       credentialThumbnails:document.querySelectorAll('.learning-card-visual').length,
       officialBadgeImages:document.querySelectorAll('.learning-badge-image').length,
-      courseRecordPanels:document.querySelectorAll('.learning-badge-fallback').length,
+      courseRecordPanels:document.querySelectorAll('.learning-badge-fallback:not([style*="display: none"])').length,
       issuerBadgeLinks:document.querySelectorAll('.learning-card-foot-actions a').length,
       badgeImageFit:getComputedStyle(document.querySelector('.learning-badge-image')||document.body).objectFit,
       badgeImageAltCount:[...document.querySelectorAll('.learning-badge-image')].filter(img=>Boolean(img.alt)).length,
