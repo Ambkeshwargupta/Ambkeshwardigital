@@ -332,7 +332,7 @@ const fragmentSource=[
 ' float alpha=.9;',
 ' gl_FragColor=vec4(colour,alpha);',
 '}'
-].join('\\n');
+].join('\n');
 const compile=(type,source)=>{
 const shader=gl.createShader(type);
 gl.shaderSource(shader,source);gl.compileShader(shader);
