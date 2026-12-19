@@ -189,7 +189,7 @@ understand:<svg viewBox="0 0 320 150" role="presentation">
 <path className="draw-path" d="M124 87C132 73 145 67 158 67C171 67 184 73 192 87" fill="none" stroke="currentColor" strokeWidth="1.3" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
 <circle cx="158" cy="57" r="10" fill="none" stroke="currentColor" strokeWidth="1.3"/>
 <path d="M140 96C143 84 149 79 158 79C167 79 173 84 176 96" fill="none" stroke="currentColor" strokeWidth="1.3"/>
-<circle className="reveal-node" cx="92" cy="40" r="4" fill="#D9BD8D"/><circle className="reveal-node" cx="229" cy="48" r="3" fill="#D9BD8D"/><circle className="reveal-node" cx="210" cy="119" r="4" fill="#D9BD8D"/>
+<circle className="reveal-node" cx="92" cy="40" r="4" fill="#06B6D4"/><circle className="reveal-node" cx="229" cy="48" r="3" fill="#06B6D4"/><circle className="reveal-node" cx="210" cy="119" r="4" fill="#06B6D4"/>
 <path d="M30 34H80M240 106H292" stroke="currentColor" strokeWidth=".8" opacity=".35"/>
 <text x="30" y="25" className="art-label">LISTEN FIRST</text><text x="239" y="96" className="art-label">OBSERVE</text>
 </svg>,
@@ -197,32 +197,32 @@ angle:<svg viewBox="0 0 320 150" role="presentation">
 <path className="draw-path" d="M37 42L140 68L283 25M37 112L140 84L283 123" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".6"/>
 <path className="draw-path prism-edge" d="M160 29L206 75L160 121L114 75Z" fill="rgba(217,189,141,.10)" stroke="currentColor" strokeWidth="1.2" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
 <path d="M160 29V121M114 75H206" stroke="currentColor" strokeWidth=".7" opacity=".3"/>
-<path className="draw-path" d="M37 42L113 75M37 112L113 75M207 75L283 25M207 75L283 123" fill="none" stroke="#D9BD8D" strokeWidth="1.2" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
-<circle className="reveal-node" cx="37" cy="42" r="5" fill="#D9BD8D"/><circle className="reveal-node" cx="37" cy="112" r="5" fill="#D9BD8D"/><circle className="reveal-node" cx="283" cy="25" r="5" fill="#D9BD8D"/><circle className="reveal-node" cx="283" cy="123" r="5" fill="#D9BD8D"/>
-<circle cx="160" cy="75" r="12" fill="#D9BD8D"/><path d="M155 75H165M160 70V80" stroke="#211C16" strokeWidth="1.2"/>
+<path className="draw-path" d="M37 42L113 75M37 112L113 75M207 75L283 25M207 75L283 123" fill="none" stroke="#06B6D4" strokeWidth="1.2" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle className="reveal-node" cx="37" cy="42" r="5" fill="#06B6D4"/><circle className="reveal-node" cx="37" cy="112" r="5" fill="#06B6D4"/><circle className="reveal-node" cx="283" cy="25" r="5" fill="#06B6D4"/><circle className="reveal-node" cx="283" cy="123" r="5" fill="#06B6D4"/>
+<circle cx="160" cy="75" r="12" fill="#06B6D4"/><path d="M155 75H165M160 70V80" stroke="#15263A" strokeWidth="1.2"/>
 <text x="18" y="27" className="art-label">AUDIENCE</text><text x="18" y="136" className="art-label">NEED</text><text x="252" y="14" className="art-label">VALUE</text><text x="249" y="143" className="art-label">MESSAGE</text>
 </svg>,
 create:<svg viewBox="0 0 320 150" role="presentation">
 <rect x="58" y="20" width="142" height="105" rx="1" fill="rgba(217,189,141,.06)" stroke="currentColor" strokeWidth="1" transform="rotate(-5 58 20)"/>
-<rect x="85" y="29" width="156" height="105" rx="1" fill="#30281F" stroke="#D9BD8D" strokeWidth="1"/>
-<rect x="98" y="41" width="56" height="79" fill="#B99A6C" opacity=".72"/>
-<path d="M106 106L123 81L139 96L154 75" fill="none" stroke="#F6F1E8" strokeWidth="1.1"/>
-<circle cx="120" cy="59" r="6" fill="#F6F1E8" opacity=".9"/>
-<path d="M169 46H226M169 57H211M169 68H220" stroke="#D9BD8D" strokeWidth="1.1" opacity=".8"/>
-<path d="M169 85H226M169 93H217M169 101H228" stroke="#F6F1E8" strokeWidth=".8" opacity=".35"/>
-<circle cx="210" cy="78" r="13" fill="#D9BD8D"/><path d="M207 71L217 78L207 85Z" fill="#211C16"/>
+<rect x="85" y="29" width="156" height="105" rx="1" fill="#20384F" stroke="#06B6D4" strokeWidth="1"/>
+<rect x="98" y="41" width="56" height="79" fill="#2563EB" opacity=".72"/>
+<path d="M106 106L123 81L139 96L154 75" fill="none" stroke="#F8FAFC" strokeWidth="1.1"/>
+<circle cx="120" cy="59" r="6" fill="#F8FAFC" opacity=".9"/>
+<path d="M169 46H226M169 57H211M169 68H220" stroke="#06B6D4" strokeWidth="1.1" opacity=".8"/>
+<path d="M169 85H226M169 93H217M169 101H228" stroke="#F8FAFC" strokeWidth=".8" opacity=".35"/>
+<circle cx="210" cy="78" r="13" fill="#06B6D4"/><path d="M207 71L217 78L207 85Z" fill="#15263A"/>
 <path className="draw-path" d="M42 130H278" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".45"/>
-<circle className="reveal-node" cx="43" cy="130" r="3" fill="#D9BD8D"/><circle className="reveal-node" cx="278" cy="130" r="3" fill="#D9BD8D"/>
+<circle className="reveal-node" cx="43" cy="130" r="3" fill="#06B6D4"/><circle className="reveal-node" cx="278" cy="130" r="3" fill="#06B6D4"/>
 <text x="26" y="17" className="art-label">IDEA → EXECUTION</text>
 </svg>,
 improve:<svg viewBox="0 0 320 150" role="presentation">
 <path d="M42 27V120H284" fill="none" stroke="currentColor" strokeWidth=".8" opacity=".4"/>
 <path d="M42 49H284M42 73H284M42 97H284" fill="none" stroke="currentColor" strokeWidth=".6" opacity=".16"/>
-<rect x="67" y="82" width="18" height="38" fill="#8C7657" opacity=".7"/><rect x="105" y="67" width="18" height="53" fill="#A88B61" opacity=".82"/><rect x="143" y="54" width="18" height="66" fill="#B99A6C"/><rect x="181" y="35" width="18" height="85" fill="#D9BD8D"/>
-<path className="draw-path" d="M48 88C81 86 94 72 114 77S153 61 171 55S215 35 236 27" fill="none" stroke="#F6F1E8" strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
-<path d="M228 26L239 25L235 36" fill="none" stroke="#F6F1E8" strokeWidth="1.5"/>
-<circle className="reveal-node" cx="236" cy="27" r="4" fill="#D9BD8D"/>
-<rect x="239" y="86" width="45" height="25" rx="12" fill="rgba(217,189,141,.12)" stroke="#D9BD8D" strokeWidth=".8"/>
+<rect x="67" y="82" width="18" height="38" fill="#2563EB" opacity=".7"/><rect x="105" y="67" width="18" height="53" fill="#06B6D4" opacity=".82"/><rect x="143" y="54" width="18" height="66" fill="#2563EB"/><rect x="181" y="35" width="18" height="85" fill="#06B6D4"/>
+<path className="draw-path" d="M48 88C81 86 94 72 114 77S153 61 171 55S215 35 236 27" fill="none" stroke="#F8FAFC" strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<path d="M228 26L239 25L235 36" fill="none" stroke="#F8FAFC" strokeWidth="1.5"/>
+<circle className="reveal-node" cx="236" cy="27" r="4" fill="#06B6D4"/>
+<rect x="239" y="86" width="45" height="25" rx="12" fill="rgba(217,189,141,.12)" stroke="#06B6D4" strokeWidth=".8"/>
 <text x="261" y="102" textAnchor="middle" className="art-label">LEARN</text>
 <text x="42" y="15" className="art-label">TEST · MEASURE · REFINE</text>
 </svg>
@@ -289,51 +289,51 @@ const art={
 marketing:<svg viewBox="0 0 300 146" role="presentation">
 <circle className="orbit-ring draw-path" cx="150" cy="72" r="50" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
 <circle cx="150" cy="72" r="33" fill="rgba(217,189,141,.06)" stroke="currentColor" strokeWidth=".8" opacity=".6"/>
-<path d="M150 72L150 23A49 49 0 0 1 192 47Z" fill="#D9BD8D" opacity=".88"/>
-<circle cx="150" cy="72" r="10" fill="#211C16" stroke="#D9BD8D" strokeWidth="1"/>
-<path d="M145 72H155M150 67V77" stroke="#D9BD8D" strokeWidth="1"/>
-<rect x="24" y="28" width="46" height="25" rx="1" fill="#2C251D" stroke="#8E7754" strokeWidth=".8"/><text x="47" y="44" textAnchor="middle" className="art-label art-label-dark">AUDIENCE</text>
-<rect x="229" y="21" width="45" height="25" rx="1" fill="#2C251D" stroke="#8E7754" strokeWidth=".8"/><text x="251" y="37" textAnchor="middle" className="art-label art-label-dark">SIGNAL</text>
-<rect x="211" y="107" width="63" height="25" rx="1" fill="#2C251D" stroke="#8E7754" strokeWidth=".8"/><text x="242" y="123" textAnchor="middle" className="art-label art-label-dark">GROWTH</text>
-<path className="draw-path" d="M70 40L106 57M229 35L194 57M211 115L190 95" stroke="#D9BD8D" strokeWidth=".8" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
-<circle className="reveal-node" cx="150" cy="22" r="3" fill="#D9BD8D"/>
+<path d="M150 72L150 23A49 49 0 0 1 192 47Z" fill="#06B6D4" opacity=".88"/>
+<circle cx="150" cy="72" r="10" fill="#15263A" stroke="#06B6D4" strokeWidth="1"/>
+<path d="M145 72H155M150 67V77" stroke="#06B6D4" strokeWidth="1"/>
+<rect x="24" y="28" width="46" height="25" rx="1" fill="#20384F" stroke="#42617F" strokeWidth=".8"/><text x="47" y="44" textAnchor="middle" className="art-label art-label-dark">AUDIENCE</text>
+<rect x="229" y="21" width="45" height="25" rx="1" fill="#20384F" stroke="#42617F" strokeWidth=".8"/><text x="251" y="37" textAnchor="middle" className="art-label art-label-dark">SIGNAL</text>
+<rect x="211" y="107" width="63" height="25" rx="1" fill="#20384F" stroke="#42617F" strokeWidth=".8"/><text x="242" y="123" textAnchor="middle" className="art-label art-label-dark">GROWTH</text>
+<path className="draw-path" d="M70 40L106 57M229 35L194 57M211 115L190 95" stroke="#06B6D4" strokeWidth=".8" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle className="reveal-node" cx="150" cy="22" r="3" fill="#06B6D4"/>
 <text x="24" y="116" className="art-label">STRATEGY / 01</text>
 </svg>,
 creative:<svg viewBox="0 0 300 146" role="presentation">
-<rect x="35" y="21" width="148" height="102" fill="#D9BD8D" opacity=".16" stroke="#D9BD8D" strokeWidth=".8" transform="rotate(-6 35 21)"/>
-<rect x="62" y="20" width="155" height="104" fill="#332A20" stroke="#D9BD8D" strokeWidth=".9"/>
-<rect x="73" y="31" width="61" height="82" fill="#B99A6C" opacity=".75"/>
-<path d="M81 99L99 68L116 83L133 56" stroke="#F6F1E8" fill="none" strokeWidth="1.1"/>
-<circle cx="95" cy="47" r="6" fill="#F6F1E8" opacity=".9"/>
+<rect x="35" y="21" width="148" height="102" fill="#06B6D4" opacity=".16" stroke="#06B6D4" strokeWidth=".8" transform="rotate(-6 35 21)"/>
+<rect x="62" y="20" width="155" height="104" fill="#15263A" stroke="#06B6D4" strokeWidth=".9"/>
+<rect x="73" y="31" width="61" height="82" fill="#2563EB" opacity=".75"/>
+<path d="M81 99L99 68L116 83L133 56" stroke="#F8FAFC" fill="none" strokeWidth="1.1"/>
+<circle cx="95" cy="47" r="6" fill="#F8FAFC" opacity=".9"/>
 <text x="145" y="51" className="toolkit-art-type">Aa</text>
-<path d="M147 66H204M147 76H194M147 86H200M147 96H188" stroke="#F6F1E8" strokeWidth="1" opacity=".6"/>
-<circle cx="199" cy="105" r="13" fill="#D9BD8D"/><path d="M196 98L206 105L196 112Z" fill="#211C16"/>
+<path d="M147 66H204M147 76H194M147 86H200M147 96H188" stroke="#F8FAFC" strokeWidth="1" opacity=".6"/>
+<circle cx="199" cy="105" r="13" fill="#06B6D4"/><path d="M196 98L206 105L196 112Z" fill="#15263A"/>
 <path className="draw-path" d="M27 130H273" stroke="currentColor" strokeWidth=".8" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".4"/>
 <text x="24" y="14" className="art-label">COMPOSITION / RHYTHM / STORY</text>
 </svg>,
 technology:<svg viewBox="0 0 300 146" role="presentation">
-<rect x="33" y="19" width="158" height="108" fill="#29231C" stroke="#8F7858" strokeWidth=".9"/>
-<path d="M33 35H191" stroke="#8F7858" strokeWidth=".8"/>
-<circle cx="44" cy="27" r="2" fill="#D9BD8D"/><circle cx="52" cy="27" r="2" fill="#8F7858"/><circle cx="60" cy="27" r="2" fill="#8F7858"/>
-<path d="M51 55L62 64L51 73M73 73H109M51 88L62 97L51 106" fill="none" stroke="#D9BD8D" strokeWidth="1.2"/>
-<path d="M77 55H137M77 88H157M77 106H125" stroke="#F6F1E8" strokeWidth=".9" opacity=".4"/>
-<rect x="176" y="48" width="91" height="64" fill="#3B3023" stroke="#D9BD8D" strokeWidth="1"/>
-<circle className="reveal-node" cx="220" cy="80" r="17" fill="none" stroke="#D9BD8D" strokeWidth="1"/>
-<circle className="reveal-node" cx="220" cy="80" r="5" fill="#D9BD8D"/>
-<path className="draw-path" d="M191 70L203 77M191 94L203 84M220 48V33M220 112V125" fill="none" stroke="#D9BD8D" strokeWidth=".9" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<rect x="33" y="19" width="158" height="108" fill="#15263A" stroke="#2563EB" strokeWidth=".9"/>
+<path d="M33 35H191" stroke="#2563EB" strokeWidth=".8"/>
+<circle cx="44" cy="27" r="2" fill="#06B6D4"/><circle cx="52" cy="27" r="2" fill="#2563EB"/><circle cx="60" cy="27" r="2" fill="#2563EB"/>
+<path d="M51 55L62 64L51 73M73 73H109M51 88L62 97L51 106" fill="none" stroke="#06B6D4" strokeWidth="1.2"/>
+<path d="M77 55H137M77 88H157M77 106H125" stroke="#F8FAFC" strokeWidth=".9" opacity=".4"/>
+<rect x="176" y="48" width="91" height="64" fill="#1E3B55" stroke="#06B6D4" strokeWidth="1"/>
+<circle className="reveal-node" cx="220" cy="80" r="17" fill="none" stroke="#06B6D4" strokeWidth="1"/>
+<circle className="reveal-node" cx="220" cy="80" r="5" fill="#06B6D4"/>
+<path className="draw-path" d="M191 70L203 77M191 94L203 84M220 48V33M220 112V125" fill="none" stroke="#06B6D4" strokeWidth=".9" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
 <text x="34" y="14" className="art-label">SYSTEMS / MODELS / TOOLS</text>
 </svg>,
 research:<svg viewBox="0 0 300 146" role="presentation">
-<rect x="34" y="29" width="125" height="91" fill="#3A3024" stroke="#927B59" strokeWidth=".8" transform="rotate(-5 34 29)"/>
-<rect x="59" y="20" width="125" height="96" fill="#2A241D" stroke="#D9BD8D" strokeWidth=".9"/>
-<path d="M73 39H165M73 49H152M73 59H158" stroke="#D9BD8D" strokeWidth=".9" opacity=".65"/>
-<rect x="73" y="70" width="29" height="30" fill="#B99A6C" opacity=".7"/>
-<path d="M109 95L119 85L131 91L145 77L165 88" fill="none" stroke="#F6F1E8" strokeWidth="1.1"/>
-<circle cx="214" cy="56" r="24" fill="none" stroke="#D9BD8D" strokeWidth="1.2"/><path d="M231 74L253 96" stroke="#D9BD8D" strokeWidth="2" strokeLinecap="round"/>
-<path d="M201 56H227M214 43V69" stroke="#D9BD8D" strokeWidth=".7" opacity=".5"/>
-<rect x="189" y="109" width="75" height="20" rx="10" fill="rgba(217,189,141,.10)" stroke="#8E7754" strokeWidth=".8"/>
+<rect x="34" y="29" width="125" height="91" fill="#1E3B55" stroke="#2563EB" strokeWidth=".8" transform="rotate(-5 34 29)"/>
+<rect x="59" y="20" width="125" height="96" fill="#15263A" stroke="#06B6D4" strokeWidth=".9"/>
+<path d="M73 39H165M73 49H152M73 59H158" stroke="#06B6D4" strokeWidth=".9" opacity=".65"/>
+<rect x="73" y="70" width="29" height="30" fill="#2563EB" opacity=".7"/>
+<path d="M109 95L119 85L131 91L145 77L165 88" fill="none" stroke="#F8FAFC" strokeWidth="1.1"/>
+<circle cx="214" cy="56" r="24" fill="none" stroke="#06B6D4" strokeWidth="1.2"/><path d="M231 74L253 96" stroke="#06B6D4" strokeWidth="2" strokeLinecap="round"/>
+<path d="M201 56H227M214 43V69" stroke="#06B6D4" strokeWidth=".7" opacity=".5"/>
+<rect x="189" y="109" width="75" height="20" rx="10" fill="rgba(217,189,141,.10)" stroke="#42617F" strokeWidth=".8"/>
 <text x="226" y="122" className="art-label" textAnchor="middle">INSIGHT</text>
-<path className="draw-path" d="M183 76L194 76L201 68" fill="none" stroke="#D9BD8D" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<path className="draw-path" d="M183 76L194 76L201 68" fill="none" stroke="#06B6D4" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
 </svg>
 };
 return <div className={'toolkit-visual toolkit-visual-'+kind} aria-hidden="true"><div className="toolkit-visual-glow"/>{art[kind]}<span className="toolkit-visual-caption">{kind==='marketing'?'AUDIENCE → MOMENTUM':kind==='creative'?'IDEA → EXPRESSION':kind==='technology'?'TOOLS → APPLICATION':'QUESTION → INSIGHT'}</span></div>;
