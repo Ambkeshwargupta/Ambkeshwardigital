@@ -126,8 +126,8 @@ try{
     assert.equal(layout.certificationGroups,2,width+'px provider groups are missing.');
     assert.equal(layout.credentialThumbnails,18,width+'px individual topic thumbnails are missing.');
     assert.equal(layout.credentialVisualNotes,2,width+'px thumbnail disclosure notes are missing.');
-    assert.ok(layout.mongodbThumbnailSheet.includes('mongodb-thumbnails.webp'),width+'px MongoDB visual sheet is missing.');
-    assert.ok(layout.googleCloudThumbnailSheet.includes('google-cloud-thumbnails.webp'),width+'px Google Cloud visual sheet is missing.');
+    assert.ok(layout.mongodbThumbnailSheet.includes('learning-thumbnails.webp'),width+'px MongoDB visual sheet is missing.');
+    assert.ok(layout.googleCloudThumbnailSheet.includes('learning-thumbnails.webp'),width+'px Google Cloud visual sheet is missing.');
     assert.equal(layout.providerEvidenceButtons,2,width+'px original provider evidence controls are missing.');
     assert.equal(layout.mongodbLearningCards,8,width+'px MongoDB records are missing.');
     assert.equal(layout.googleCloudLearningCards,10,width+'px Google Cloud records are missing.');
