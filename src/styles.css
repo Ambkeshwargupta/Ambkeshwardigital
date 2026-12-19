@@ -1643,3 +1643,177 @@ body{background:#F8FAFC;color:#111827}
  .product-role-note{padding:15px 15px 15px 17px}
  .product-group-portfolio{margin-top:52px;padding-top:32px}
 }
+
+
+/* --------------------------------------------------------------------------
+   CREDENTIALS / LEARNING RECORDS
+   Replace blurred crops from a full-page LinkedIn screenshot with a clear,
+   topic-led learning index. Original proof remains available per provider.
+   -------------------------------------------------------------------------- */
+.credentials-section{background:#EDF3F8}
+.credentials-heading>p{max-width:510px;color:#53677C;line-height:1.9}
+.credential-hero{
+ background:linear-gradient(112deg,#14263A 0%,#18334C 58%,#173D56 100%);
+ border:1px solid rgba(6,182,212,.2);box-shadow:0 18px 48px rgba(19,42,65,.11);
+}
+.credential-hero:after{border-color:rgba(103,215,232,.18);box-shadow:0 0 0 28px rgba(103,215,232,.025),0 0 0 58px rgba(103,215,232,.018)}
+.credential-hero-copy>small{color:#7CE2EF}
+.credential-hero-copy h3 em{color:#7CE2EF}
+.credential-hero-copy p{color:#C1D0DE}
+.credential-hero-tags span{border-color:rgba(124,226,239,.23);color:#C6EDF1}
+.credential-hero-stats{border-color:rgba(124,226,239,.22)}
+.credential-hero-stats>div:not(.credential-hero-foot){border-color:rgba(124,226,239,.15)}
+.credential-hero-stats>div:nth-child(odd){border-color:rgba(124,226,239,.15)}
+.credential-hero-stats strong{color:#7CE2EF}
+.credential-hero-stats span{color:#AFC2D2}
+.credential-hero-foot span{color:#A6BACB}
+
+.certification-groups{display:grid;gap:34px;margin-top:44px}
+.learning-provider-group{
+ min-width:0;padding:27px 28px 29px;background:rgba(255,255,255,.72);
+ border:1px solid #D7E2EC;box-shadow:0 12px 34px rgba(25,49,73,.045);
+}
+.learning-provider-heading{
+ display:flex;justify-content:space-between;align-items:center;gap:24px;
+ margin:0;padding:0 0 21px;border-bottom:1px solid #DCE5EE;
+}
+.learning-provider-identity{display:flex;align-items:center;gap:17px;min-width:0}
+.learning-provider-mark{
+ position:relative;flex:0 0 76px;width:76px;height:76px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;gap:4px;overflow:hidden;
+ border:1px solid rgba(6,182,212,.28);background:linear-gradient(145deg,#14263A,#203F55);
+ color:#7CE2EF;
+}
+.learning-provider-mark:before,.learning-provider-mark:after{
+ content:"";position:absolute;border:1px solid rgba(124,226,239,.2);border-radius:50%;
+}
+.learning-provider-mark:before{width:74px;height:74px;right:-38px;top:-35px}
+.learning-provider-mark:after{width:43px;height:43px;right:-22px;top:-20px}
+.learning-provider-mark b{position:relative;z-index:1;font:600 19px/1 var(--sans);letter-spacing:-.04em}
+.learning-provider-mark span{position:relative;z-index:1;font:6px var(--mono);letter-spacing:.15em;opacity:.8}
+.learning-provider-title{min-width:0}
+.learning-provider-title>small{display:block;color:#2563EB;font:7px var(--mono);letter-spacing:.15em}
+.learning-provider-title h3{margin:7px 0 6px;color:#14263A;font:500 clamp(31px,3vw,43px)/.95 var(--serif);letter-spacing:-.035em}
+.learning-provider-title p{max-width:600px;margin:0;color:#5C6F83;font-size:10px;line-height:1.7;font-weight:300}
+.learning-provider-action{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:0 0 auto}
+.learning-provider-action>span{color:#77899C;font:6px var(--mono);letter-spacing:.12em;text-align:right}
+.learning-provider-action button{
+ display:flex;align-items:center;justify-content:center;gap:8px;min-height:39px;
+ padding:0 13px;border:1px solid #B8CADB;background:#F8FAFC;color:#2563EB;
+ font:6px var(--mono);letter-spacing:.1em;cursor:pointer;transition:background .22s,border-color .22s,color .22s,transform .22s;
+}
+.learning-provider-action button:hover{transform:translateY(-2px);background:#14263A;border-color:#14263A;color:#7CE2EF}
+.learning-provider-action button:focus-visible{outline:2px solid #06B6D4;outline-offset:3px}
+.learning-provider-topics{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 18px}
+.learning-provider-topics span{
+ padding:6px 8px;border:1px solid #D9E4ED;background:#F4F8FB;color:#62768B;
+ font:6px var(--mono);letter-spacing:.11em;
+}
+.learning-provider-1 .learning-provider-mark{border-color:rgba(0,237,100,.27);color:#7CE6A7}
+.learning-provider-1 .learning-provider-mark:before,.learning-provider-1 .learning-provider-mark:after{border-color:rgba(0,237,100,.2)}
+.learning-provider-1 .learning-provider-topics span{border-color:#D6E9DE;background:#F3FAF5;color:#47745A}
+.learning-provider-2 .learning-provider-mark{border-color:rgba(66,133,244,.35);color:#A6C7FF}
+.learning-provider-2 .learning-provider-mark:before,.learning-provider-2 .learning-provider-mark:after{border-color:rgba(66,133,244,.24)}
+.learning-provider-2 .learning-provider-topics span{border-color:#D6E4F6;background:#F3F7FD;color:#4E6E98}
+
+.learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.learning-card{
+ display:grid;grid-template-columns:72px minmax(0,1fr);align-items:stretch;gap:15px;
+ min-width:0;padding:15px;background:#FFFFFF;border:1px solid #DCE5ED;
+ box-shadow:0 2px 9px rgba(22,43,68,.025);
+ transition:transform .25s var(--ease),border-color .25s,box-shadow .25s;
+}
+.learning-card:hover{transform:translateY(-2px);border-color:#AFC5D9;box-shadow:0 10px 24px rgba(22,43,68,.075)}
+.learning-card-mark{
+ position:relative;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+ overflow:hidden;background:linear-gradient(150deg,#172D42,#1C3B52);color:#83E0EB;
+}
+.learning-card-mark:before{
+ content:"";position:absolute;width:64px;height:64px;right:-35px;top:-34px;
+ border:1px solid rgba(124,226,239,.24);border-radius:50%;
+}
+.learning-card-mark:after{
+ content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:#06B6D4;
+}
+.learning-provider-1 .learning-card-mark{background:linear-gradient(150deg,#142A28,#183D39);color:#8AE4A8}
+.learning-provider-1 .learning-card-mark:before{border-color:rgba(138,228,168,.24)}
+.learning-provider-1 .learning-card-mark:after{background:#00B95A}
+.learning-provider-2 .learning-card-mark{background:linear-gradient(150deg,#152B4A,#1E4774);color:#A9CCFF}
+.learning-provider-2 .learning-card-mark:before{border-color:rgba(169,204,255,.24)}
+.learning-provider-2 .learning-card-mark:after{background:#4285F4}
+.learning-card-mark-index{position:absolute;top:9px;left:9px;color:rgba(232,244,251,.78);font:7px var(--mono);letter-spacing:.08em}
+.learning-card-mark svg{position:relative;z-index:1;opacity:.95}
+.learning-card-mark-provider{position:relative;z-index:1;font:6px var(--mono);letter-spacing:.16em;opacity:.8}
+.learning-card-copy{display:flex;flex-direction:column;min-width:0;padding:1px 0 2px}
+.learning-card-meta{
+ display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+ color:#2563EB;font:6px var(--mono);letter-spacing:.1em;
+}
+.learning-provider-1 .learning-card-meta>span:first-child{color:#26754C}
+.learning-provider-2 .learning-card-meta>span:first-child{color:#316EB7}
+.learning-card-meta>span:last-child{color:#8392A2}
+.learning-card h4{
+ min-height:0;margin:10px 0 12px;color:#15263A;
+ font:500 clamp(18px,1.55vw,21px)/1.12 var(--serif);letter-spacing:-.018em;
+}
+.learning-card-takeaway{margin-top:auto;padding-top:11px;border-top:1px solid #E5ECF2}
+.learning-card-takeaway small{display:block;margin-bottom:5px;color:#8291A0;font:6px var(--mono);letter-spacing:.13em}
+.learning-card-takeaway p{margin:0;color:#53687C;font-size:9px;line-height:1.68;font-weight:300}
+.learning-provider-1 .learning-card-takeaway small{color:#3D8860}
+.learning-provider-2 .learning-card-takeaway small{color:#477DB9}
+
+.professional-records{margin-top:57px;padding-top:32px;border-top:1px solid #D3DFE9}
+.professional-records-heading{margin-bottom:21px}
+.professional-records-heading h3{color:#15263A}
+.professional-records-heading>p{color:#5F7184}
+.resume-panel{
+ margin-top:35px;background:linear-gradient(110deg,#14263A,#193B55);
+ border:1px solid rgba(6,182,212,.2);box-shadow:0 13px 34px rgba(19,42,65,.08);
+}
+.resume-panel>div>small{color:#7CE2EF}
+.resume-panel p{color:#C3D1DD}
+
+/* Tablet: preserve readable two-column learning records. */
+@media(max-width:1050px){
+ .learning-provider-group{padding:23px 21px 24px}
+ .learning-card{grid-template-columns:65px minmax(0,1fr);gap:12px;padding:12px}
+ .learning-card-mark{min-height:132px}
+ .learning-card h4{font-size:19px}
+ .learning-card-takeaway p{font-size:9px}
+}
+@media(max-width:760px){
+ .certification-groups{gap:22px;margin-top:35px}
+ .learning-provider-group{padding:18px 15px 18px}
+ .learning-provider-heading{align-items:flex-start;flex-direction:column;gap:17px;padding-bottom:17px}
+ .learning-provider-identity{gap:13px}
+ .learning-provider-mark{flex-basis:60px;width:60px;height:60px}
+ .learning-provider-mark b{font-size:16px}
+ .learning-provider-title h3{font-size:34px}
+ .learning-provider-title p{font-size:10px}
+ .learning-provider-action{align-items:flex-start;width:100%}
+ .learning-provider-action>span{text-align:left}
+ .learning-provider-action button{width:100%;min-height:43px}
+ .learning-provider-topics{margin:14px 0}
+ .learning-grid{grid-template-columns:1fr;gap:10px}
+ .learning-card{grid-template-columns:66px minmax(0,1fr);gap:13px;padding:12px}
+ .learning-card-mark{min-height:124px}
+ .learning-card h4{font-size:20px;margin:9px 0 10px}
+ .learning-card-takeaway p{font-size:10px;line-height:1.65}
+}
+@media(max-width:420px){
+ .learning-provider-group{padding:15px 11px}
+ .learning-provider-identity{align-items:flex-start}
+ .learning-provider-mark{flex-basis:52px;width:52px;height:52px}
+ .learning-provider-mark b{font-size:14px}
+ .learning-provider-title>small{font-size:6px}
+ .learning-provider-title h3{font-size:30px}
+ .learning-card{grid-template-columns:55px minmax(0,1fr);gap:10px;padding:10px}
+ .learning-card-mark{min-height:144px}
+ .learning-card-mark svg{width:23px;height:23px}
+ .learning-card h4{font-size:18px;line-height:1.1}
+ .learning-card-meta{font-size:5.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .learning-card,.learning-provider-action button{transition:none!important}
+ .learning-card:hover,.learning-provider-action button:hover{transform:none!important}
+}
