@@ -2885,3 +2885,225 @@ body{background:#F8FAFC;color:#111827}
  .archive-section .document-row:hover .document-thumb img,
  .archive-section .document-row:hover .document-action{transform:none!important}
 }
+
+
+
+/* Crisp, text-legible email evidence previews. These are transparent reconstructions
+   from the original messages, not fabricated issuer screenshots. */
+.campus-proof-image{padding:0!important;background:#E8EDF3!important}
+.campus-proof-image .campus-email-preview{width:100%;height:100%;min-height:0}
+.campus-email-preview{
+ display:flex;flex-direction:column;width:100%;height:100%;min-height:0;overflow:hidden;
+ background:#FFFFFF;color:#253448;text-align:left;border:1px solid rgba(30,50,72,.16);
+ box-shadow:0 8px 24px rgba(10,28,48,.12);font-family:Arial,Helvetica,sans-serif;
+}
+.campus-email-toolbar{
+ display:flex;align-items:center;gap:9px;flex:0 0 auto;min-height:29px;padding:5px 10px;
+ background:#F3F6F8;color:#607286;border-bottom:1px solid #E1E7EC;
+ font:600 8px/1.2 Arial,Helvetica,sans-serif;
+}
+.campus-email-back{font-size:15px;line-height:1}
+.campus-email-appmark{display:grid;place-items:center;width:17px;height:17px;border-radius:4px;background:#FFFFFF;color:#2563EB}
+.campus-email-toolbar-label{font-size:6px;letter-spacing:.12em}
+.campus-email-toolbar time{margin-left:auto;color:#64748B;font:7px/1.2 ui-monospace,monospace}
+.campus-email-heading{flex:0 0 auto;padding:9px 13px 8px;border-bottom:1px solid #EDF0F2;background:#FFFFFF}
+.campus-email-heading h4{margin:0 0 7px;color:#1C2936;font:600 12px/1.22 Arial,Helvetica,sans-serif;text-align:left;letter-spacing:0}
+.campus-email-sender{display:flex;gap:8px;align-items:center;min-width:0;color:#334155}
+.campus-email-sender>b{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#2563EB;color:#FFFFFF;font:700 8px Arial,Helvetica,sans-serif}
+.campus-email-sender>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.campus-email-sender strong{overflow:hidden;color:#334155;font:600 8px/1.2 Arial,Helvetica,sans-serif;white-space:nowrap;text-overflow:ellipsis}
+.campus-email-sender small{color:#8290A0;font:7px/1.2 Arial,Helvetica,sans-serif}
+.campus-email-sender time{margin-left:auto;color:#8290A0;font:6px/1.2 ui-monospace,monospace;white-space:nowrap}
+.campus-email-message{flex:1;min-height:0;overflow:auto;padding:12px 15px 16px;background:#FFFFFF;color:#243243;font:9px/1.55 Arial,Helvetica,sans-serif}
+.campus-email-message p{margin:0 0 9px;color:inherit;font:inherit;line-height:inherit}
+.campus-email-message strong,.campus-email-message b{font-weight:700}
+.campus-email-message a{color:#2563EB;text-decoration:underline;overflow-wrap:anywhere}
+.campus-email-preview.is-compact .campus-email-toolbar{min-height:22px;padding:3px 7px;gap:6px}
+.campus-email-preview.is-compact .campus-email-toolbar-label{font-size:5px}
+.campus-email-preview.is-compact .campus-email-toolbar time{font-size:5px}
+.campus-email-preview.is-compact .campus-email-heading{padding:6px 8px}
+.campus-email-preview.is-compact .campus-email-heading h4{margin-bottom:5px;font-size:9px}
+.campus-email-preview.is-compact .campus-email-sender>b{width:19px;height:19px;flex-basis:19px;font-size:7px}
+.campus-email-preview.is-compact .campus-email-sender strong{font-size:7px}
+.campus-email-preview.is-compact .campus-email-sender small{font-size:6px}
+.campus-email-preview.is-compact .campus-email-sender time{display:none}
+.campus-email-preview.is-compact .campus-email-message{overflow:hidden;padding:7px 9px;font-size:7.5px;line-height:1.38}
+.campus-email-preview.is-compact .campus-email-message p{margin-bottom:6px}
+
+/* Naukri Campus: retain the issuer's original visual assets, redraw the text cleanly. */
+.campus-email-naukri .campus-email-message{padding:0;background:#131211;color:#FFFFFF}
+.naukri-mail-brands{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;background:#FFFFFF}
+.naukri-mail-brands img{display:block;width:auto;max-width:47%;max-height:22px;object-fit:contain}
+.naukri-mail-banner{display:block;width:100%;max-height:116px;object-fit:cover;object-position:center}
+.naukri-mail-main{padding:17px 17px 15px;text-align:center;background:#131211;color:#FFFFFF}
+.naukri-mail-main h3{margin:0 0 12px;color:#FFFFFF;font:800 clamp(19px,3vw,34px)/.98 Arial,Helvetica,sans-serif;letter-spacing:.015em}
+.naukri-mail-main p{max-width:390px;margin:0 auto 12px;color:#C8C8C8;font:400 11px/1.5 Arial,Helvetica,sans-serif}
+.naukri-mail-main p b{color:#FFF0AE}
+.naukri-mail-main>small{display:block;color:#E1D9D9;font:600 7px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.1em}
+.naukri-mail-cta{display:block;width:max-content;max-width:100%;margin:11px auto 0;padding:7px 23px;border-radius:30px;background:#4777FE;color:#FFFFFF;font:600 9px Arial,Helvetica,sans-serif}
+.naukri-mail-foot{padding:10px 18px 13px;background:#131211;color:#A8A8A8;font:7px/1.45 Arial,Helvetica,sans-serif;text-align:center}
+.campus-email-preview.is-compact .naukri-mail-brands{padding:5px 8px}
+.campus-email-preview.is-compact .naukri-mail-brands img{max-height:14px}
+.campus-email-preview.is-compact .naukri-mail-banner{max-height:58px}
+.campus-email-preview.is-compact .naukri-mail-main{padding:9px 9px 7px}
+.campus-email-preview.is-compact .naukri-mail-main h3{margin-bottom:6px;font-size:17px}
+.campus-email-preview.is-compact .naukri-mail-main p{margin-bottom:6px;font-size:7px}
+.campus-email-preview.is-compact .naukri-mail-main>small{font-size:5px}
+.campus-email-preview.is-compact .naukri-mail-cta{margin-top:6px;padding:5px 15px;font-size:6px}
+.campus-email-preview.is-compact .naukri-mail-foot{display:none}
+
+/* E-Summit approval email. */
+.campus-mail-esummit{max-width:610px;margin:0 auto;padding:15px 17px 19px;background:#090610;color:#D8D2DC}
+.esummit-mail-kicker{display:flex;justify-content:space-between;gap:10px;padding-bottom:11px;border-bottom:1px solid rgba(186,149,220,.25);color:#BDA0D6;font:700 7px/1.3 Arial,Helvetica,sans-serif;letter-spacing:.12em}
+.campus-mail-esummit h3{margin:15px 0 14px;color:#F5ECFF;font:700 18px/1.18 Arial,Helvetica,sans-serif}
+.campus-mail-esummit p{margin:0 0 9px;color:#D8D2DC;font:9px/1.55 Arial,Helvetica,sans-serif}
+.esummit-mail-code{display:block;margin:1px 0 12px;color:#FFFFFF;font:800 clamp(19px,3vw,28px)/1.1 Arial,Helvetica,sans-serif;letter-spacing:.06em}
+.campus-mail-esummit a{color:#C8A7EF;font:8px/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.campus-mail-esummit h4{margin:15px 0 5px;color:#F2E9FA;font:700 10px Arial,Helvetica,sans-serif}
+.campus-mail-esummit ul{margin:3px 0 0;padding-left:16px;color:#D8D2DC;font:8px/1.5 Arial,Helvetica,sans-serif}
+.campus-mail-esummit li{margin-bottom:4px}
+.campus-email-preview.is-compact .campus-mail-esummit{padding:8px 9px 10px}
+.campus-email-preview.is-compact .esummit-mail-kicker{padding-bottom:5px;font-size:5px}
+.campus-email-preview.is-compact .campus-mail-esummit h3{margin:7px 0;font-size:12px}
+.campus-email-preview.is-compact .campus-mail-esummit p{margin-bottom:5px;font-size:6.5px;line-height:1.35}
+.campus-email-preview.is-compact .esummit-mail-code{margin-bottom:6px;font-size:17px}
+.campus-email-preview.is-compact .campus-mail-esummit a{font-size:6px}
+.campus-email-preview.is-compact .campus-mail-esummit h4{margin:7px 0 3px;font-size:7px}
+.campus-email-preview.is-compact .campus-mail-esummit ul{font-size:6px;line-height:1.3}
+
+/* Avantika University selection email. */
+.campus-mail-avantika{max-width:650px;margin:0 auto;padding:0 15px 16px;background:#FFFFFF;color:#434343}
+.avantika-mail-hero{margin:0 -15px 14px;padding:23px 18px 19px;background:linear-gradient(135deg,#E5F2FF 0%,#F2F8FF 70%,#E1EEFB 100%);text-align:center;border-bottom:1px solid #D3E4F5}
+.avantika-mail-hero>span{display:block;color:#52759A;font:700 7px/1.4 Arial,Helvetica,sans-serif;letter-spacing:.18em}
+.avantika-mail-hero h3{margin:10px 0;color:#1C2C3C;font:700 21px/1.1 Arial,Helvetica,sans-serif}
+.avantika-mail-hero small{color:#607B95;font:700 7px Arial,Helvetica,sans-serif;letter-spacing:.14em}
+.campus-mail-avantika>p{margin:0 0 10px;color:#46515D;font:9px/1.55 Arial,Helvetica,sans-serif}
+.avantika-mail-note{display:flex;flex-direction:column;gap:3px;margin:11px 0;padding:10px 12px;border-left:3px solid #3D82C8;background:#F1F6FB}
+.avantika-mail-note b{color:#2563EB;font:700 7px Arial,Helvetica,sans-serif;letter-spacing:.12em}
+.avantika-mail-note span{color:#46515D;font:8px/1.45 Arial,Helvetica,sans-serif}
+.campus-email-preview.is-compact .campus-mail-avantika{padding:0 9px 8px}
+.campus-email-preview.is-compact .avantika-mail-hero{margin:0 -9px 7px;padding:10px 8px 9px}
+.campus-email-preview.is-compact .avantika-mail-hero>span{font-size:5px}
+.campus-email-preview.is-compact .avantika-mail-hero h3{margin:5px 0;font-size:12px}
+.campus-email-preview.is-compact .avantika-mail-hero small{font-size:5px}
+.campus-email-preview.is-compact .campus-mail-avantika>p{margin-bottom:5px;font-size:6px;line-height:1.32}
+.campus-email-preview.is-compact .avantika-mail-note{margin:5px 0;padding:6px 7px}
+.campus-email-preview.is-compact .avantika-mail-note b{font-size:5px}
+.campus-email-preview.is-compact .avantika-mail-note span{font-size:6px;line-height:1.3}
+
+/* CampusCrew: selection details are public, personal sign-in credentials are not. */
+.campus-mail-campuscrew{max-width:650px;margin:0 auto;padding:16px 18px 18px;background:#FFFFFF;color:#18333A}
+.campuscrew-mail-kicker{padding-bottom:9px;border-bottom:1px solid #E5EAEB;color:#147A70;font:700 7px Arial,Helvetica,sans-serif;letter-spacing:.17em}
+.campus-mail-campuscrew h3{margin:14px 0;color:#102B32;font:800 20px/1.07 Arial,Helvetica,sans-serif}
+.campus-mail-campuscrew p{margin:0 0 9px;color:#31474C;font:9px/1.55 Arial,Helvetica,sans-serif}
+.campuscrew-mail-redaction{display:flex;flex-direction:column;gap:4px;margin:11px 0;padding:10px 12px;border:1px dashed #9EBEB8;background:#F2F8F6}
+.campuscrew-mail-redaction b{color:#147A70;font:700 7px Arial,Helvetica,sans-serif;letter-spacing:.1em}
+.campuscrew-mail-redaction span{color:#4B6461;font:8px/1.4 Arial,Helvetica,sans-serif}
+.campus-mail-campuscrew>a{display:inline-block;margin:3px 0 11px;color:#1769AA;font:700 8px Arial,Helvetica,sans-serif}
+.campus-mail-campuscrew .campuscrew-mail-signoff{margin-top:9px}
+.campus-email-preview.is-compact .campus-mail-campuscrew{padding:8px 9px 9px}
+.campus-email-preview.is-compact .campuscrew-mail-kicker{padding-bottom:5px;font-size:5px}
+.campus-email-preview.is-compact .campus-mail-campuscrew h3{margin:7px 0;font-size:13px}
+.campus-email-preview.is-compact .campus-mail-campuscrew p{margin-bottom:5px;font-size:6.5px;line-height:1.35}
+.campus-email-preview.is-compact .campuscrew-mail-redaction{margin:6px 0;padding:5px 7px}
+.campus-email-preview.is-compact .campuscrew-mail-redaction b{font-size:5px}
+.campus-email-preview.is-compact .campuscrew-mail-redaction span{font-size:6px;line-height:1.25}
+.campus-email-preview.is-compact .campus-mail-campuscrew>a{margin:2px 0 5px;font-size:6px}
+.campus-email-preview.is-compact .campus-mail-campuscrew .campuscrew-mail-signoff{display:none}
+
+/* Careers360 selection confirmation. */
+.campus-mail-careers{max-width:650px;margin:0 auto;padding:16px 18px;background:#FFFFFF;color:#243449}
+.careers-mail-brand{display:flex;align-items:baseline;gap:4px;padding-bottom:9px;border-bottom:2px solid #1D4E89}
+.careers-mail-brand span{color:#1D4E89;font:700 18px Arial,Helvetica,sans-serif}
+.careers-mail-brand>b{color:#E45E37;font:800 18px Arial,Helvetica,sans-serif}
+.careers-mail-brand small{margin-left:auto;color:#68809B;font:700 6px Arial,Helvetica,sans-serif;letter-spacing:.1em}
+.campus-mail-careers>p{margin:10px 0;color:#34465A;font:9px/1.55 Arial,Helvetica,sans-serif}
+.campus-mail-careers h3{margin:12px 0 5px;color:#1D4E89;font:700 18px Arial,Helvetica,sans-serif}
+.careers-mail-session{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:10px 12px;border-left:3px solid #1D4E89;background:#EFF5FB}
+.careers-mail-session small{color:#3D6A9A;font:700 7px Arial,Helvetica,sans-serif;letter-spacing:.13em}
+.careers-mail-session strong{color:#1D3553;font:700 11px Arial,Helvetica,sans-serif}
+.careers-mail-session span{color:#63788D;font:8px Arial,Helvetica,sans-serif}
+.careers-mail-signoff{padding-top:8px;border-top:1px solid #E7EDF2}
+.campus-email-preview.is-compact .campus-mail-careers{padding:8px 9px}
+.campus-email-preview.is-compact .careers-mail-brand{padding-bottom:5px}
+.campus-email-preview.is-compact .careers-mail-brand span,.campus-email-preview.is-compact .careers-mail-brand>b{font-size:13px}
+.campus-email-preview.is-compact .careers-mail-brand small{font-size:4.5px}
+.campus-email-preview.is-compact .campus-mail-careers>p{margin:5px 0;font-size:6.5px;line-height:1.33}
+.campus-email-preview.is-compact .campus-mail-careers h3{margin:6px 0 3px;font-size:13px}
+.campus-email-preview.is-compact .careers-mail-session{gap:2px;margin:6px 0;padding:6px 7px}
+.campus-email-preview.is-compact .careers-mail-session small{font-size:5px}
+.campus-email-preview.is-compact .careers-mail-session strong{font-size:7px}
+.campus-email-preview.is-compact .careers-mail-session span{font-size:6px}
+.campus-email-preview.is-compact .careers-mail-signoff{display:none}
+
+/* Extra Careers360 proof card and enlarged message lightbox. */
+.campus-extra-image.campus-email-extra{padding:0!important;overflow:hidden}
+.campus-extra-image.campus-email-extra .campus-email-preview{width:100%;height:100%;min-height:0}
+.campus-email-extra>span{z-index:3}
+.lightbox-image.lightbox-email-image{display:block;max-height:74vh;overflow:auto;padding:12px;background:#E8EDF3}
+.lightbox-email-image>.campus-email-preview{width:min(100%,760px);height:auto;min-height:460px;max-height:none;margin:0 auto;overflow:visible}
+.lightbox-email-image>.campus-email-preview .campus-email-message{overflow:visible}
+.lightbox-email-image>.campus-email-preview .campus-email-toolbar{min-height:34px}
+.lightbox-email-image>.campus-email-preview .campus-email-heading{padding:13px 18px}
+.lightbox-email-image>.campus-email-preview .campus-email-heading h4{font-size:16px}
+.lightbox-email-image>.campus-email-preview .campus-email-sender strong{font-size:10px}
+.lightbox-email-image>.campus-email-preview .campus-email-sender small{font-size:8px}
+.lightbox-email-image>.campus-email-preview .campus-email-message{padding:19px 24px 24px;font-size:11px;line-height:1.65}
+.lightbox-email-image .naukri-mail-banner{max-height:190px}
+.lightbox-email-image .naukri-mail-main{padding:28px}
+.lightbox-email-image .naukri-mail-main h3{font-size:42px}
+.lightbox-email-image .naukri-mail-main p{font-size:14px}
+.lightbox-email-image .naukri-mail-main>small{font-size:9px}
+.lightbox-email-image .naukri-mail-cta{font-size:12px;padding:10px 28px}
+.lightbox-email-image .campus-mail-esummit h3,.lightbox-email-image .campus-mail-campuscrew h3{font-size:27px}
+.lightbox-email-image .campus-mail-esummit p,.lightbox-email-image .campus-mail-avantika>p,.lightbox-email-image .campus-mail-campuscrew p,.lightbox-email-image .campus-mail-careers>p{font-size:12px;line-height:1.65}
+.lightbox-email-image .esummit-mail-code{font-size:33px}
+.lightbox-email-image .avantika-mail-hero h3{font-size:27px}
+.lightbox-email-image .careers-mail-session strong{font-size:14px}
+
+/* Credential proof text views: readable at card scale, with the untouched original retained. */
+.credential-proof-preview{
+ display:flex;flex-direction:column;width:min(760px,100%);max-height:64vh;min-height:0;margin:0 auto;
+ overflow:auto;background:#FFFFFF;border:1px solid #DCE4EC;box-shadow:0 12px 34px rgba(16,37,59,.12);
+}
+.credential-proof-head{display:flex;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid #E6ECF1;background:#FFFFFF}
+.credential-proof-linkedin{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:3px;background:#0A66C2;color:#FFFFFF;font:800 19px Arial,Helvetica,sans-serif}
+.credential-proof-head>div{min-width:0}
+.credential-proof-head small{display:block;margin-bottom:4px;color:#728398;font:700 6px var(--mono);letter-spacing:.13em}
+.credential-proof-head h3{margin:0;color:#202A35;font:600 19px/1.1 Arial,Helvetica,sans-serif}
+.credential-proof-count{margin-left:auto;color:#7B8A9A;font:600 10px var(--mono)}
+.credential-proof-list{padding:4px 20px}
+.credential-proof-row{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #EEF2F5}
+.credential-proof-issuer{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:#EAF7F1;color:#16875A;font:700 17px Arial,Helvetica,sans-serif}
+.credential-proof-google .credential-proof-issuer{background:#F0F5FA;color:#4285F4}
+.credential-proof-row>div{min-width:0}
+.credential-proof-row strong{display:block;color:#263444;font:600 10px/1.35 Arial,Helvetica,sans-serif}
+.credential-proof-row p{margin:3px 0;color:#586A7C;font:8px Arial,Helvetica,sans-serif}
+.credential-proof-row small{color:#8795A3;font:7px Arial,Helvetica,sans-serif}
+.credential-proof-index{color:#9AA7B4;font:7px var(--mono);text-align:right}
+.credential-proof-note{padding:10px 20px;background:#F5F8FA;color:#738294;font:6px/1.5 var(--mono);letter-spacing:.08em}
+.credential-proof-original{padding:12px 20px;border-top:1px solid #E6ECF1;background:#FBFCFD}
+.credential-proof-original summary{color:#2563EB;font:700 8px var(--mono);letter-spacing:.07em;cursor:pointer}
+.credential-proof-original img{display:block;width:auto;max-width:100%;max-height:60vh;margin:12px auto 0;object-fit:contain;background:#FFFFFF}
+.lightbox-image:has(.credential-proof-preview){display:block;max-height:76vh;overflow:auto;padding:12px;background:#EDF2F6}
+.lightbox-image:has(.credential-proof-preview) .credential-proof-preview{max-height:none;width:min(760px,100%)}
+@media(max-width:760px){
+ .campus-email-preview.is-compact .campus-email-toolbar{min-height:19px}
+ .campus-email-preview.is-compact .campus-email-heading h4{font-size:8px}
+ .campus-email-preview.is-compact .campus-email-message{font-size:6.5px}
+ .naukri-mail-banner{max-height:88px}
+ .naukri-mail-main h3{font-size:24px}
+ .credential-proof-head{padding:13px 14px}
+ .credential-proof-list{padding:3px 14px}
+ .credential-proof-row{gap:8px;padding:9px 0}
+ .credential-proof-row strong{font-size:9px}
+ .credential-proof-note{padding:9px 14px;font-size:5px}
+}
+@media(max-width:480px){
+ .lightbox-email-image>.campus-email-preview{min-height:390px}
+ .lightbox-email-image>.campus-email-preview .campus-email-message{padding:13px 15px 17px;font-size:10px}
+ .lightbox-email-image .naukri-mail-main h3{font-size:30px}
+ .credential-proof-head h3{font-size:16px}
+ .credential-proof-row strong{font-size:8px}
+ .credential-proof-row small{font-size:6px}
+}
