@@ -111,6 +111,29 @@ try{
     await context.close();
   }
   {
+    const context=await browser.newContext({viewport:{width:1280,height:900}});
+    const page=await context.newPage();
+    await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+    const dots=page.locator('.hero-carousel-dots button');
+    assert.equal(await dots.count(),7,'Hero highlight carousel should contain seven slides.');
+    await page.waitForFunction(()=>document.querySelector('.hero-slide-image')?.naturalWidth>0);
+    const first=await page.evaluate(()=>({
+      src:document.querySelector('.hero-slide-image')?.getAttribute('src')||'',
+      title:document.querySelector('.hero-carousel-caption h3')?.textContent||''
+    }));
+    assert.ok(first.src.includes('ambkeshwar-portrait.webp')&&first.title==='Ambkeshwar Gupta','The supplied portrait should be the opening slide.');
+    await dots.nth(1).click();
+    await page.waitForFunction(()=>document.querySelector('.hero-slide-image')?.getAttribute('src')?.includes('dheeraj-jewellers-profile.jpg')&&document.querySelector('.hero-slide-image')?.naturalWidth>0);
+    const second=await page.locator('.hero-carousel-caption h3').textContent();
+    assert.equal(second,'Dheeraj Jewellers','Hero dot navigation did not show the selected brand highlight.');
+    await page.locator('.hero-slide-preview-next').click();
+    await page.waitForFunction(()=>document.querySelector('.hero-slide-image')?.getAttribute('src')?.includes('rama-cloth-store-profile.jpg'));
+    const third=await page.locator('.hero-carousel-caption h3').textContent();
+    assert.equal(third,'Rama Cloth Store','Next-highlight preview did not advance the carousel.');
+    results.heroCarousel={slides:await dots.count(),firstTitle:first.title,secondTitle:second,thirdTitle:third,portraitSrc:first.src};
+    await context.close();
+  }
+  {
     const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     const page=await context.newPage();
     await page.goto(baseURL,{waitUntil:'domcontentloaded'});
