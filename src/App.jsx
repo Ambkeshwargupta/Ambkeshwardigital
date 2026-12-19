@@ -492,8 +492,16 @@ const proofItems=[
 {provider:'Google Cloud',image:'certifications/google-cloud-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing the ten Google Cloud learning credentials.',title:'Google Cloud · Original LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'}
 ];
 const providerMeta={
-'MongoDB':{number:'01',mark:'MDB',count:'08',columns:9,sheet:'certifications/learning-thumbnails.webp',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
-'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',columns:9,sheet:'certifications/learning-thumbnails.webp',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
+'MongoDB':{number:'01',mark:'MDB',count:'08',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
+'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
+};
+const learningIcons={
+'RETRIEVAL & RAG':Database,'VECTOR SEARCH':Search,'DATABASE DESIGN':Gauge,
+'DATABASE FUNDAMENTALS':RefreshCw,'ADVANCED SCHEMA DESIGN':GitBranch,'SCHEMA DESIGN':Layers,
+'DATA MODELLING':Table2,'DATABASE FOUNDATIONS':Network,'CLOUD DATA':Cloud,
+'IDENTITY & ACCESS':ShieldCheck,'CLOUD DEVELOPMENT':Globe,'GENERATIVE AI':Bot,
+'SPEECH & LANGUAGE AI':Languages,'SPEECH AI':Mic,'COMPUTER VISION':Eye,
+'AI PROTOTYPING':Sparkles,'GEMINI / ENTERPRISE AI':Bot,'CLOUD COMPUTE':Server
 };
 const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,kicker:'AMBKESHWAR DIGITAL / ORIGINAL PROVIDER EVIDENCE'});};
 return <section className="credentials-section section-pad" id="credentials"><div className="section-inner">
@@ -512,20 +520,11 @@ return <section className={'learning-provider-group learning-provider-'+(provide
 </div>
 <div className="learning-provider-topics">{meta.topics.map(topic=><span key={topic}>{topic}</span>)}</div>
 <div className="learning-grid">{items.map(item=>{
-const offset=Number(item.n)-1;
-const col=offset%meta.columns;
-const row=Math.floor(offset/meta.columns);
-const x=meta.columns===1?0:(col/(meta.columns-1))*100;
-const y=row===0?0:100;
-const sheetWidth=meta.columns*100;
+const Icon=learningIcons[item.area]||BookOpen;
 return <article className="learning-card" data-reveal key={item.n}>
-<div className="learning-card-visual" role="img" aria-label={'Illustrative topic thumbnail for '+item.title} style={{
-'--learning-thumb-image':'url("'+media(meta.sheet)+'")',
-'--learning-thumb-size':sheetWidth+'% 200%',
-'--learning-thumb-x':x+'%',
-'--learning-thumb-y':y+'%'
-}}>
+<div className="learning-card-visual" role="img" aria-label={'Topic illustration for '+item.title}>
 <span className="learning-card-visual-top"><b>{provider==='MongoDB'?'MDB':'GOOGLE CLOUD'}</b><span>{item.n} / 18</span></span>
+<span className="learning-card-visual-art"><i/><i/><i/><Icon size={34} strokeWidth={1.35}/></span>
 <span className="learning-card-visual-bottom">{item.area}</span>
 </div>
 <div className="learning-card-copy">
