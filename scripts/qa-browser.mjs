@@ -101,8 +101,33 @@ try{
       campusOrientation:document.querySelectorAll('.campus-extra').length,
       campusEmailVariants:[...document.querySelectorAll('.campus-proof-image .campus-email-preview')].map(el=>[...el.classList].find(name=>name.startsWith('campus-email-'))||'').length,
       heroAtmosphereCanvasCount:document.querySelectorAll('.hero-atmosphere-canvas').length,
-      projectReelTrackDisplay:getComputedStyle(document.querySelector('.project-reel-viewport .project-grid')||document.body).display,
+      projectReelTrackDisplay:getComputedStyle(document.querySelector('.project-reel-viewport .project-grid')||document.querySelector('.project-grid')||document.body).display,
       projectReelPinned:Boolean(document.querySelector('[data-project-reel]')?.parentElement?.classList.contains('pin-spacer')),
+      heroCanvasWidth:document.querySelector('.hero-atmosphere-canvas')?.width||0,
+      heroCanvasHeight:document.querySelector('.hero-atmosphere-canvas')?.height||0,
+      lightTextContrast:(()=>{
+        const ratio=(foreground,background)=>{
+          const channel=value=>{const v=value/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+          const luminance=color=>{const values=color.match(/\d+(?:\.\d+)?/g)?.map(Number)||[0,0,0];return .2126*channel(values[0])+.7152*channel(values[1])+.0722*channel(values[2]);};
+          const a=luminance(foreground),b=luminance(background),high=Math.max(a,b),low=Math.min(a,b);
+          return Number(((high+.05)/(low+.05)).toFixed(2));
+        };
+        const samples=[
+          ['intro','.intro-bottom p','rgb(255, 255, 255)'],
+          ['product','.product-card-copy > p','rgb(255, 255, 255)'],
+          ['capability','.capability-card p','rgb(248, 250, 252)'],
+          ['experience','.experience-intro > p','rgb(238, 243, 248)'],
+          ['about','.about-copy p','rgb(255, 255, 255)'],
+          ['archive','.document-copy p','rgb(248, 250, 252)'],
+          ['strategy','.strategy-row p','rgb(255, 255, 255)'],
+          ['creative','.creative-section .section-heading > p','rgb(241, 245, 249)'],
+          ['contact','.contact-heading > p','rgb(248, 250, 252)']
+        ];
+        return samples.map(([name,selector,bg])=>{
+          const element=document.querySelector(selector);
+          return {name,ratio:element?ratio(getComputedStyle(element).color,bg):null};
+        });
+      })(),
       canvasCount:document.querySelectorAll('canvas:not(.hero-atmosphere-canvas)').length
     }));
     assert.ok(layout.documentWidth<=width+1,width+'px viewport has horizontal overflow: '+layout.documentWidth);
@@ -167,8 +192,10 @@ try{
     assert.deepEqual(layout.missingImages,[],width+'px has missing portfolio images.');
     assert.equal(layout.canvasCount,0,'Portfolio should not load an unapproved canvas.');
     assert.equal(layout.heroAtmosphereCanvasCount,1,width+'px interactive hero atmosphere is missing.');
-    if(width>=1100)assert.equal(layout.projectReelTrackDisplay,'flex',width+'px work reel did not switch to its horizontal layout.');
-    if(width>=1100)assert.ok(layout.projectReelPinned,width+'px work reel is not pinned for scroll choreography.');
+    assert.equal(layout.projectReelTrackDisplay,'grid',width+'px work gallery should remain in native grid flow.');
+    assert.equal(layout.projectReelPinned,false,width+'px work gallery unexpectedly pins the page.');
+    if(width>=1100){assert.ok(layout.heroCanvasWidth<=1100&&layout.heroCanvasHeight<=660,width+'px hero shader is rendering above its capped resolution.');}
+    assert.ok(layout.lightTextContrast.every(sample=>sample.ratio!==null&&sample.ratio>=4.5),width+'px light-surface text contrast is below WCAG AA: '+JSON.stringify(layout.lightTextContrast));
     assert.deepEqual(errors,[],width+'px JavaScript errors: '+errors.join('; '));
     await page.screenshot({path:outputDirectory+'/viewport-'+width+'.png',fullPage:false,animations:'disabled'});
     results.viewports.push(layout);
