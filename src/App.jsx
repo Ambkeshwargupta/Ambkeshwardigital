@@ -1035,6 +1035,11 @@ cleanups.push(()=>{heroLoopTrigger.kill();floatTimeline.kill();});
 gsap.to('.hero-contours',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
 
 
+// Scroll-linked image depth: the media moves inside its own frame rather than shifting layout.
+gsap.utils.toArray('.project-device-screen img,.creative-card-image img').forEach(image=>{
+const scene=image.closest('.project-card,.creative-card')||image.parentElement;
+gsap.fromTo(image,{yPercent:5,scale:1.055},{yPercent:-5,scale:1.015,ease:'none',scrollTrigger:{trigger:scene,start:'top bottom',end:'bottom top',scrub:.7,invalidateOnRefresh:true}});
+});
 [['.archive-visuals','.archive-visual-image img'],['.document-list','.document-thumb img']].forEach(([containerSelector,imageSelector])=>{
 gsap.utils.toArray(containerSelector).forEach(container=>{
 const images=container.querySelectorAll(imageSelector);
