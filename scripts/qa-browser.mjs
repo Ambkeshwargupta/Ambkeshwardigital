@@ -51,6 +51,8 @@ try{
       documentThumbnails:document.querySelectorAll('.document-thumb img').length,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       credentials:document.querySelectorAll('.credential-card').length,
+      experienceBrands:document.querySelectorAll('.experience-brand-lockup').length,
+      experienceBrandVisuals:document.querySelectorAll('.experience-brand-lockup img,.experience-brand-lockup .experience-brand-wordmark').length,
       certificationItems:document.querySelectorAll('.learning-card').length,
       credentialLearningNotes:document.querySelectorAll('.learning-card-copy>p').length,
       certificationGroups:document.querySelectorAll('.learning-provider-group').length,
@@ -74,6 +76,8 @@ try{
     assert.equal(layout.documentThumbnails,6,width+'px generated archive thumbnails are missing.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
     assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
+    assert.equal(layout.experienceBrands,6,width+'px experience brand panels are missing.');
+    assert.equal(layout.experienceBrandVisuals,6,width+'px experience brand logos or wordmarks are missing.');
     assert.equal(layout.certificationItems,18,width+'px individual certification cards are missing.');
     assert.equal(layout.credentialLearningNotes,18,width+'px certification learning notes are missing.');
     assert.equal(layout.certificationGroups,2,width+'px certification providers are missing.');
