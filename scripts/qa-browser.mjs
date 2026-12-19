@@ -49,6 +49,9 @@ try{
       sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
+      projectGridColumns:getComputedStyle(document.querySelector('.work-section .project-grid')||document.body).gridTemplateColumns.split(' ').filter(Boolean).length,
+      firstProjectCardWidth:Math.round(document.querySelector('.work-section .project-card')?.getBoundingClientRect().width||0),
+      projectCardGridColumns:getComputedStyle(document.querySelector('.work-section .project-card')||document.body).gridTemplateColumns.split(' ').filter(Boolean).length,
       projectPhones:document.querySelectorAll('.project-device').length,
       projectProfileImages:document.querySelectorAll('.project-device-screen img').length,
       instagramProfileLinks:document.querySelectorAll('.project-instagram-link').length,
@@ -140,6 +143,9 @@ try{
     assert.ok(layout.heroInitialPortrait?.includes('ambkeshwar-portrait.webp'),width+'px supplied portrait is not the opening hero image.');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
+    assert.equal(layout.projectGridColumns,width>1240?2:1,width+'px selected work grid column count is incorrect.');
+    assert.ok(layout.firstProjectCardWidth>(width>1240?450:width>580?500:250),width+'px project cards are still compressed: '+layout.firstProjectCardWidth+'px.');
+    assert.equal(layout.projectCardGridColumns,width<=580?1:2,width+'px project image/copy split is incorrect.');
     assert.equal(layout.projectPhones,7,width+'px original Instagram profile device previews are missing.');
     assert.equal(layout.projectProfileImages,7,width+'px complete Instagram profile screenshots are missing.');
     assert.equal(layout.instagramProfileLinks,7,width+'px direct Instagram profile links are missing.');
