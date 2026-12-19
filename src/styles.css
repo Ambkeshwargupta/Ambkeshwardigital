@@ -1817,3 +1817,158 @@ body{background:#F8FAFC;color:#111827}
  .learning-card,.learning-provider-action button{transition:none!important}
  .learning-card:hover,.learning-provider-action button:hover{transform:none!important}
 }
+
+
+/* Selected work — show the complete source profile inside a clean device frame. */
+.work-section{
+ background:
+  radial-gradient(ellipse at 14% 12%,rgba(37,99,235,.14),transparent 34%),
+  radial-gradient(ellipse at 94% 82%,rgba(6,182,212,.09),transparent 35%),
+  #12263B;
+}
+.work-section .work-heading h2 em{color:#67D7E8}
+.work-section .work-toolbar{border-color:rgba(112,190,226,.23)}
+.work-section .project-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+}
+.work-section .project-card,
+.work-section .project-card:nth-child(n){
+ grid-column:span 1!important;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);
+ align-items:center;gap:clamp(16px,2.1vw,30px);min-width:0;
+ padding:22px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.022));
+ border:1px solid rgba(141,181,215,.21);border-radius:12px;
+ box-shadow:0 16px 38px rgba(0,9,20,.13);
+ transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.work-section .project-card:hover{
+ transform:translateY(-3px);border-color:rgba(103,215,232,.43);
+ box-shadow:0 23px 48px rgba(0,9,20,.23);
+}
+.project-card-visual-column{display:grid;justify-items:center;align-content:center;gap:12px;min-width:0}
+.work-section .project-visual{
+ position:relative;width:100%;max-width:310px;aspect-ratio:auto;min-height:0;
+ padding:0;display:flex;justify-content:center;align-items:center;overflow:visible;
+ border:0;background:transparent;cursor:pointer;
+}
+.work-section .project-visual:after{display:none}
+.project-device{
+ position:relative;display:block;width:min(100%,286px);aspect-ratio:0.677;
+ padding:8px;border:2px solid rgba(145,169,194,.7);border-radius:34px;
+ background:linear-gradient(145deg,#293A4F,#050A12 35%,#121A25);
+ box-shadow:0 20px 38px rgba(0,0,0,.36),inset 0 0 0 1px rgba(255,255,255,.12);
+ transition:transform .42s cubic-bezier(.2,.7,.2,1),box-shadow .42s;
+}
+.project-device:before{
+ content:"";position:absolute;z-index:3;left:50%;top:7px;transform:translateX(-50%);
+ width:25%;height:13px;border-radius:0 0 9px 9px;background:#060B12;
+ box-shadow:0 1px 0 rgba(255,255,255,.09);
+}
+.project-device-screen{
+ display:block;width:100%;height:100%;overflow:hidden;border-radius:25px;background:#090B10;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.project-device-screen img{
+ display:block;width:100%;height:100%;object-fit:contain!important;object-position:center!important;
+ background:#090B10;transition:filter .35s;
+}
+.work-section .project-visual:hover .project-device{
+ transform:translateY(-4px) rotate(-.45deg);
+ box-shadow:0 28px 52px rgba(0,0,0,.45),0 0 0 1px rgba(103,215,232,.28);
+}
+.work-section .project-visual:hover .project-device-screen img{filter:brightness(1.06)}
+.work-section .project-visual-number{
+ left:12px;bottom:12px;padding:6px 8px;border:1px solid rgba(103,215,232,.3);
+ border-radius:4px;background:rgba(9,23,37,.9);color:#8AE7F0;
+ font:6px var(--mono);letter-spacing:.12em;text-shadow:none;
+}
+.work-section .project-visual-arrow{
+ top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;
+ border-radius:50%;background:#06B6D4;color:#082032;opacity:0;
+ transform:translateY(7px);transition:opacity .25s,transform .25s;
+}
+.work-section .project-visual:hover .project-visual-arrow{opacity:1;transform:translateY(0)}
+.project-image-caption{
+ width:min(100%,286px);display:flex;justify-content:space-between;align-items:center;
+ gap:8px;flex-wrap:wrap;color:#91A8BC;font:5.5px var(--mono);letter-spacing:.08em;
+}
+.project-image-caption>span:first-child{display:flex;align-items:center;gap:6px;color:#83DFE9}
+.project-image-caption i{width:5px;height:5px;border-radius:50%;background:#06B6D4;box-shadow:0 0 8px rgba(6,182,212,.7)}
+.project-card-content{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:3px 0}
+.work-section .project-meta{
+ width:100%;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;
+ margin:0 0 13px;color:#83DCE8;font:6px var(--mono);letter-spacing:.1em;
+}
+.work-section .project-meta span+span{color:#9FB0C2}
+.work-section .project-title-row{width:100%;margin:0 0 10px;gap:12px}
+.work-section .project-title-row h3{
+ color:#F7FAFC;font:500 clamp(27px,2.2vw,36px)/1 var(--serif);letter-spacing:-.025em;
+}
+.work-section .project-title-row button{
+ flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(103,215,232,.32);
+ border-radius:50%;color:#7CE2EF;
+}
+.work-section .project-title-row button:hover{background:#06B6D4;color:#092034}
+.work-section .project-card-content>p{
+ max-width:460px;margin:0 0 17px;color:#C3D0DD;font-size:11px;line-height:1.8;font-weight:300;
+}
+.work-section .project-result{
+ width:100%;display:grid;gap:5px;margin:0 0 14px;padding:12px 13px;
+ border:1px solid rgba(103,215,232,.2);border-left:3px solid #06B6D4;
+ border-radius:0 7px 7px 0;background:rgba(6,182,212,.055);
+ color:#EAF7FA;font:500 11px/1.5 var(--sans);letter-spacing:0;
+}
+.project-result small{
+ color:#80DCE8;font:6px var(--mono);letter-spacing:.14em;
+}
+.project-role{width:100%;padding:0 0 15px;border-bottom:1px solid rgba(145,171,197,.18)}
+.project-role>span{display:block;margin-bottom:6px;color:#829CB3;font:6px var(--mono);letter-spacing:.13em}
+.project-role p{margin:0;color:#E0EAF2;font-size:9px;line-height:1.65}
+.project-card-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%;padding-top:15px}
+.project-instagram-link,.project-case-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;
+ padding:0 11px;border:1px solid rgba(103,215,232,.3);border-radius:4px;
+ color:#B7F1F3;background:rgba(6,182,212,.07);
+ font:6px var(--mono);letter-spacing:.08em;text-decoration:none;white-space:nowrap;
+ transition:background .22s,border-color .22s,color .22s,transform .22s;
+}
+.project-instagram-link:hover{background:#06B6D4;border-color:#06B6D4;color:#082032;transform:translateY(-2px)}
+.project-case-link{background:transparent;border-color:rgba(154,179,201,.24);color:#CED9E4;cursor:pointer}
+.project-case-link:hover{background:#2563EB;border-color:#2563EB;color:#FFFFFF;transform:translateY(-2px)}
+.work-section .work-endnote{margin-top:35px;border-color:rgba(103,215,232,.19)}
+@media(max-width:1240px){
+ .work-section .project-grid{grid-template-columns:1fr;gap:16px}
+ .work-section .project-card,.work-section .project-card:nth-child(n){
+  grid-column:1!important;grid-template-columns:minmax(220px,.72fr) minmax(0,1fr);
+ }
+ .project-device{width:min(100%,270px)}
+}
+@media(max-width:760px){
+ .work-section .project-card,.work-section .project-card:nth-child(n){
+  grid-template-columns:minmax(175px,.58fr) minmax(0,1fr);gap:16px;padding:17px;
+ }
+ .work-section .project-title-row h3{font-size:27px}
+ .work-section .project-card-content>p{font-size:10px}
+ .project-device{width:min(100%,240px);padding:7px;border-radius:28px}
+ .project-device-screen{border-radius:20px}
+ .project-device:before{top:6px}
+ .project-card-actions{gap:7px}
+ .project-instagram-link,.project-case-link{min-height:35px;font-size:5.5px;padding:0 8px}
+}
+@media(max-width:580px){
+ .work-section .project-card,.work-section .project-card:nth-child(n){
+  grid-template-columns:1fr;gap:16px;padding:16px;
+ }
+ .project-card-visual-column{width:100%}
+ .work-section .project-visual{max-width:260px;width:74%}
+ .project-image-caption{width:74%;max-width:260px}
+ .project-device{width:100%;max-width:260px}
+ .project-card-content{width:100%;padding:0 2px}
+ .work-section .project-title-row h3{font-size:30px}
+ .work-section .project-card-content>p{font-size:11px}
+ .project-instagram-link,.project-case-link{font-size:6px;padding:0 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-section .project-card,.project-device,.project-instagram-link,.project-case-link{transition:none!important}
+ .work-section .project-card:hover,.work-section .project-visual:hover .project-device,
+ .project-instagram-link:hover,.project-case-link:hover{transform:none!important}
+}
