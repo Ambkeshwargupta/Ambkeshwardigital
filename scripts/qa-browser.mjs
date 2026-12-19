@@ -75,10 +75,12 @@ try{
       credentialLearningNotes:document.querySelectorAll('.learning-card-takeaway p').length,
       certificationGroups:document.querySelectorAll('.learning-provider-group').length,
       credentialThumbnails:document.querySelectorAll('.learning-card-visual').length,
-      credentialTopicIcons:document.querySelectorAll('.learning-card-visual-art svg').length,
+      officialBadgeImages:document.querySelectorAll('.learning-badge-image').length,
+      courseRecordPanels:document.querySelectorAll('.learning-badge-fallback').length,
+      issuerBadgeLinks:document.querySelectorAll('.learning-card-foot-actions a').length,
+      badgeImageFit:getComputedStyle(document.querySelector('.learning-badge-image')||document.body).objectFit,
+      badgeImageAltCount:[...document.querySelectorAll('.learning-badge-image')].filter(img=>Boolean(img.alt)).length,
       credentialVisualNotes:document.querySelectorAll('.learning-visual-note').length,
-      mongodbVisualStyle:getComputedStyle(document.querySelector('.learning-provider-1 .learning-card-visual')||document.body).backgroundImage,
-      googleCloudVisualStyle:getComputedStyle(document.querySelector('.learning-provider-2 .learning-card-visual')||document.body).backgroundImage,
       providerEvidenceButtons:document.querySelectorAll('.learning-provider-action button').length,
       mongodbLearningCards:document.querySelectorAll('.learning-provider-1 .learning-card').length,
       googleCloudLearningCards:document.querySelectorAll('.learning-provider-2 .learning-card').length,
@@ -129,11 +131,13 @@ try{
     assert.equal(layout.certificationItems,18,width+'px individual learning records are missing.');
     assert.equal(layout.credentialLearningNotes,18,width+'px learning takeaways are missing.');
     assert.equal(layout.certificationGroups,2,width+'px provider groups are missing.');
-    assert.equal(layout.credentialThumbnails,18,width+'px individual topic thumbnails are missing.');
-    assert.equal(layout.credentialVisualNotes,2,width+'px thumbnail disclosure notes are missing.');
-    assert.ok(layout.mongodbVisualStyle.includes('linear-gradient'),width+'px MongoDB visual artwork is missing.');
-    assert.ok(layout.googleCloudVisualStyle.includes('linear-gradient'),width+'px Google Cloud visual artwork is missing.');
-    assert.equal(layout.credentialTopicIcons,18,width+'px topic illustrations are missing.');
+    assert.equal(layout.credentialThumbnails,18,width+'px credential image panels are missing.');
+    assert.equal(layout.officialBadgeImages,15,width+'px exact issuer badge images are missing.');
+    assert.equal(layout.courseRecordPanels,3,width+'px clearly labelled non-image course records are missing.');
+    assert.equal(layout.issuerBadgeLinks,18,width+'px direct issuer/course links are missing.');
+    assert.equal(layout.badgeImageFit,'contain',width+'px issuer badge artwork is cropped or stretched.');
+    assert.equal(layout.badgeImageAltCount,15,width+'px issuer badge images need accessible descriptions.');
+    assert.equal(layout.credentialVisualNotes,2,width+'px credential artwork disclosure notes are missing.');
     assert.equal(layout.providerEvidenceButtons,2,width+'px original provider evidence controls are missing.');
     assert.equal(layout.mongodbLearningCards,8,width+'px MongoDB records are missing.');
     assert.equal(layout.googleCloudLearningCards,10,width+'px Google Cloud records are missing.');
