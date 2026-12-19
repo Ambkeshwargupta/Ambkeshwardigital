@@ -3819,3 +3819,102 @@ body{background:#F8FAFC;color:#111827}
 @media(prefers-reduced-motion:reduce){
  .work-section .project-card{transform:none!important}
 }
+
+
+
+/* ------------------------------------------------------------------
+   CINEMATIC DEPTH SYSTEM / RESPONSIVE MEDIA + CSS 3D LAYERS
+   ------------------------------------------------------------------ */
+.responsive-media{display:block;width:100%;height:100%;min-width:0;max-width:100%}
+.responsive-media>img{display:block;width:100%;height:100%;max-width:100%}
+.hero-editorial .hero-stage{perspective:1600px;transform-style:preserve-3d}
+.hero-editorial .hero-slide-frame{
+ transform-style:preserve-3d;transform-origin:50% 48%;
+ backface-visibility:hidden;will-change:transform,opacity;
+ box-shadow:0 34px 90px rgba(0,0,0,.35),0 0 0 1px rgba(123,218,231,.16);
+}
+.hero-editorial .hero-slide-frame:before{
+ content:"";position:absolute;z-index:3;inset:8px;border:1px solid rgba(205,240,248,.24);
+ pointer-events:none;transform:translateZ(24px);
+}
+.hero-editorial .hero-slide-frame:after{
+ background:linear-gradient(118deg,rgba(255,255,255,.32),transparent 21%,transparent 70%,rgba(6,182,212,.16));
+ opacity:.42;mix-blend-mode:screen;
+}
+.hero-editorial .hero-slide-image{backface-visibility:hidden;transform:translateZ(0)}
+.hero-editorial .hero-slide-preview{
+ transform-style:preserve-3d;backface-visibility:hidden;
+ box-shadow:0 22px 48px rgba(0,0,0,.28),0 0 0 1px rgba(122,210,226,.22);
+}
+.hero-editorial .hero-slide-preview-prev{transform:translateZ(-90px) rotateY(13deg) rotateZ(-6deg)}
+.hero-editorial .hero-slide-preview-next{transform:translateZ(-90px) rotateY(-13deg) rotateZ(5deg)}
+.hero-editorial .hero-slide-preview-prev:hover{transform:translateZ(-30px) translateY(-8px) rotateY(6deg) rotateZ(-2deg)}
+.hero-editorial .hero-slide-preview-next:hover{transform:translateZ(-30px) translateY(-8px) rotateY(-6deg) rotateZ(2deg)}
+.hero-carousel-orbit{transform-style:preserve-3d;box-shadow:0 0 0 10px rgba(103,215,232,.035),0 0 42px rgba(6,182,212,.16)}
+.hero-carousel-orbit:before,.hero-carousel-orbit:after{border-color:rgba(103,215,232,.28)}
+.hero-carousel-caption{transform-style:preserve-3d;backface-visibility:hidden}
+.hero-carousel-caption>div{transform:translateZ(18px)}
+.hero-carousel-caption .hero-caption-action{transform:translateZ(28px)}
+
+/* Selected Work becomes a set of tactile 3D project artefacts. */
+.work-section .project-card{perspective:1450px;transform-style:preserve-3d}
+.work-section .project-card-visual-column{transform:translateZ(10px);transform-style:preserve-3d}
+.work-section .project-device{
+ transform-style:preserve-3d;transform-origin:50% 50%;
+ transition:transform .62s cubic-bezier(.18,.72,.2,1),filter .45s,box-shadow .45s;
+}
+.work-section .project-device-screen{
+ transform:translateZ(13px);transform-style:preserve-3d;backface-visibility:hidden;
+ box-shadow:0 25px 60px rgba(0,0,0,.32);
+}
+.work-section .project-card-content{transform:translateZ(23px)}
+.work-section .project-visual:after{transform:translateZ(24px);border-color:rgba(103,215,232,.26)}
+.work-section .project-visual:hover .project-device{
+ transform:translateY(-9px) rotateY(-7deg) rotateX(4deg) translateZ(22px);
+ filter:saturate(1.08);
+ box-shadow:0 34px 64px rgba(0,0,0,.46),0 0 0 1px rgba(103,215,232,.4);
+}
+.work-section .project-card:hover .project-title-row h3{color:#FFFFFF}
+.work-section .project-card:hover .project-visual-arrow{transform:translateZ(40px) translateY(0) rotate(5deg)}
+
+/* Richer depth on interface studies and creative work, not permanent GPU layers. */
+.product-preview-link{perspective:1400px}
+.product-preview{
+ transform-style:preserve-3d;backface-visibility:hidden;
+ transition:transform .65s cubic-bezier(.18,.72,.2,1),box-shadow .5s;
+}
+.product-preview-link:hover .product-preview{
+ transform:rotateY(-3deg) rotateX(2deg) translateZ(10px) scale(1.012);
+ box-shadow:0 32px 70px rgba(0,0,0,.26);
+}
+.creative-card{perspective:1300px;transform-style:preserve-3d}
+.creative-card-image{transform-style:preserve-3d;backface-visibility:hidden}
+.creative-card:hover .creative-card-image{
+ transform:rotateY(-3deg) rotateX(2deg) translateZ(12px) scale(1.015);
+}
+.testimonial{perspective:1000px;transform-style:preserve-3d}
+.testimonial-mark{transform:translateZ(26px)}
+.testimonial>p{transform:translateZ(16px)}
+.testimonial-by{transform:translateZ(22px)}
+
+/* A cinematic light sweep is reserved for primary interactions. */
+.hero-carousel-controls,.hero-carousel-arrow,.hero-carousel-dots button{transform-style:preserve-3d}
+.hero-carousel-arrow:hover{transform:translateZ(14px) rotateY(-8deg) scale(1.08)}
+.hero-carousel-dots button.is-active span{box-shadow:0 0 18px rgba(103,215,232,.55)}
+@media(max-width:760px){
+ .hero-editorial .hero-slide-preview-prev{transform:translateZ(-25px) rotateZ(-5deg)}
+ .hero-editorial .hero-slide-preview-next{transform:translateZ(-25px) rotateZ(4deg)}
+ .work-section .project-card-content{transform:none}
+ .work-section .project-device-screen{transform:none}
+ .testimonial-mark,.testimonial>p,.testimonial-by{transform:none}
+}
+@media(hover:none),(pointer:coarse){
+ .hero-editorial .hero-slide-preview-prev,.hero-editorial .hero-slide-preview-next{transform:none}
+ .hero-editorial .hero-slide-frame{transform:none}
+ .work-section .project-device{transition:none}
+ .product-preview-link:hover .product-preview,.creative-card:hover .creative-card-image{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-editorial .hero-slide-frame,.hero-editorial .hero-slide-preview,
+ .work-section .project-device,.product-preview,.creative-card-image{transition:none!important;transform:none!important}
+}
