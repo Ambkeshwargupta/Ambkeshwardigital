@@ -1581,3 +1581,65 @@ body{background:#F8FAFC;color:#111827}
  .hero-slide-preview,.hero-carousel-arrow,.hero-carousel-dots button span{transition:none!important}
  .hero-autoplay-track span{animation:none!important;transform:scaleX(1)}
 }
+
+
+/* Honest ownership hierarchy: company go-to-market work vs portfolio builds. */
+.product-group{margin-top:42px}
+.product-group-heading{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.78fr);
+ align-items:end;gap:clamp(24px,4vw,54px);margin:0 0 23px;
+}
+.product-group-heading h3{
+ margin:13px 0 0;color:#111827;font:500 clamp(34px,4vw,51px)/.94 var(--serif);
+ letter-spacing:-.045em;
+}
+.product-group-heading h3 em{color:#2563EB}
+.product-group-heading>p{
+ max-width:520px;margin:0 0 2px;color:#536579;font-size:12px;line-height:1.85;font-weight:300;
+}
+.product-role-note{
+ position:relative;padding:17px 19px 16px 21px;
+ background:#14263A;border-left:3px solid #06B6D4;
+ box-shadow:0 12px 30px rgba(20,38,58,.08);
+}
+.product-role-note:after{
+ content:"";position:absolute;right:13px;top:13px;width:24px;height:24px;
+ border:1px solid rgba(103,215,232,.35);border-radius:50%;
+}
+.product-role-note>span{
+ display:block;margin-bottom:8px;color:#7CE2EF;font:7px var(--mono);letter-spacing:.14em;
+}
+.product-role-note p{margin:0;max-width:590px;color:#E1EAF2;font-size:11px;line-height:1.8;font-weight:300}
+.product-group-company .product-section-meta{margin-top:20px}
+.product-group-company .product-card{border-top:2px solid #06B6D4}
+.product-contribution-tag{
+ display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:14px 0 13px;padding-top:11px;
+ border-top:1px solid #E1E8F0;
+}
+.product-contribution-tag span{
+ color:#2563EB;font:6px var(--mono);letter-spacing:.12em;
+}
+.product-contribution-tag b{
+ color:#64748B;font:6px var(--mono);letter-spacing:.1em;font-weight:400;
+}
+.product-group-portfolio{
+ margin-top:74px;padding-top:44px;border-top:1px solid rgba(37,99,235,.18);
+}
+.product-group-portfolio .product-group-heading{margin-bottom:22px}
+.product-group-portfolio .product-card{border-top:2px solid #2563EB}
+.product-group-portfolio .product-section-meta{margin-top:12px}
+.product-endnote{margin-top:35px}
+.allcognix-wordmark .experience-brand-wordmark b{
+ color:#2563EB;font:800 17px/1 var(--sans);letter-spacing:.095em;
+}
+.allcognix-wordmark .experience-brand-wordmark small{
+ color:#06B6D4;font-size:5px;letter-spacing:.13em;
+}
+.experience-art-01 .experience-brand-lockup{background:#FFFFFF}
+@media(max-width:760px){
+ .product-group{margin-top:34px}
+ .product-group-heading{grid-template-columns:1fr;gap:16px;margin-bottom:18px}
+ .product-group-heading h3{font-size:36px}
+ .product-role-note{padding:15px 15px 15px 17px}
+ .product-group-portfolio{margin-top:52px;padding-top:32px}
+}
