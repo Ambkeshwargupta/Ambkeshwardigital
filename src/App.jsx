@@ -234,9 +234,11 @@ function HeroAtmosphere(){
 const canvasRef=useRef(null);
 useEffect(()=>{
 const canvas=canvasRef.current;
-if(!canvas||window.matchMedia('(max-width: 760px)').matches)return;
+const hero=canvas?.closest('.hero');
+if(!canvas||!hero||window.matchMedia('(max-width: 760px)').matches)return;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let gl=null,program=null,buffer=null,raf=0,resizeObserver=null,lastFrame=0;
+let gl=null,program=null,buffer=null,raf=0,timer=0,resizeObserver=null,intersectionObserver=null;
+let isInView=false,isPageVisible=document.visibilityState==='visible';
 let mouseX=.78,mouseY=.52,uniforms={};
 const vertexSource=[
 'attribute vec2 a_position;',
@@ -316,42 +318,78 @@ return true;
 const resize=()=>{
 if(!gl)return;
 const rect=canvas.getBoundingClientRect();
-const ratio=Math.min(window.devicePixelRatio||1,window.innerWidth<760?1:1.35);
+const areaScale=Math.min(1,1100/Math.max(1,rect.width),660/Math.max(1,rect.height));
+const ratio=Math.min(window.devicePixelRatio||1,1)*areaScale;
 const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
 if(canvas.width!==width||canvas.height!==height){
 canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height);
 gl.uniform2f(uniforms.resolution,width,height);
 }
 };
+const stop=()=>{
+if(timer){window.clearTimeout(timer);timer=0;}
+if(raf){cancelAnimationFrame(raf);raf=0;}
+};
+const schedule=()=>{
+if(reduced||!isInView||!isPageVisible||raf||timer||!gl)return;
+timer=window.setTimeout(()=>{
+timer=0;
+if(isInView&&isPageVisible)raf=requestAnimationFrame(draw);
+},42);
+};
 const draw=now=>{
-if(!gl||document.visibilityState==='hidden')return;
-if(now-lastFrame<30){raf=requestAnimationFrame(draw);return;}
-lastFrame=now;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(uniforms.time,reduced?0:now*.0005);
-gl.uniform2f(uniforms.mouse,mouseX,mouseY);gl.drawArrays(gl.TRIANGLES,0,6);
-if(!reduced)raf=requestAnimationFrame(draw);
+raf=0;
+if(!gl||!isInView||!isPageVisible)return;
+gl.clear(gl.COLOR_BUFFER_BIT);
+gl.uniform1f(uniforms.time,reduced?0:now*.00042);
+gl.uniform2f(uniforms.mouse,mouseX,mouseY);
+gl.drawArrays(gl.TRIANGLES,0,6);
+schedule();
+};
+const renderReduced=()=>{
+if(!gl||!isInView||!isPageVisible)return;
+gl.clear(gl.COLOR_BUFFER_BIT);
+gl.uniform1f(uniforms.time,0);
+gl.uniform2f(uniforms.mouse,mouseX,mouseY);
+gl.drawArrays(gl.TRIANGLES,0,6);
 };
 const pointer=e=>{
-const rect=canvas.getBoundingClientRect();
+if(!isInView)return;
+const rect=hero.getBoundingClientRect();
 if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom){
 mouseX=(e.clientX-rect.left)/Math.max(1,rect.width);
 mouseY=1-(e.clientY-rect.top)/Math.max(1,rect.height);
 }
 };
 const visibility=()=>{
-if(document.visibilityState==='visible'&&!reduced&&!raf)raf=requestAnimationFrame(draw);
-else if(document.visibilityState==='hidden'&&raf){cancelAnimationFrame(raf);raf=0;}
+isPageVisible=document.visibilityState==='visible';
+if(!isPageVisible)stop();
+else if(isInView){if(reduced)renderReduced();else schedule();}
 };
 if(setup()){
 resize();
-resizeObserver=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;resizeObserver?.observe(canvas);
-window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',pointer,{passive:true});
-document.addEventListener('visibilitychange',visibility);raf=requestAnimationFrame(draw);
+resizeObserver=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;
+resizeObserver?.observe(hero);
+intersectionObserver=new IntersectionObserver(entries=>{
+const visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>0);
+if(visible===isInView)return;
+isInView=visible;
+if(!isInView)stop();
+else{resize();if(reduced)renderReduced();else schedule();}
+},{threshold:0.01});
+intersectionObserver.observe(hero);
+window.addEventListener('resize',resize,{passive:true});
+window.addEventListener('pointermove',pointer,{passive:true});
+document.addEventListener('visibilitychange',visibility);
 }
 return()=>{
-if(raf)cancelAnimationFrame(raf);resizeObserver?.disconnect();
-window.removeEventListener('resize',resize);window.removeEventListener('pointermove',pointer);
+stop();
+resizeObserver?.disconnect();intersectionObserver?.disconnect();
+window.removeEventListener('resize',resize);
+window.removeEventListener('pointermove',pointer);
 document.removeEventListener('visibilitychange',visibility);
-if(gl&&buffer)gl.deleteBuffer(buffer);if(gl&&program)gl.deleteProgram(program);
+if(gl&&buffer)gl.deleteBuffer(buffer);
+if(gl&&program)gl.deleteProgram(program);
 };
 },[]);
 return <div className="hero-atmosphere" aria-hidden="true"><canvas className="hero-atmosphere-canvas" ref={canvasRef}/></div>;
@@ -439,7 +477,7 @@ return()=>cancelAnimationFrame(frame);
 return <section className="work-section section-pad" id="work"><div className="section-inner">
 <div className="section-heading work-heading"><div><Eyebrow>02 / SELECTED WORK</Eyebrow><h2>Real brands.<br/><em>Real movement.</em></h2></div><div className="section-heading-side"><p>Seven original brand and creator profiles, presented as the real work behind the strategy — not cropped fragments of a social feed.</p><span>07 SELECTED PROJECTS / 2026</span></div></div>
 <div className="work-toolbar"><span>PROJECT INDEX <b>—</b> {String(visible.length).padStart(2,'0')} / 07</span><div className="work-filters" role="group" aria-label="Filter projects">{categories.map(category=><button className={filter===category?'is-active':''} type="button" key={category} onClick={()=>setFilter(category)}>{category}</button>)}</div></div>
-<div className="project-reel-viewport" data-project-reel>
+<div className="project-reel-viewport" data-project-gallery>
 <div className="project-grid">{visible.map((item,index)=><article className={'project-card project-card-'+item.id} key={item.slug} data-reveal>
 <div className="project-card-visual-column">
 <button className="project-visual" data-cursor="VIEW PROJECT" onClick={()=>setActive(item)} aria-label={'View '+item.name+' Instagram profile and case study'}>
@@ -461,7 +499,6 @@ return <section className="work-section section-pad" id="work"><div className="s
 </div>
 </article>)}</div>
 </div>
-<div className="project-reel-footer"><span>SCROLL TO MOVE THROUGH THE WORK <b>↘</b></span><div className="project-reel-progress"><i/></div><strong>DRAG OF THE PAGE / 0{visible.length} PROJECTS</strong></div>
 <div className="work-endnote"><span>INDEPENDENT BRAND WORK & CONTENT SUPPORT</span><span>ORIGINAL PROFILES · REAL PROJECTS · CLEAR CONTRIBUTION</span></div>
 </div>{active&&<CaseStudy item={active} onClose={()=>setActive(null)}/>}</section>;
 }
@@ -859,24 +896,7 @@ heroTimeline
 .fromTo('.hero-title-line > span',{yPercent:118,rotationX:-17,filter:'blur(9px)'},{yPercent:0,rotationX:0,filter:'blur(0px)',duration:1.18,stagger:.13,ease:'power4.out'},.12)
 .fromTo('.hero-description,.hero-ctas,.hero-proof-strip,.hero-footnote',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.11,ease:'power3.out'},.48)
 .fromTo('.hero-stage',{y:42,autoAlpha:0,scale:.94,rotationY:-9,rotationX:3},{y:0,autoAlpha:1,scale:1,rotationY:0,rotationX:0,duration:1.35,ease:'power3.out'},.18);
-gsap.to('.hero-stage',{y:-42,rotationY:3.5,scale:.975,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-if(window.matchMedia('(min-width: 1100px)').matches){
-const reel=document.querySelector('[data-project-reel]');
-const track=reel?.querySelector('.project-grid');
-const progress=reel?.parentElement?.querySelector('.project-reel-progress i');
-if(reel&&track&&progress){
-const distance=()=>Math.max(0,track.scrollWidth-reel.clientWidth);
-if(distance()>80){
-const reelTimeline=gsap.timeline({scrollTrigger:{
-trigger:reel,start:'top top+=112',
-end:()=>'+='+(distance()+window.innerHeight*.62),
-pin:reel,scrub:1.05,anticipatePin:1,invalidateOnRefresh:true
-}});
-reelTimeline.to(track,{x:()=>-distance(),ease:'none'},0).to(progress,{scaleX:1,ease:'none'},0);
-gsap.fromTo('.project-reel-footer',{autoAlpha:.45},{autoAlpha:1,duration:.6,scrollTrigger:{trigger:reel,start:'top 70%',once:true}});
-}
-}
-}
+gsap.to('.hero-stage',{y:-22,scale:.99,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.65}});
 
 const revealGroups=[
 ['.project-grid','.project-card'],
@@ -901,10 +921,11 @@ gsap.utils.toArray(containerSelector).forEach(container=>{
 const items=Array.from(container.querySelectorAll(itemSelector));
 if(!items.length)return;
 items.forEach(item=>groupedItems.add(item));
+const projectGroup=containerSelector==='.project-grid';
 gsap.fromTo(items,
-{y:32,autoAlpha:0,scale:.985},
-{y:0,autoAlpha:1,scale:1,duration:.82,stagger:{each:.085,from:'start'},ease:'power3.out',overwrite:'auto',
-scrollTrigger:{trigger:container,start:'top 84%',once:true,invalidateOnRefresh:true}}
+projectGroup?{y:48,rotationX:6,autoAlpha:0,scale:.965,transformPerspective:1100}:{y:24,autoAlpha:0,scale:.99},
+projectGroup?{y:0,rotationX:0,autoAlpha:1,scale:1,duration:.78,stagger:{each:.11,from:'start'},ease:'power3.out',overwrite:'auto',scrollTrigger:{trigger:container,start:'top 86%',once:true,invalidateOnRefresh:true}}:
+{y:0,autoAlpha:1,scale:1,duration:.68,stagger:{each:.065,from:'start'},ease:'power3.out',overwrite:'auto',scrollTrigger:{trigger:container,start:'top 86%',once:true,invalidateOnRefresh:true}}
 );
 });
 });
@@ -969,11 +990,11 @@ cleanups.push(()=>{container.removeEventListener('pointerenter',enter);container
 };
 bindTilt('.project-visual','.project-device',4.1);
 bindTilt('.product-preview-link','.product-preview',2.8);
-bindTilt('.learning-card','.learning-card-visual',2.4);
+
 bindTilt('.creative-card','.creative-card-image',2.8);
-bindTilt('.document-row','.document-thumb',2.1);
-bindTilt('.campus-proof-image','.campus-email-preview',1.8);
-bindTilt('.testimonial',null,2.4);
+
+
+
 
 const bindSpotlight=selector=>{
 if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
@@ -990,10 +1011,10 @@ el.addEventListener('pointerleave',leave);
 cleanups.push(()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);el.classList.remove('has-pointer-spotlight');el.style.removeProperty('--spotlight-x');el.style.removeProperty('--spotlight-y');});
 });
 };
-bindSpotlight('.project-card,.learning-card,.testimonial');
+bindSpotlight('.project-card,.testimonial');
 
 
-const magneticSelector='.nav-resume,.nav-contact,.floating-contact,.learning-provider-action button,.learning-card-foot-actions a,.learning-card-foot-actions button,.product-link,.document-action,.project-case-link,.project-instagram-link,.hero-secondary';
+const magneticSelector='.nav-resume,.nav-contact,.floating-contact,.button-gold,.button-dark,.hero-secondary';
 if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 gsap.utils.toArray(magneticSelector).forEach(el=>{
 const xTo=gsap.quickTo(el,'x',{duration:.32,ease:'power3.out',overwrite:'auto'});
