@@ -44,7 +44,7 @@ for (const source of sources) {
     continue;
   }
 
-  const relativeSource = relative(mediaDirectory, source).split('\\\\').join('/');
+  const relativeSource = relative(mediaDirectory, source).split('\\').join('/');
   const extension = extname(source);
   const stem = source.slice(0, -extension.length);
   const candidates = [480, 960, 1440].filter(width => width < metadata.width);
@@ -53,7 +53,7 @@ for (const source of sources) {
 
   const variants = [];
   for (const width of widths) {
-    const output = \`\${stem}-w\${width}.webp\`;
+    const output = stem + '-w' + width + '.webp';
     await sharp(source, { failOn: 'error' })
       .rotate()
       .resize({ width, withoutEnlargement: true, fit: 'inside' })
@@ -62,14 +62,14 @@ for (const source of sources) {
 
     const outputMetadata = await sharp(output).metadata();
     variants.push({
-      src: relative(mediaDirectory, output).split('\\\\').join('/'),
+      src: relative(mediaDirectory, output).split('\\').join('/'),
       width: outputMetadata.width || width
     });
   }
 
   manifest[relativeSource] = variants;
-  console.log(\`Optimised \${relativeSource}: \${variants.map(v => v.width).join(', ')}w\`);
+  console.log('Optimised ' + relativeSource + ': ' + variants.map(v => v.width).join(', ') + 'w');
 }
 
-await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\\n', 'utf8');
-console.log(\`Generated responsive media manifest for \${Object.keys(manifest).length} images.\`);
+await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+console.log('Generated responsive media manifest for ' + Object.keys(manifest).length + ' images.');
