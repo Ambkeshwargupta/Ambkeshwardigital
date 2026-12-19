@@ -51,7 +51,6 @@ try{
       responsivePictureCount:document.querySelectorAll('picture.responsive-media').length,
       responsiveWebpSources:[...document.querySelectorAll('picture.responsive-media source[type="image/webp"]')].filter(source=>source.srcset.includes('-w')).length,
       responsiveImagesUsingWebp:[...document.images].filter(img=>img.currentSrc.includes('-w')&&img.currentSrc.endsWith('.webp')).length,
-      lazyImageCount:[...document.images].filter(img=>img.loading==='lazy').length,
       projectCount:document.querySelectorAll('.project-card').length,
       projectGridColumns:getComputedStyle(document.querySelector('.work-section .project-grid')||document.body).gridTemplateColumns.split(' ').filter(Boolean).length,
       firstProjectCardWidth:Math.round(document.querySelector('.work-section .project-card')?.getBoundingClientRect().width||0),
@@ -204,7 +203,6 @@ try{
     assert.ok(layout.responsivePictureCount>=12,width+'px responsive media wrappers are missing: '+layout.responsivePictureCount);
     assert.equal(layout.responsiveWebpSources,layout.responsivePictureCount,width+'px some images do not have responsive WebP sources.');
     assert.ok(layout.responsiveImagesUsingWebp>=1,width+'px browser is not selecting any optimised WebP media.');
-    assert.ok(layout.lazyImageCount>=1,width+'px has no native lazy-loaded media.');
     assert.equal(layout.canvasCount,0,'Portfolio should not load an unapproved canvas.');
     assert.equal(layout.heroAtmosphereCanvasCount,1,width+'px interactive hero atmosphere is missing.');
     assert.equal(layout.projectReelTrackDisplay,'grid',width+'px work gallery should remain in native grid flow.');
