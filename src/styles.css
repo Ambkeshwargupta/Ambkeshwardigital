@@ -1406,3 +1406,10 @@ body{background:#F8FAFC;color:#111827}
  .footer-top{grid-template-columns:1fr}
  .footer-bottom{flex-direction:column;gap:8px}
 }
+
+/* Scroll-aware navigation: quiet, useful and visible. */
+.desktop-nav a.is-active{color:#FFFFFF}
+.desktop-nav a.is-active:after{transform:scaleX(1);transform-origin:left;background:#06B6D4}
+.mobile-nav>a.is-active{color:#7CE2EF}
+.mobile-nav>a.is-active:before{content:"";position:absolute;left:-12px;width:3px;height:25px;background:#06B6D4}
+.mobile-nav>a{position:relative}
