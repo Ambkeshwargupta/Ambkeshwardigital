@@ -2141,3 +2141,40 @@ body{background:#F8FAFC;color:#111827}
  .credentials-section .learning-card h4{font-size:18px}
  .credentials-section .learning-card-takeaway p{font-size:9px}
 }
+
+/* Fallback topic artwork built from native SVG icons — no fake issuer badges. */
+.credentials-section .learning-card-visual{
+ background-image:
+  radial-gradient(circle at 50% 48%,rgba(79,150,207,.3),transparent 47%),
+  linear-gradient(145deg,#10273D,#1B3D56 60%,#0B1B2D);
+ background-size:cover;
+}
+.credentials-section .learning-card-visual-art{
+ position:absolute;inset:0;display:grid;place-items:center;color:#9BE8EF;
+}
+.credentials-section .learning-card-visual-art svg{
+ position:relative;z-index:2;width:37px;height:37px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.35));
+}
+.credentials-section .learning-card-visual-art i{
+ position:absolute;left:50%;top:50%;width:58px;height:58px;
+ transform:translate(-50%,-50%) rotate(22deg);border:1px solid rgba(135,218,239,.28);
+ border-radius:17px;box-shadow:0 0 24px rgba(6,182,212,.08);
+}
+.credentials-section .learning-card-visual-art i:nth-child(2){
+ width:88px;height:88px;transform:translate(-50%,-50%) rotate(-18deg);
+ border-radius:24px;border-color:rgba(135,218,239,.15);
+}
+.credentials-section .learning-card-visual-art i:nth-child(3){
+ width:118px;height:118px;border-radius:50%;
+ border-color:rgba(135,218,239,.1);transform:translate(-50%,-50%);
+}
+.learning-provider-1 .learning-card-visual{
+ background-image:radial-gradient(circle at 50% 48%,rgba(0,185,90,.24),transparent 48%),linear-gradient(145deg,#102B29,#1B4840 60%,#0B211E);
+}
+.learning-provider-1 .learning-card-visual-art{color:#9AE9B3}
+.learning-provider-1 .learning-card-visual-art i{border-color:rgba(138,228,168,.24)}
+.learning-provider-2 .learning-card-visual{
+ background-image:radial-gradient(circle at 50% 48%,rgba(66,133,244,.32),transparent 48%),linear-gradient(145deg,#102542,#1B4671 60%,#0B1C34);
+}
+.learning-provider-2 .learning-card-visual-art{color:#A9CCFF}
+.learning-provider-2 .learning-card-visual-art i{border-color:rgba(169,204,255,.24)}
