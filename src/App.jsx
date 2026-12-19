@@ -2,7 +2,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import {ArrowDown,ArrowRight,ArrowUpRight,ArrowLeft,Menu,X,Instagram,Linkedin,Github,Mail,MessageCircle,Download,Play,ExternalLink,Compass,Target,Clapperboard,TrendingUp,Users,BookOpen,Palette,Search,Quote,ChevronRight} from 'lucide-react';
+import {ArrowDown,ArrowRight,ArrowUpRight,ArrowLeft,Menu,X,Instagram,Linkedin,Github,Mail,MessageCircle,Download,Play,ExternalLink,Compass,Target,Clapperboard,TrendingUp,Users,BookOpen,Palette,Search,Quote,ChevronRight,Database,Gauge,RefreshCw,Layers,GitBranch,Table2,Network,Cloud,ShieldCheck,Globe,Bot,Languages,Mic,Eye,Sparkles,Server} from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const media=file=>import.meta.env.BASE_URL+'media/'+file;
@@ -63,24 +63,24 @@ const creative=[
 ];
 
 const certifications=[
-{n:'01',provider:'MongoDB',period:'DEC 2026',title:'Building RAG Apps Using MongoDB',area:'RETRIEVAL & RAG',evidencePosition:7,learning:'Explored how a document database can support retrieval-augmented generation, connecting stored information with AI responses grounded in relevant context.'},
-{n:'02',provider:'MongoDB',period:'DEC 2026',title:'Building AI-Powered Search with MongoDB Vector Search',area:'VECTOR SEARCH',evidencePosition:18,learning:'Learned the role of vector embeddings in semantic search, helping an application retrieve results by meaning rather than depending only on exact keywords.'},
-{n:'03',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Indexing Design Fundamentals',area:'DATABASE DESIGN',evidencePosition:30,learning:'Understood how indexes help a database find records efficiently, and why index design is an important part of query performance.'},
-{n:'04',provider:'MongoDB',period:'DEC 2026',title:'CRUD Operations in MongoDB',area:'DATABASE FUNDAMENTALS',evidencePosition:42,learning:'Worked through the four basic data operations — create, read, update and delete — that applications use to manage documents.'},
-{n:'05',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Advanced Schema Design Patterns and Anti-patterns Skill Badge',area:'ADVANCED SCHEMA DESIGN',evidencePosition:54,learning:'Studied advanced document-model design choices and how schema anti-patterns can introduce unnecessary complexity or make applications harder to maintain.'},
-{n:'06',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Schema Design Patterns and Anti-patterns Skill Badge',area:'SCHEMA DESIGN',evidencePosition:65,learning:'Built an understanding of how schema structure should reflect the way an application works with its data, while recognising patterns that can become difficult to manage.'},
-{n:'07',provider:'MongoDB',period:'DEC 2026',title:'From Relational Model (SQL) to MongoDB Document Model',area:'DATA MODELLING',evidencePosition:77,learning:'Compared relational tables with document-based data modelling and learned how the same information can be organised for a document database.'},
-{n:'08',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Overview: Core Concepts and Architecture',area:'DATABASE FOUNDATIONS',evidencePosition:89,learning:'Built a foundation in MongoDB’s document-oriented approach, its core database concepts and the architectural role a database plays in an application.'},
-{n:'09',provider:'Google Cloud',period:'NOV 2026',title:'Store, Process, and Manage Data on Google Cloud - Console',area:'CLOUD DATA',evidencePosition:0,learning:'Learned the basic workflow for storing, processing and managing data through the Google Cloud console.'},
-{n:'10',provider:'Google Cloud',period:'NOV 2026',title:'Configure Service Accounts and IAM Roles for Google Cloud',area:'IDENTITY & ACCESS',evidencePosition:11,learning:'Understood how service accounts represent applications and how IAM roles control which cloud resources an identity can access.'},
-{n:'11',provider:'Google Cloud',period:'NOV 2026',title:'Build a Website on Google Cloud',area:'CLOUD DEVELOPMENT',evidencePosition:22,learning:'Explored the basic steps involved in preparing and deploying a website on Google Cloud infrastructure.'},
-{n:'12',provider:'Google Cloud',period:'NOV 2026',title:'Explore Generative AI in Agent Platform',area:'GENERATIVE AI',evidencePosition:32,learning:'Explored how generative AI can be used within agent-based experiences and how an AI platform can bring models and application workflows together.'},
-{n:'13',provider:'Google Cloud',period:'NOV 2026',title:'Implement Speech and Language Solutions with Pre-trained APIs',area:'SPEECH & LANGUAGE AI',evidencePosition:43,learning:'Learned how pre-trained APIs can add speech and language capabilities to applications without having to train a model from scratch.'},
-{n:'14',provider:'Google Cloud',period:'NOV 2026',title:'Using the Google Cloud Speech API',area:'SPEECH AI',evidencePosition:54,learning:'Explored how the Speech API can turn audio into text that an application can process and use.'},
-{n:'15',provider:'Google Cloud',period:'NOV 2026',title:'Analyze Images with the Cloud Vision API',area:'COMPUTER VISION',evidencePosition:65,learning:'Learned how a computer-vision API can analyse image content and return useful visual information to an application.'},
-{n:'16',provider:'Google Cloud',period:'NOV 2026',title:'Develop AI-Powered Prototypes in Google AI Studio',area:'AI PROTOTYPING',evidencePosition:76,learning:'Practised turning an AI idea into an early working prototype and exploring model behaviour through Google AI Studio.'},
-{n:'17',provider:'Google Cloud',period:'NOV 2026',title:'Create Your First Gemini Enterprise Application',area:'GEMINI / ENTERPRISE AI',evidencePosition:87,learning:'Explored the foundations of creating an enterprise-oriented application powered by Gemini.'},
-{n:'18',provider:'Google Cloud',period:'NOV 2026',title:'The Basics of Google Cloud Compute',area:'CLOUD COMPUTE',evidencePosition:98,learning:'Built a foundation in cloud compute — the infrastructure resources used to run websites, applications and other workloads.'}
+{n:'01',provider:'MongoDB',period:'DEC 2026',title:'Building RAG Apps Using MongoDB',area:'RETRIEVAL & RAG',learning:'Explored how a document database can support retrieval-augmented generation, connecting stored information with AI responses grounded in relevant context.'},
+{n:'02',provider:'MongoDB',period:'DEC 2026',title:'Building AI-Powered Search with MongoDB Vector Search',area:'VECTOR SEARCH',learning:'Learned the role of vector embeddings in semantic search, helping an application retrieve results by meaning rather than depending only on exact keywords.'},
+{n:'03',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Indexing Design Fundamentals',area:'DATABASE DESIGN',learning:'Understood how indexes help a database find records efficiently, and why index design is an important part of query performance.'},
+{n:'04',provider:'MongoDB',period:'DEC 2026',title:'CRUD Operations in MongoDB',area:'DATABASE FUNDAMENTALS',learning:'Worked through the four basic data operations — create, read, update and delete — that applications use to manage documents.'},
+{n:'05',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Advanced Schema Design Patterns and Anti-patterns Skill Badge',area:'ADVANCED SCHEMA DESIGN',learning:'Studied advanced document-model design choices and how schema anti-patterns can introduce unnecessary complexity or make applications harder to maintain.'},
+{n:'06',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Schema Design Patterns and Anti-patterns Skill Badge',area:'SCHEMA DESIGN',learning:'Built an understanding of how schema structure should reflect the way an application works with its data, while recognising patterns that can become difficult to manage.'},
+{n:'07',provider:'MongoDB',period:'DEC 2026',title:'From Relational Model (SQL) to MongoDB Document Model',area:'DATA MODELLING',learning:'Compared relational tables with document-based data modelling and learned how the same information can be organised for a document database.'},
+{n:'08',provider:'MongoDB',period:'DEC 2026',title:'MongoDB Overview: Core Concepts and Architecture',area:'DATABASE FOUNDATIONS',learning:'Built a foundation in MongoDB’s document-oriented approach, its core database concepts and the architectural role a database plays in an application.'},
+{n:'09',provider:'Google Cloud',period:'NOV 2026',title:'Store, Process, and Manage Data on Google Cloud - Console',area:'CLOUD DATA',learning:'Learned the basic workflow for storing, processing and managing data through the Google Cloud console.'},
+{n:'10',provider:'Google Cloud',period:'NOV 2026',title:'Configure Service Accounts and IAM Roles for Google Cloud',area:'IDENTITY & ACCESS',learning:'Understood how service accounts represent applications and how IAM roles control which cloud resources an identity can access.'},
+{n:'11',provider:'Google Cloud',period:'NOV 2026',title:'Build a Website on Google Cloud',area:'CLOUD DEVELOPMENT',learning:'Explored the basic steps involved in preparing and deploying a website on Google Cloud infrastructure.'},
+{n:'12',provider:'Google Cloud',period:'NOV 2026',title:'Explore Generative AI in Agent Platform',area:'GENERATIVE AI',learning:'Explored how generative AI can be used within agent-based experiences and how an AI platform can bring models and application workflows together.'},
+{n:'13',provider:'Google Cloud',period:'NOV 2026',title:'Implement Speech and Language Solutions with Pre-trained APIs',area:'SPEECH & LANGUAGE AI',learning:'Learned how pre-trained APIs can add speech and language capabilities to applications without having to train a model from scratch.'},
+{n:'14',provider:'Google Cloud',period:'NOV 2026',title:'Using the Google Cloud Speech API',area:'SPEECH AI',learning:'Explored how the Speech API can turn audio into text that an application can process and use.'},
+{n:'15',provider:'Google Cloud',period:'NOV 2026',title:'Analyze Images with the Cloud Vision API',area:'COMPUTER VISION',learning:'Learned how a computer-vision API can analyse image content and return useful visual information to an application.'},
+{n:'16',provider:'Google Cloud',period:'NOV 2026',title:'Develop AI-Powered Prototypes in Google AI Studio',area:'AI PROTOTYPING',learning:'Practised turning an AI idea into an early working prototype and exploring model behaviour through Google AI Studio.'},
+{n:'17',provider:'Google Cloud',period:'NOV 2026',title:'Create Your First Gemini Enterprise Application',area:'GEMINI / ENTERPRISE AI',learning:'Explored the foundations of creating an enterprise-oriented application powered by Gemini.'},
+{n:'18',provider:'Google Cloud',period:'NOV 2026',title:'The Basics of Google Cloud Compute',area:'CLOUD COMPUTE',learning:'Built a foundation in cloud compute — the infrastructure resources used to run websites, applications and other workloads.'}
 ];
 
 const credentials=[
@@ -458,15 +458,64 @@ function Lightbox({item,onClose}){const close=useRef(null);useEffect(()=>{const 
 function Credentials(){
 const [active,setActive]=useState(null);
 const proofItems=[
-{provider:'MongoDB',image:'certifications/mongodb-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing all eight MongoDB learning credentials.',title:'MongoDB · LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'},
-{provider:'Google Cloud',image:'certifications/google-cloud-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing all ten Google Cloud learning credentials.',title:'Google Cloud · LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'}
+{provider:'MongoDB',image:'certifications/mongodb-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing the eight MongoDB learning credentials.',title:'MongoDB · Original LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'},
+{provider:'Google Cloud',image:'certifications/google-cloud-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing the ten Google Cloud learning credentials.',title:'Google Cloud · Original LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'}
 ];
-const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,kicker:'AMBKESHWAR DIGITAL / ORIGINAL CREDENTIAL EVIDENCE'});};
+const providerMeta={
+'MongoDB':{number:'01',mark:'MDB',count:'08',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
+'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
+};
+const learningIcons={
+'RETRIEVAL & RAG':Database,
+'VEСTOR SEARCH':Search,
+'VECTOR SEARCH':Search,
+'DATABASE DESIGN':Gauge,
+'DATABASE FUNDAMENTALS':RefreshCw,
+'ADVANCED SCHEMA DESIGN':GitBranch,
+'SCHEMA DESIGN':Layers,
+'DATA MODELLING':Table2,
+'DATABASE FOUNDATIONS':Network,
+'CLOUD DATA':Cloud,
+'IDENTITY & ACCESS':ShieldCheck,
+'CLOUD DEVELOPMENT':Globe,
+'GENERATIVE AI':Bot,
+'SPEECH & LANGUAGE AI':Languages,
+'SPEECH AI':Mic,
+'COMPUTER VISION':Eye,
+'AI PROTOTYPING':Sparkles,
+'GEMINI / ENTERPRISE AI':Bot,
+'CLOUD COMPUTE':Server
+};
+const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,kicker:'AMBKESHWAR DIGITAL / ORIGINAL PROVIDER EVIDENCE'});};
 return <section className="credentials-section section-pad" id="credentials"><div className="section-inner">
-<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen course and skill credentials across two technology ecosystems. Each entry now has its own visual proof crop and a short note on the concept or capability it covers.</p></div>
-<div className="credential-hero"><div className="credential-hero-copy"><small>LEARNING RECORD / 2026</small><h3>18 credentials.<br/><em>Two technology ecosystems.</em></h3><p>Database architecture, retrieval and vector search alongside cloud infrastructure, generative AI, speech and computer vision.</p><div className="credential-hero-tags"><span>DATABASES</span><span>CLOUD</span><span>GENERATIVE AI</span><span>APPLIED APIs</span></div></div><div className="credential-hero-stats"><div><strong>08</strong><span>MONGODB</span></div><div><strong>10</strong><span>GOOGLE CLOUD</span></div><div><strong>02</strong><span>LEARNING ECOSYSTEMS</span></div><div className="credential-hero-foot"><span>ORIGINAL LINKEDIN RECORDS</span><span>ISSUED NOV–DEC 2026</span></div></div></div>
-<div className="certification-groups">{['MongoDB','Google Cloud'].map((provider,i)=>{const items=certifications.filter(item=>item.provider===provider);const image=provider==='MongoDB'?'certifications/mongodb-linkedin-proof.webp':'certifications/google-cloud-linkedin-proof.webp';return <section className={'learning-provider-group learning-provider-'+(i+1)} key={provider}><div className="learning-provider-heading"><div><small>0{i+1} / LEARNING ECOSYSTEM</small><h3>{provider}</h3><p>{provider==='MongoDB'?'Document data, database design, indexing, vector search and retrieval-augmented generation.':'Google Cloud foundations, identity, Gemini, AI agents, speech and computer vision.'}</p></div><button type="button" onClick={()=>openProof(provider)}>VIEW FULL LINKEDIN RECORD <ArrowUpRight size={14}/></button></div><div className="learning-grid">{items.map(item=><article className="learning-card" data-reveal key={item.n}><button className="learning-evidence" type="button" onClick={()=>openProof(provider)} aria-label={'Open original '+provider+' LinkedIn proof for '+item.title} style={{'--evidence-position':item.evidencePosition+'%','--evidence-image':'url("'+media(image)+'")'}}><span className="learning-evidence-crop"/><span className="learning-evidence-top"><span>{item.provider==='MongoDB'?'MONGODB':'GOOGLE CLOUD'}</span><b>{item.n}</b></span><span className="learning-evidence-bottom">ORIGINAL RECORD CROP <ArrowUpRight size={13}/></span></button><div className="learning-card-copy"><div className="learning-card-meta"><span>{item.area}</span><span>{item.period}</span></div><h4>{item.title}</h4><p>{item.learning}</p><div className="learning-card-foot"><span>WHAT THIS COVERS</span><button type="button" onClick={()=>openProof(provider)}>VIEW SOURCE <ArrowUpRight size={12}/></button></div></div></article>)}</div></section>;})}</div>
-<div className="professional-records"><div className="professional-records-heading"><div><small>SUPPORTING DOCUMENTS</small><h3>Professional experience, on record.</h3></div><p>Selected offer and appointment letters from previous roles.</p></div><div className="credential-grid">{credentials.map(item=><article className="credential-card" data-reveal key={item.n}><button className="credential-image" onClick={()=>setActive({...item,title:item.name+' · '+item.role,kicker:'APPOINTMENT LETTER / ORIGINAL DOCUMENT'})} aria-label={'Preview '+item.name+' letter'} data-cursor="PREVIEW"><Img file={item.image} alt={item.role}/><span>VIEW DOCUMENT <ArrowUpRight size={14}/></span></button><div className="credential-text"><small>{item.n} / APPOINTMENT</small><h3>{item.name}</h3><p>{item.role}</p><a href={item.href} target="_blank" rel="noreferrer">COMPANY PAGE <ArrowUpRight size={13}/></a></div></article>)}</div></div>
+<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen course and skill credentials across two technology ecosystems. Each entry focuses on the knowledge gained, while the original LinkedIn screenshots remain available as provider-level evidence.</p></div>
+<div className="credential-hero"><div className="credential-hero-copy"><small>LEARNING RECORD / 2026</small><h3>18 credentials.<br/><em>Two technology ecosystems.</em></h3><p>From document databases and semantic retrieval to cloud infrastructure, generative AI, speech and computer vision.</p><div className="credential-hero-tags"><span>DATABASES</span><span>CLOUD</span><span>GENERATIVE AI</span><span>APPLIED APIs</span></div></div><div className="credential-hero-stats"><div><strong>08</strong><span>MONGODB</span></div><div><strong>10</strong><span>GOOGLE CLOUD</span></div><div><strong>02</strong><span>LEARNING ECOSYSTEMS</span></div><div className="credential-hero-foot"><span>ORIGINAL LINKEDIN RECORDS</span><span>ISSUED NOV–DEC 2026</span></div></div></div>
+<div className="certification-groups">{['MongoDB','Google Cloud'].map(provider=>{
+const items=certifications.filter(item=>item.provider===provider);
+const meta=providerMeta[provider];
+return <section className={'learning-provider-group learning-provider-'+(provider==='MongoDB'?'1':'2')} key={provider} aria-labelledby={'learning-provider-'+meta.number}>
+<div className="learning-provider-heading">
+<div className="learning-provider-identity">
+<div className="learning-provider-mark" aria-hidden="true"><b>{meta.mark}</b><span>{meta.count}</span></div>
+<div className="learning-provider-title"><small>{meta.number} / LEARNING ECOSYSTEM</small><h3 id={'learning-provider-'+meta.number}>{provider}</h3><p>{meta.summary}</p></div>
+</div>
+<div className="learning-provider-action"><span>{meta.count} LEARNING RECORDS · {provider==='MongoDB'?'DEC 2026':'NOV 2026'}</span><button type="button" onClick={()=>openProof(provider)}>VIEW ORIGINAL LINKEDIN SCREENSHOT <ArrowUpRight size={14}/></button></div>
+</div>
+<div className="learning-provider-topics">{meta.topics.map(topic=><span key={topic}>{topic}</span>)}</div>
+<div className="learning-grid">{items.map(item=>{
+const Icon=learningIcons[item.area]||BookOpen;
+return <article className="learning-card" data-reveal key={item.n}>
+<div className="learning-card-mark" aria-hidden="true"><span className="learning-card-mark-index">{item.n}</span><Icon size={27} strokeWidth={1.35}/><span className="learning-card-mark-provider">{provider==='MongoDB'?'MDB':'GCP'}</span></div>
+<div className="learning-card-copy">
+<div className="learning-card-meta"><span>{item.area}</span><span>{item.period}</span></div>
+<h4>{item.title}</h4>
+<div className="learning-card-takeaway"><small>WHAT I LEARNED</small><p>{item.learning}</p></div>
+</div>
+</article>;
+})}</div>
+</section>;
+})}</div>
+<div className="professional-records"><div className="professional-records-heading"><div><small>SUPPORTING DOCUMENTS / 03</small><h3>Professional experience, on record.</h3></div><p>Selected offer and appointment letters from previous roles. Open a document to inspect its original copy.</p></div><div className="credential-grid">{credentials.map(item=><article className="credential-card" data-reveal key={item.n}><button className="credential-image" onClick={()=>setActive({...item,title:item.name+' · '+item.role,kicker:'APPOINTMENT LETTER / ORIGINAL DOCUMENT'})} aria-label={'Preview '+item.name+' letter'} data-cursor="PREVIEW"><Img file={item.image} alt={item.role}/><span>VIEW DOCUMENT <ArrowUpRight size={14}/></span></button><div className="credential-text"><small>{item.n} / APPOINTMENT</small><h3>{item.name}</h3><p>{item.role}</p><a href={item.href} target="_blank" rel="noreferrer">COMPANY PAGE <ArrowUpRight size={13}/></a></div></article>)}</div></div>
 <div className="resume-panel"><div><small>THE COMPLETE PICTURE</small><h3>Résumé · Ambkeshwar Gupta</h3><p>Experience, selected projects, education and skills in one document.</p></div><a className="button button-gold" href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={15}/></a></div>
 </div>{active&&<Lightbox item={active} onClose={()=>setActive(null)}/>}</section>;
 }
