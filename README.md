@@ -100,3 +100,9 @@ The browser suite checks desktop/tablet/mobile widths, all project imagery, navi
 
 
 The Documents, Research & Reports archive includes six original, generated editorial thumbnails: market research, EvePaper planning, iLearnings calendar, Schola content plan, managed-page portfolio and video editing. The thumbnails are optimized WebP assets, have descriptive alt text, preserve the dark archive palette, and sit beside direct links to the corresponding original Google Drive or document files.
+
+## Credentials and learning record
+
+The Credentials section lists 18 course and skill credentials transcribed from the LinkedIn Licenses & Certifications screenshot supplied on 19 December 2026: eight MongoDB entries (issued December 2026) and ten Google Cloud entries (issued November 2026). Two provider-specific crops of the original screenshot are included as clickable proof images. The listed credential titles are shown as they appear in the uploaded screenshot; no unprovided credential URLs or IDs are invented. The three existing internship appointment-letter previews and résumé download are retained in a separate Professional Documents subsection.
+
+The Toolkit, Experience and Approach layouts have additional responsive spacing rules. The custom gold cursor is now hidden over non-interactive page content, preventing it from obscuring section labels or headings.

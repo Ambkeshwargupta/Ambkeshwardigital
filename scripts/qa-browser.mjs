@@ -51,6 +51,10 @@ try{
       documentThumbnails:document.querySelectorAll('.document-thumb img').length,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       credentials:document.querySelectorAll('.credential-card').length,
+      certificationItems:document.querySelectorAll('.certification-item').length,
+      certificationGroups:document.querySelectorAll('.certification-group').length,
+      certificationProofs:document.querySelectorAll('.certification-proof-card img').length,
+      approachCopyRight:document.querySelector('.approach-intro>p')?.getBoundingClientRect().right??0,
       campusPrograms:document.querySelectorAll('.campus-card').length,
       campusProofs:document.querySelectorAll('.campus-proof-image img').length,
       orientationProof:document.querySelectorAll('.campus-extra-image img').length,
@@ -68,7 +72,11 @@ try{
     assert.equal(layout.documentRows,6,width+'px archive documents are missing.');
     assert.equal(layout.documentThumbnails,6,width+'px generated archive thumbnails are missing.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
-    assert.equal(layout.credentials,3,width+'px credentials are missing.');
+    assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
+    assert.equal(layout.certificationItems,18,width+'px certification entries are missing.');
+    assert.equal(layout.certificationGroups,2,width+'px certification providers are missing.');
+    assert.equal(layout.certificationProofs,2,width+'px original LinkedIn certification screenshot previews are missing.');
+    assert.ok(layout.approachCopyRight<=width-12,width+'px approach copy is clipped at the right edge: '+layout.approachCopyRight);
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
     assert.equal(layout.campusProofs,4,width+'px original campus-selection email screenshots are missing.');
     assert.equal(layout.orientationProof,1,width+'px original Careers360 orientation screenshot is missing.');
