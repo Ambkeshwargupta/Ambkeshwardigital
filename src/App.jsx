@@ -492,8 +492,8 @@ const proofItems=[
 {provider:'Google Cloud',image:'certifications/google-cloud-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing the ten Google Cloud learning credentials.',title:'Google Cloud · Original LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'}
 ];
 const providerMeta={
-'MongoDB':{number:'01',mark:'MDB',count:'08',columns:4,sheet:'certifications/mongodb-thumbnails.webp',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
-'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',columns:5,sheet:'certifications/google-cloud-thumbnails.webp',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
+'MongoDB':{number:'01',mark:'MDB',count:'08',columns:9,sheet:'certifications/learning-thumbnails.webp',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
+'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',columns:9,sheet:'certifications/learning-thumbnails.webp',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
 };
 const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,kicker:'AMBKESHWAR DIGITAL / ORIGINAL PROVIDER EVIDENCE'});};
 return <section className="credentials-section section-pad" id="credentials"><div className="section-inner">
@@ -512,7 +512,7 @@ return <section className={'learning-provider-group learning-provider-'+(provide
 </div>
 <div className="learning-provider-topics">{meta.topics.map(topic=><span key={topic}>{topic}</span>)}</div>
 <div className="learning-grid">{items.map(item=>{
-const offset=Number(item.n)-(provider==='MongoDB'?1:9);
+const offset=Number(item.n)-1;
 const col=offset%meta.columns;
 const row=Math.floor(offset/meta.columns);
 const x=meta.columns===1?0:(col/(meta.columns-1))*100;
