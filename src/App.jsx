@@ -221,7 +221,37 @@ function Impact(){const stats=[['17K+','followers across managed pages'],['06','
 
 function CaseStudy({item,onClose}){const close=useRef(null);useEffect(()=>{const prev=document.activeElement;document.body.classList.add('modal-open');const frame=requestAnimationFrame(()=>close.current?.focus());const key=e=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',key);return()=>{cancelAnimationFrame(frame);window.removeEventListener('keydown',key);document.body.classList.remove('modal-open');prev?.focus?.();};},[onClose]);return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}} role="presentation"><section className="case-modal" role="dialog" aria-modal="true" aria-label={item.name+' case study'}><div className="modal-head"><span>AMBKESHWAR DIGITAL <i>·</i> SELECTED WORK</span><button ref={close} onClick={onClose} aria-label="Close case study"><X/></button></div><div className="modal-body"><div className="modal-image"><Img file={item.image} alt={item.alt} loading="eager"/></div><div className="modal-copy"><Eyebrow>{item.id} / {item.sector}</Eyebrow><h2>{item.name}</h2><p className="modal-lead">{item.summary}</p><div className="modal-role"><small>MY ROLE</small><span>{item.role}</span></div>{item.result&&<div className="modal-role"><small>REPORTED SNAPSHOT</small><span>{item.result}</span></div>}<div className="modal-story"><small>THE CHALLENGE</small><p>{item.challenge}</p></div><div className="modal-story"><small>THE DIRECTION</small><p>{item.direction}</p></div><div className="modal-story"><small>SELECTED WORK</small><ul>{item.work.map(w=><li key={w}>{w}</li>)}</ul></div><a className="button button-dark" href={item.instagram} target="_blank" rel="noreferrer">VIEW PUBLIC PROFILE <ArrowUpRight size={15}/></a><p className="modal-footnote">Follower counts are historical snapshots from the supplied portfolio, not live analytics. Project descriptions are high-level summaries of the work.</p></div></div><div className="modal-footer"><span>{item.city}</span><button onClick={onClose}>BACK TO THE WORK <ArrowRight size={14}/></button></div></section></div>;}
 
-function Work(){const [filter,setFilter]=useState('All work');const [active,setActive]=useState(null);const categories=['All work','Retail & Jewellery','Fashion & Retail','Beauty & Personal Brand','Creator & Media'];const visible=projects.filter(p=>filter==='All work'||p.category===filter);return <section className="work-section section-pad" id="work"><div className="section-inner"><div className="section-heading work-heading"><div><Eyebrow>02 / SELECTED WORK</Eyebrow><h2>Real brands.<br/><em>Real movement.</em></h2></div><div className="section-heading-side"><p>From local businesses to independent media, the strongest work starts with understanding the audience — then giving the brand a reason to be remembered.</p><span>07 SELECTED PROJECTS / 2026</span></div></div><div className="work-toolbar"><span>PROJECT INDEX <b>—</b> 001 / 007</span><div className="work-filters" role="group" aria-label="Filter projects">{categories.map(c=><button className={filter===c?'is-active':''} type="button" key={c} onClick={()=>setFilter(c)}>{c}</button>)}</div></div><div className="project-grid">{visible.map((item,i)=><article className={'project-card project-card-'+item.id} key={item.slug} data-reveal><button className="project-visual" data-cursor="VIEW PROJECT" onClick={()=>setActive(item)} aria-label={'View '+item.name+' case study'}><Img file={item.image} alt={item.alt}/><span className="project-visual-number">{item.id}</span><span className="project-visual-arrow"><ArrowUpRight size={20}/></span><span className="project-hover-caption">OPEN CASE STUDY <ArrowUpRight size={14}/></span></button><div className="project-meta"><span>{item.sector}</span><span>{item.category}</span></div><div className="project-title-row"><h3>{item.name}</h3><button onClick={()=>setActive(item)} aria-label={'Open '+item.name+' project'}><ArrowUpRight size={18}/></button></div><p>{item.summary}</p><div className="project-result">{item.result}</div></article>)}</div><div className="work-endnote"><span>INDEPENDENT BRAND WORK & CONTENT SUPPORT</span><span>SELECT A PROJECT TO SEE THE THINKING <ArrowUpRight size={13}/></span></div></div>{active&&<CaseStudy item={active} onClose={()=>setActive(null)}/>}</section>;}
+function Work(){
+const [filter,setFilter]=useState('All work');
+const [active,setActive]=useState(null);
+const categories=['All work','Retail & Jewellery','Fashion & Retail','Beauty & Personal Brand','Creator & Media'];
+const visible=projects.filter(p=>filter==='All work'||p.category===filter);
+return <section className="work-section section-pad" id="work"><div className="section-inner">
+<div className="section-heading work-heading"><div><Eyebrow>02 / SELECTED WORK</Eyebrow><h2>Real brands.<br/><em>Real movement.</em></h2></div><div className="section-heading-side"><p>Seven original brand and creator profiles, presented as the real work behind the strategy — not cropped fragments of a social feed.</p><span>07 SELECTED PROJECTS / 2026</span></div></div>
+<div className="work-toolbar"><span>PROJECT INDEX <b>—</b> {String(visible.length).padStart(2,'0')} / 07</span><div className="work-filters" role="group" aria-label="Filter projects">{categories.map(category=><button className={filter===category?'is-active':''} type="button" key={category} onClick={()=>setFilter(category)}>{category}</button>)}</div></div>
+<div className="project-grid">{visible.map(item=><article className={'project-card project-card-'+item.id} key={item.slug} data-reveal>
+<div className="project-card-visual-column">
+<button className="project-visual" data-cursor="VIEW PROJECT" onClick={()=>setActive(item)} aria-label={'View '+item.name+' Instagram profile and case study'}>
+<span className="project-device" aria-hidden="true"><span className="project-device-screen"><Img file={item.image} alt={item.alt}/></span><span className="project-device-speaker"/></span>
+<span className="project-visual-number">{item.id} / 07</span><span className="project-visual-arrow"><ArrowUpRight size={19}/></span>
+</button>
+<div className="project-image-caption"><span><i/> ORIGINAL PROFILE CAPTURE</span><span>INSTAGRAM / {item.name.toUpperCase()}</span></div>
+</div>
+<div className="project-card-content">
+<div className="project-meta"><span>{item.sector}</span><span>{item.category}</span></div>
+<div className="project-title-row"><h3>{item.name}</h3><button type="button" onClick={()=>setActive(item)} aria-label={'Open '+item.name+' case study'}><ArrowUpRight size={18}/></button></div>
+<p>{item.summary}</p>
+<div className="project-result"><small>PROFILE SNAPSHOT</small><strong>{item.result}</strong></div>
+<div className="project-role"><span>MY CONTRIBUTION</span><p>{item.role}</p></div>
+<div className="project-card-actions">
+<a className="project-instagram-link" href={item.instagram} target="_blank" rel="noreferrer"><Instagram size={15}/> VIEW INSTAGRAM PROFILE <ArrowUpRight size={14}/></a>
+<button className="project-case-link" type="button" onClick={()=>setActive(item)}>VIEW CASE STUDY <ArrowUpRight size={14}/></button>
+</div>
+</div>
+</article>)}</div>
+<div className="work-endnote"><span>INDEPENDENT BRAND WORK & CONTENT SUPPORT</span><span>ORIGINAL PROFILES · REAL PROJECTS · CLEAR CONTRIBUTION</span></div>
+</div>{active&&<CaseStudy item={active} onClose={()=>setActive(null)}/>}</section>;
+}
 
 function ProductPreview({item,total=6}){
 return <div className={'product-preview preview-'+item.key} role="img" aria-label={item.name+' homepage-style interface preview'}>
