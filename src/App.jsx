@@ -129,7 +129,77 @@ function Eyebrow({children,dark=false}){return <span className={'eyebrow'+(dark?
 
 function IntroLoader(){const [show,setShow]=useState(!sessionStorage.getItem('ag-intro-seen'));useEffect(()=>{if(!show)return;const timer=setTimeout(()=>{setShow(false);sessionStorage.setItem('ag-intro-seen','1');},850);return()=>clearTimeout(timer);},[show]);if(!show)return null;return <div className="intro-loader" aria-hidden="true"><div className="loader-mark">A<span>G</span></div><div className="loader-meta"><span>AMBKESHWAR DIGITAL</span><span>REWA · INDIA</span></div><div className="loader-track"><i/></div></div>;}
 
-function CustomCursor(){useEffect(()=>{if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cursor=document.querySelector('.custom-cursor');if(!cursor)return;const ring=cursor.querySelector('.cursor-ring');const label=cursor.querySelector('.cursor-label');const move=gsap.quickTo(cursor,'x',{duration:.23,ease:'power3.out'});const movey=gsap.quickTo(cursor,'y',{duration:.23,ease:'power3.out'});let visible=false;const onMove=e=>{move(e.clientX);movey(e.clientY);if(!visible){gsap.to(cursor,{autoAlpha:1,duration:.2});visible=true;}};const enter=e=>{const target=e.target.closest('[data-cursor]');if(target){cursor.classList.add('is-active');label.textContent=target.dataset.cursor||'VIEW';}else if(e.target.closest('a,button')){cursor.classList.add('is-link');label.textContent='';}};const leave=e=>{const from=e.target?.closest?.('[data-cursor],a,button');const to=e.relatedTarget?.closest?.('[data-cursor],a,button');if(from&&from===to)return;cursor.classList.remove('is-active','is-link');label.textContent='';};const down=()=>cursor.classList.add('is-pressed');const up=()=>cursor.classList.remove('is-pressed');window.addEventListener('pointermove',onMove,{passive:true});document.addEventListener('pointerover',enter);document.addEventListener('pointerout',leave);window.addEventListener('pointerdown',down);window.addEventListener('pointerup',up);return()=>{window.removeEventListener('pointermove',onMove);document.removeEventListener('pointerover',enter);document.removeEventListener('pointerout',leave);window.removeEventListener('pointerdown',down);window.removeEventListener('pointerup',up);};},[]);return <div className="custom-cursor" aria-hidden="true"><span className="cursor-ring"/><span className="cursor-label"/></div>;}
+function CustomCursor(){
+useEffect(()=>{
+const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!finePointer||reducedMotion)return;
+const cursor=document.querySelector('.custom-cursor');
+const trail=document.querySelector('.cursor-trail');
+if(!cursor||!trail)return;
+const label=cursor.querySelector('.cursor-label');
+const moveX=gsap.quickTo(cursor,'x',{duration:.16,ease:'power3.out'});
+const moveY=gsap.quickTo(cursor,'y',{duration:.16,ease:'power3.out'});
+const trailX=gsap.quickTo(trail,'x',{duration:.38,ease:'power3.out'});
+const trailY=gsap.quickTo(trail,'y',{duration:.38,ease:'power3.out'});
+let visible=false;
+let activeTarget=null;
+const onMove=e=>{
+moveX(e.clientX);moveY(e.clientY);trailX(e.clientX);trailY(e.clientY);
+if(!visible){gsap.to([cursor,trail],{autoAlpha:1,duration:.22,overwrite:true});visible=true;}
+};
+const enter=e=>{
+const target=e.target.closest?.('[data-cursor]');
+const interactive=e.target.closest?.('a,button,[role="button"]');
+if(target&&target!==activeTarget){
+activeTarget=target;
+cursor.classList.add('is-active');
+trail.classList.add('is-active');
+label.textContent=target.dataset.cursor||'VIEW';
+gsap.fromTo(label,{y:5,scale:.88},{y:0,scale:1,duration:.22,ease:'power3.out',overwrite:true});
+}else if(interactive){
+activeTarget=interactive;
+cursor.classList.add('is-link');
+trail.classList.add('is-link');
+label.textContent='';
+}else if(!interactive&&!target){
+activeTarget=null;
+cursor.classList.remove('is-active','is-link');
+trail.classList.remove('is-active','is-link');
+label.textContent='';
+}
+};
+const leave=e=>{
+const from=e.target?.closest?.('[data-cursor],a,button,[role="button"]');
+const to=e.relatedTarget?.closest?.('[data-cursor],a,button,[role="button"]');
+if(from&&from===to)return;
+if(!to){
+activeTarget=null;
+cursor.classList.remove('is-active','is-link');
+trail.classList.remove('is-active','is-link');
+label.textContent='';
+}else{
+enter({target:e.relatedTarget});
+}
+};
+const down=()=>{cursor.classList.add('is-pressed');trail.classList.add('is-pressed');};
+const up=()=>{cursor.classList.remove('is-pressed');trail.classList.remove('is-pressed');};
+window.addEventListener('pointermove',onMove,{passive:true});
+document.addEventListener('pointerover',enter);
+document.addEventListener('pointerout',leave);
+window.addEventListener('pointerdown',down);
+window.addEventListener('pointerup',up);
+return()=>{
+window.removeEventListener('pointermove',onMove);
+document.removeEventListener('pointerover',enter);
+document.removeEventListener('pointerout',leave);
+window.removeEventListener('pointerdown',down);
+window.removeEventListener('pointerup',up);
+gsap.killTweensOf([cursor,trail,label]);
+};
+},[]);
+return <><div className="cursor-trail" aria-hidden="true"/><div className="custom-cursor" aria-hidden="true"><span className="cursor-ring"/><span className="cursor-label"/></div></>;
+}
 
 function ReadingLine(){const ref=useRef(null);useEffect(()=>{const update=()=>{const root=document.documentElement;const value=window.scrollY/Math.max(1,root.scrollHeight-window.innerHeight);if(ref.current)ref.current.style.transform='scaleX('+Math.max(0,Math.min(1,value))+')';};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update);},[]);return <div className="reading-line"><i ref={ref}/></div>;}
 
@@ -634,13 +704,62 @@ return <section className="contact-section section-pad" id="contact"><div classN
 
 function Footer(){return <footer className="site-footer"><div className="section-inner"><div className="footer-top"><div><Mark/><p>Clear thinking. Thoughtful content.<br/>Meaningful digital momentum.</p></div><div className="footer-links"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram <ArrowUpRight size={12}/></a><a href="https://github.com/ambkeshwargupta" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={12}/></a><a href={'mailto:'+email}><Mail size={15}/> Email <ArrowUpRight size={12}/></a><a href={resumeUrl} download><Download size={14}/> Résumé</a></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© 2026 AMBKESHWAR GUPTA</span><span>REWA · MADHYA PRADESH · INDIA</span><span>AMBKESHWAR DIGITAL</span></div></div></footer>;}
 
-function Motion(){useEffect(()=>{
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function Motion(){
+useEffect(()=>{
+const mm=gsap.matchMedia();
+mm.add('(prefers-reduced-motion: no-preference)',()=>{
+const cleanups=[];
 const ctx=gsap.context(()=>{
-gsap.fromTo('.hero-copy > *',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:1,stagger:.09,ease:'power3.out',delay:.15});
-gsap.fromTo('.hero-stage',{y:22,autoAlpha:0,rotate:1},{y:0,autoAlpha:1,rotate:0,duration:1.15,ease:'power3.out',delay:.28});
-gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:23,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
-gsap.utils.toArray('.section-heading,.approach-intro,.experience-intro,.strategy-intro').forEach(el=>gsap.fromTo(el,{y:20,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+const heroTimeline=gsap.timeline({defaults:{ease:'power3.out'}});
+heroTimeline
+.fromTo('.hero-copy > *',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.92,stagger:.085},0)
+.fromTo('.hero-stage',{y:26,autoAlpha:0,rotate:1.1},{y:0,autoAlpha:1,rotate:0,duration:1.15},.16);
+
+const revealGroups=[
+['.project-grid','.project-card'],
+['.product-grid','.product-card'],
+['.capability-grid','.capability-card'],
+['.approach-grid','.approach-card'],
+['.experience-list','.experience-item'],
+['.campus-grid','.campus-card'],
+['.learning-grid','.learning-card'],
+['.credential-grid','.credential-card'],
+['.archive-visuals','.archive-visual'],
+['.document-list','.document-row'],
+['.testimonial-grid','.testimonial'],
+['.strategy-grid','.strategy-row'],
+['.creative-grid','.creative-card'],
+['.notes-grid','.note-card'],
+['.toolkit-grid','.toolkit-panel']
+];
+const groupedItems=new Set();
+revealGroups.forEach(([containerSelector,itemSelector])=>{
+gsap.utils.toArray(containerSelector).forEach(container=>{
+const items=Array.from(container.querySelectorAll(itemSelector));
+if(!items.length)return;
+items.forEach(item=>groupedItems.add(item));
+gsap.fromTo(items,
+{y:32,autoAlpha:0,scale:.985},
+{y:0,autoAlpha:1,scale:1,duration:.82,stagger:{each:.085,from:'start'},ease:'power3.out',overwrite:'auto',
+scrollTrigger:{trigger:container,start:'top 84%',once:true,invalidateOnRefresh:true}}
+);
+});
+});
+
+gsap.utils.toArray('[data-reveal]').filter(el=>!groupedItems.has(el)).forEach(el=>{
+gsap.fromTo(el,{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.72,ease:'power3.out',overwrite:'auto',scrollTrigger:{trigger:el,start:'top 88%',once:true,invalidateOnRefresh:true}});
+});
+
+gsap.utils.toArray('.section-heading,.approach-intro,.experience-intro,.strategy-intro,.about-copy,.ready-inner,.product-group-heading').forEach(el=>{
+const kicker=el.querySelector('.eyebrow,small');
+const title=el.querySelector('h2,h3');
+const description=el.querySelector('.section-heading-side > p')||el.querySelector(':scope > p')||el.querySelector('.about-lead')||el.querySelector('p');
+const tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 88%',once:true,invalidateOnRefresh:true}});
+if(kicker)tl.fromTo(kicker,{x:-16,autoAlpha:0},{x:0,autoAlpha:1,duration:.52,ease:'power3.out'});
+if(title)tl.fromTo(title,{y:23,autoAlpha:0,clipPath:'inset(0 0 100% 0)'},{y:0,autoAlpha:1,clipPath:'inset(0 0 0% 0)',duration:.88,ease:'power4.out'},kicker?'-.14':0);
+if(description)tl.fromTo(description,{y:15,autoAlpha:0},{y:0,autoAlpha:1,duration:.66,ease:'power3.out'},title?'-.34':'-.12');
+});
+
 gsap.utils.toArray('.approach-visual,.toolkit-visual').forEach((visual,index)=>{
 const paths=visual.querySelectorAll('.draw-path');
 const nodes=visual.querySelectorAll('.reveal-node');
@@ -649,8 +768,75 @@ if(nodes.length)gsap.fromTo(nodes,{scale:.35,transformOrigin:'50% 50%',autoAlpha
 });
 gsap.to('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring',{rotation:360,transformOrigin:'50% 50%',duration:34,ease:'none',repeat:-1});
 gsap.utils.toArray('.hero-float-card').forEach((el,i)=>gsap.to(el,{y:i?'-=8':'+=8',duration:4+i*.7,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+gsap.to('.hero-contours',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+
+[['.archive-visuals','.archive-visual-image img'],['.document-list','.document-thumb img']].forEach(([containerSelector,imageSelector])=>{
+gsap.utils.toArray(containerSelector).forEach(container=>{
+const images=container.querySelectorAll(imageSelector);
+if(images.length)gsap.fromTo(images,{scale:1.055,filter:'saturate(.82)'},{scale:1,filter:'saturate(1)',duration:.95,stagger:.075,ease:'power2.out',clearProps:'transform,filter',scrollTrigger:{trigger:container,start:'top 86%',once:true}});
 });
-return()=>ctx.revert();
-},[]);return null;}
+});
+
+const bindTilt=(selector,innerSelector,maxRotation=4)=>{
+if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+gsap.utils.toArray(selector).forEach(container=>{
+const target=innerSelector?container.querySelector(innerSelector):container;
+if(!target)return;
+gsap.set(target,{transformPerspective:1000,transformOrigin:'50% 50%'});
+const rotateX=gsap.quickTo(target,'rotationX',{duration:.34,ease:'power3.out',overwrite:'auto'});
+const rotateY=gsap.quickTo(target,'rotationY',{duration:.34,ease:'power3.out',overwrite:'auto'});
+const lift=gsap.quickTo(target,'y',{duration:.34,ease:'power3.out',overwrite:'auto'});
+const enter=()=>target.classList.add('motion-tilt-target');
+const move=e=>{
+const rect=container.getBoundingClientRect();
+const nx=Math.max(-1,Math.min(1,((e.clientX-rect.left)/Math.max(1,rect.width)-.5)*2));
+const ny=Math.max(-1,Math.min(1,((e.clientY-rect.top)/Math.max(1,rect.height)-.5)*2));
+rotateY(nx*maxRotation);
+rotateX(-ny*maxRotation*.72);
+lift(-2.5);
+};
+const leave=()=>{
+gsap.to(target,{rotationX:0,rotationY:0,y:0,duration:.72,ease:'elastic.out(1,.48)',overwrite:'auto',onComplete:()=>target.classList.remove('motion-tilt-target')});
+};
+container.addEventListener('pointerenter',enter);
+container.addEventListener('pointermove',move,{passive:true});
+container.addEventListener('pointerleave',leave);
+cleanups.push(()=>{container.removeEventListener('pointerenter',enter);container.removeEventListener('pointermove',move);container.removeEventListener('pointerleave',leave);gsap.killTweensOf(target);target.classList.remove('motion-tilt-target');gsap.set(target,{clearProps:'transform'});});
+});
+};
+bindTilt('.project-visual','.project-device',4.1);
+bindTilt('.product-preview-link','.product-preview',2.8);
+bindTilt('.learning-card','.learning-card-visual',2.4);
+bindTilt('.creative-card','.creative-card-image',2.8);
+bindTilt('.document-row','.document-thumb',2.1);
+bindTilt('.campus-proof-image','.campus-email-preview',1.8);
+
+const magneticSelector='.nav-resume,.nav-contact,.floating-contact,.learning-provider-action button,.learning-card-foot-actions a,.learning-card-foot-actions button,.product-link,.document-action,.project-case-link,.project-instagram-link,.hero-secondary';
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+gsap.utils.toArray(magneticSelector).forEach(el=>{
+const xTo=gsap.quickTo(el,'x',{duration:.32,ease:'power3.out',overwrite:'auto'});
+const yTo=gsap.quickTo(el,'y',{duration:.32,ease:'power3.out',overwrite:'auto'});
+const move=e=>{
+const rect=el.getBoundingClientRect();
+const strength=el.classList.contains('floating-contact')?.13:.11;
+xTo((e.clientX-(rect.left+rect.width/2))*strength);
+yTo((e.clientY-(rect.top+rect.height/2))*strength);
+el.classList.add('motion-magnetic');
+};
+const reset=()=>{
+gsap.to(el,{x:0,y:0,duration:.7,ease:'elastic.out(1,.42)',overwrite:'auto',onComplete:()=>el.classList.remove('motion-magnetic')});
+};
+el.addEventListener('pointermove',move,{passive:true});
+el.addEventListener('pointerleave',reset);
+cleanups.push(()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',reset);gsap.killTweensOf(el);el.classList.remove('motion-magnetic');gsap.set(el,{clearProps:'transform'});});
+});
+}
+});
+return()=>{cleanups.forEach(cleanup=>cleanup());ctx.revert();};
+});
+return()=>mm.revert();
+},[]);
+return null;
+}
 
 export default function App(){return <div className="app-shell"><IntroLoader/><CustomCursor/><ReadingLine/><Motion/><Header/><main><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></main><Footer/><a className="floating-contact" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Ambkeshwar on WhatsApp"><MessageCircle size={17}/><span>LET’S TALK</span></a></div>;}
