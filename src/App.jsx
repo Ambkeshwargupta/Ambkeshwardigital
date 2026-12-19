@@ -326,10 +326,12 @@ const fragmentSource=[
 ' vec3 cyan=vec3(.0,.72,.85);',
 ' vec3 silver=vec3(.72,.88,1.0);',
 ' vec3 base=mix(cobalt,cyan,smoothstep(.18,.88,bands+diffuseB*.18));',
-' vec3 colour=base*(.22+diffuseA*.65+diffuseB*.22);',
-' colour+=silver*(specular*1.12+rim*.42);',
-' colour+=vec3(.0,.24,.52)*pow(max(dot(n,lightB),0.0),7.0);',
-' float alpha=.9;',
+' vec3 violet=vec3(.36,.12,.98);',
+' vec3 colour=base*(.30+diffuseA*.78+diffuseB*.3);',
+' colour=mix(colour,violet,smoothstep(.38,.98,bands)*.22);',
+' colour+=silver*(specular*1.75+rim*.62);',
+' colour+=vec3(.0,.42,.88)*pow(max(dot(n,lightB),0.0),5.0);',
+' float alpha=.96;',
 ' gl_FragColor=vec4(colour,alpha);',
 '}'
 ].join('\n');
@@ -438,7 +440,19 @@ if(gl&&buffer)gl.deleteBuffer(buffer);
 if(gl&&program)gl.deleteProgram(program);
 };
 },[]);
-return <div className="hero-atmosphere" aria-hidden="true"><canvas className="hero-atmosphere-canvas" ref={canvasRef}/></div>;
+return <div className="hero-atmosphere" aria-hidden="true">
+<div className="hero-energy-field">
+ <i className="hero-energy-ring hero-energy-ring-outer"/>
+ <i className="hero-energy-ring hero-energy-ring-middle"/>
+ <i className="hero-energy-ring hero-energy-ring-inner"/>
+ <i className="hero-energy-streak hero-energy-streak-one"/>
+ <i className="hero-energy-streak hero-energy-streak-two"/>
+ <i className="hero-energy-streak hero-energy-streak-three"/>
+ <i className="hero-energy-core"/>
+ <i className="hero-energy-particles"/>
+</div>
+<canvas className="hero-atmosphere-canvas" ref={canvasRef}/>
+</div>;
 }
 
 function Hero(){
