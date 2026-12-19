@@ -3419,3 +3419,258 @@ body{background:#F8FAFC;color:#111827}
 @media(prefers-reduced-motion:reduce){
  .project-card:after,.learning-card:after,.testimonial:after{display:none}
 }
+
+
+
+/* ------------------------------------------------------------------
+   PERFORMANCE PASS + HIGH-CONTRAST LIGHT SURFACES
+   ------------------------------------------------------------------ */
+
+/* Keep the work gallery in normal document flow. Scroll remains native. */
+.project-reel-viewport{
+ position:relative;width:100%;overflow:visible!important;isolation:auto;
+}
+.project-reel-footer{display:none!important}
+@media(min-width:1101px){
+ .work-section .project-grid{
+  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  width:100%!important;max-width:100%!important;gap:38px 18px!important;
+ }
+ .work-section .project-card{flex:initial!important;width:auto!important;min-width:0;min-height:0}
+}
+@media(max-width:1100px){
+ .work-section .project-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;max-width:100%!important;
+ }
+ .work-section .project-card{flex:initial!important;width:auto!important}
+}
+@media(max-width:760px){
+ .work-section .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:27px 13px!important}
+}
+@media(max-width:480px){
+ .work-section .project-grid{grid-template-columns:1fr!important;gap:29px!important}
+}
+
+/* Avoid reserving GPU layers for every card. Promote only during interaction. */
+.project-card,.product-card,.toolkit-panel,.approach-card,.experience-item,
+.project-reel-viewport .project-card{will-change:auto!important}
+.project-visual img,.archive-visual-image img,.creative-card-image img{will-change:auto}
+.hero-title-line>span{will-change:auto}
+.hero-atmosphere{mix-blend-mode:normal;opacity:.68}
+.hero-atmosphere-canvas{opacity:.78}
+.site-header{backdrop-filter:blur(9px)}
+@media(max-width:760px){
+ .hero-atmosphere{opacity:.42}
+ .hero-atmosphere-canvas{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-atmosphere-canvas{display:none!important}
+}
+
+/* A shared readable ink palette for pale and white sections. */
+.intro-statement,
+.impact-bar,
+.product-section,
+.capabilities-section,
+.experience-section,
+.about-section,
+.archive-section,
+.strategy-section,
+.creative-section,
+.notes-section,
+.contact-section{
+ --light-ink:#14283D;
+ --light-body:#40566D;
+ --light-muted:#4D6379;
+ --light-accent:#174FA5;
+ color:var(--light-ink);
+}
+.intro-statement .eyebrow,
+.product-section .eyebrow,
+.capabilities-section .eyebrow,
+.experience-section .eyebrow,
+.about-section .eyebrow,
+.archive-section .eyebrow,
+.strategy-section .eyebrow,
+.creative-section .eyebrow,
+.contact-section .eyebrow{color:#174FA5}
+.intro-copy h2,
+.product-section .section-heading h2,
+.capabilities-section .section-heading h2,
+.experience-intro h2,
+.about-copy h2,
+.archive-section .section-heading h2,
+.strategy-intro h2,
+.creative-section .section-heading h2,
+.contact-heading h2{color:#10263A}
+.intro-copy h2 em,
+.product-section .section-heading h2 em,
+.capabilities-section .section-heading h2 em,
+.experience-intro h2 em,
+.about-copy h2 em,
+.archive-section .section-heading h2 em,
+.strategy-intro h2 em,
+.creative-section .section-heading h2 em,
+.contact-heading h2 em{color:#1D4FA4}
+.intro-bottom p,
+.product-section .section-heading>p,
+.product-group-heading>p,
+.product-card-copy>p,
+.capabilities-section .section-heading>p,
+.capability-card p,
+.experience-intro>p,
+.experience-detail p,
+.about-copy p,
+.archive-section .section-heading>p,
+.document-copy p,
+.strategy-intro>p,
+.strategy-row p,
+.creative-section .section-heading>p,
+.creative-disclaimer,
+.contact-heading>p,
+.contact-info>p,
+.contact-line strong,
+.contact-form label{
+ color:var(--light-body);
+ font-weight:450;
+}
+.product-role-note p{color:#E1EAF2!important;font-weight:300}
+.section-heading-side>p,
+.section-heading>p{color:#40566D;font-weight:450}
+.intro-index,
+.section-heading-side>span,
+.impact-intro small,
+.impact-cell small,
+.product-section-meta,
+.product-endnote,
+.capability-footer,
+.experience-detail>small,
+.experience-intro-note small,
+.about-facts span,
+.archive-visual-info>small,
+.document-list-head,
+.creative-card-meta>span,
+.form-note,
+.form-status{
+ color:#536A80;
+}
+.impact-intro span,
+.impact-cell>span,
+.impact-cell strong{color:#14283D}
+.impact-cell>span{color:#174FA5}
+.impact-cell small{font-size:8px;font-weight:600}
+.product-section-meta span:last-child,
+.product-card-eyebrow,
+.product-card-stack,
+.product-contribution-tag span,
+.product-endnote span:last-child,
+.experience-detail b,
+.experience-intro-note>span,
+.experience-intro .text-link,
+.about-facts small,
+.about-copy .text-link,
+.archive-visual-info small,
+.archive-visual-info>span,
+.document-copy small,
+.document-action,
+.strategy-intro>span,
+.strategy-row>span,
+.strategy-row>svg,
+.strategy-signoff small,
+.creative-card-meta small,
+.creative-disclaimer,
+.contact-line>small,
+.contact-line svg,
+.contact-social a{color:#174FA5}
+.about-facts strong,
+.experience-detail h3,
+.archive-visual-info h3,
+.document-copy h3,
+.strategy-row h3,
+.creative-card-meta strong,
+.contact-line strong{color:#14283D}
+.about-facts span,
+.experience-detail>small,
+.experience-intro-note small,
+.creative-card-meta>span{font-size:8px;font-weight:500}
+.document-copy p,
+.contact-heading>p,
+.contact-info>p,
+.form-note,
+.form-status{color:#40566D}
+.contact-form input,.contact-form textarea{color:#14283D}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#718399;opacity:1}
+.contact-form label{color:#40566D}
+.contact-form .form-note,.contact-form .form-status{color:#40566D}
+.product-card,
+.capability-card,
+.credential-card,
+.note-card{
+ border-color:#C7D4E0;
+}
+.product-card-copy h3,.capability-card h3,.note-card h3{color:#14283D}
+.capability-card-top,
+.capability-footer,
+.product-card-eyebrow,
+.product-card-stack,
+.product-contribution-tag span,
+.archive-visual-info small,
+.document-action{font-weight:600}
+.capability-card p,
+.product-card-copy>p,
+.about-copy p,
+.document-copy p,
+.strategy-row p{font-size:10.5px;line-height:1.78}
+.section-heading-side>span{font-size:7.5px}
+.creative-disclaimer{border-color:#CBD7E2;font-weight:600}
+@media(max-width:760px){
+ .intro-bottom p,
+ .product-card-copy>p,
+ .capability-card p,
+ .experience-intro>p,
+ .experience-detail p,
+ .about-copy p,
+ .document-copy p,
+ .strategy-row p,
+ .contact-heading>p,
+ .contact-info>p{font-size:11px;line-height:1.75}
+}
+
+/* Trend-led motion accents: quick, transform-first, and deliberately selective. */
+.work-section .project-card{
+ transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .32s,box-shadow .32s;
+}
+.work-section .project-visual .project-device{
+ transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;
+}
+.work-section .project-visual:hover .project-device{
+ transform:translateY(-7px) rotateY(-4deg) rotateX(2deg);
+ box-shadow:0 28px 54px rgba(0,0,0,.42),0 0 0 1px rgba(103,215,232,.32);
+}
+.learning-card,.credential-card,.creative-card,.document-row{
+ transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .32s,box-shadow .32s;
+}
+.learning-card:hover,.credential-card:hover,.creative-card:hover,.document-row:hover{
+ transform:translateY(-4px);
+}
+.button-gold,.button-dark,.nav-contact,.floating-contact{
+ position:relative;overflow:hidden;isolation:isolate;
+}
+.button-gold:before,.button-dark:before,.nav-contact:before,.floating-contact:before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(112deg,transparent 20%,rgba(255,255,255,.24) 48%,transparent 72%);
+ transform:translateX(-125%);transition:transform .65s cubic-bezier(.2,.7,.2,1);
+ pointer-events:none;
+}
+.button-gold:hover:before,.button-dark:hover:before,.nav-contact:hover:before,.floating-contact:hover:before{transform:translateX(125%)}
+@media(hover:none),(pointer:coarse){
+ .work-section .project-visual:hover .project-device{transform:none}
+ .learning-card:hover,.credential-card:hover,.creative-card:hover,.document-row:hover{transform:none}
+ .button-gold:before,.button-dark:before,.nav-contact:before,.floating-contact:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-section .project-card,.work-section .project-device,.learning-card,.credential-card,.creative-card,.document-row{transition:none!important}
+ .work-section .project-visual:hover .project-device,.learning-card:hover,.credential-card:hover,.creative-card:hover,.document-row:hover{transform:none!important}
+ .button-gold:before,.button-dark:before,.nav-contact:before,.floating-contact:before{display:none!important}
+}
