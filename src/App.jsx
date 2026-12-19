@@ -151,23 +151,31 @@ if(!visible){gsap.to([cursor,trail],{autoAlpha:1,duration:.22,overwrite:true});v
 const enter=e=>{
 const target=e.target.closest?.('[data-cursor]');
 const interactive=e.target.closest?.('a,button,[role="button"]');
-if(target&&target!==activeTarget){
+if(target){
+if(target===activeTarget)return;
 activeTarget=target;
+cursor.classList.remove('is-link');
+trail.classList.remove('is-link');
 cursor.classList.add('is-active');
 trail.classList.add('is-active');
 label.textContent=target.dataset.cursor||'VIEW';
 gsap.fromTo(label,{y:5,scale:.88},{y:0,scale:1,duration:.22,ease:'power3.out',overwrite:true});
-}else if(interactive){
+return;
+}
+if(interactive){
+if(interactive===activeTarget)return;
 activeTarget=interactive;
+cursor.classList.remove('is-active');
+trail.classList.remove('is-active');
 cursor.classList.add('is-link');
 trail.classList.add('is-link');
 label.textContent='';
-}else if(!interactive&&!target){
+return;
+}
 activeTarget=null;
 cursor.classList.remove('is-active','is-link');
 trail.classList.remove('is-active','is-link');
 label.textContent='';
-}
 };
 const leave=e=>{
 const from=e.target?.closest?.('[data-cursor],a,button,[role="button"]');
@@ -818,7 +826,7 @@ const xTo=gsap.quickTo(el,'x',{duration:.32,ease:'power3.out',overwrite:'auto'})
 const yTo=gsap.quickTo(el,'y',{duration:.32,ease:'power3.out',overwrite:'auto'});
 const move=e=>{
 const rect=el.getBoundingClientRect();
-const strength=el.classList.contains('floating-contact')?.13:.11;
+const strength=el.classList.contains('floating-contact') ? 0.13 : 0.11;
 xTo((e.clientX-(rect.left+rect.width/2))*strength);
 yTo((e.clientY-(rect.top+rect.height/2))*strength);
 el.classList.add('motion-magnetic');
