@@ -4089,3 +4089,47 @@ body{background:#F8FAFC;color:#111827}
  .hero-energy-ring,.hero-energy-streak,.hero-energy-core,.hero-energy-particles{animation:none!important}
  .hero-atmosphere-canvas{display:none!important}
 }
+
+
+
+/* Selected Work cinematic pass: a light sweep travels across each device
+   as it settles from the 3D scroll reveal and again on pointer hover. */
+.work-section .project-card{
+ perspective:1500px;
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+}
+.work-section .project-device{
+ overflow:hidden;
+ transform-style:preserve-3d;
+ backface-visibility:hidden;
+}
+.work-section .project-device:after{
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ inset:8px;border-radius:25px;
+ background:linear-gradient(112deg,transparent 24%,rgba(161,239,255,.04) 39%,rgba(255,255,255,.32) 49%,rgba(67,213,255,.12) 54%,transparent 69%);
+ transform:translateX(-135%) skewX(-16deg);
+ transition:transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.work-section .project-visual:hover .project-device:after,
+.work-section .project-visual:focus-visible .project-device:after{
+ transform:translateX(135%) skewX(-16deg);
+}
+.work-section .project-card:hover .project-result{
+ border-color:rgba(76,222,245,.55);
+ box-shadow:inset 0 0 28px rgba(4,180,220,.08),0 0 22px rgba(4,180,220,.06);
+ transition:border-color .35s,box-shadow .35s;
+}
+.work-section .project-image-caption{
+ transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.work-section .project-card:hover .project-image-caption{
+ transform:translateY(-3px);
+}
+@media(hover:none),(pointer:coarse){
+ .work-section .project-device:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-section .project-device:after{display:none}
+ .work-section .project-card:hover .project-image-caption{transform:none}
+}
