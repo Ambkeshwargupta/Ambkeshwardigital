@@ -401,14 +401,8 @@ const nodes=visual.querySelectorAll('.reveal-node');
 if(paths.length)gsap.to(paths,{strokeDashoffset:0,duration:1.45,stagger:.07,ease:'power2.inOut',scrollTrigger:{trigger:visual,start:'top 88%',once:true}});
 if(nodes.length)gsap.fromTo(nodes,{scale:.35,transformOrigin:'50% 50%',autoAlpha:0},{scale:1,autoAlpha:1,duration:.65,stagger:.1,ease:'back.out(1.6)',scrollTrigger:{trigger:visual,start:'top 85%',once:true,delay:index*.04}});
 });
-gsap.utils.toArray('.approach-card,.toolkit-panel').forEach((card,index)=>{
-const visual=card.querySelector('.approach-visual,.toolkit-visual');
-if(!visual)return;
-card.addEventListener('mouseenter',()=>gsap.to(visual,{y:-3,duration:.35,ease:'power2.out',overwrite:true}));
-card.addEventListener('mouseleave',()=>gsap.to(visual,{y:0,duration:.5,ease:'power3.out',overwrite:true}));
-});
 gsap.to('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring',{rotation:360,transformOrigin:'50% 50%',duration:34,ease:'none',repeat:-1});
-gsap.utils.toArray('.hero-float-card').forEach((el,i)=>gsap.to(el,{y:i?'-=8':'=8',duration:4+i*.7,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+gsap.utils.toArray('.hero-float-card').forEach((el,i)=>gsap.to(el,{y:i?'-=8':'+=8',duration:4+i*.7,repeat:-1,yoyo:true,ease:'sine.inOut'}));
 });
 return()=>ctx.revert();
 },[]);return null;}
