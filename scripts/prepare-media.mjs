@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -6,7 +6,6 @@ import sharp from 'sharp';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const mediaDirectory = resolve(root, 'public', 'media');
 const assets = [
-  'ambkeshwar-portrait.jpg',
   'dheeraj-jewellers.jpg',
   'priya-makeover.jpg',
   'rama-cloth-store.jpg',
@@ -15,6 +14,21 @@ const assets = [
 const widths = [360, 640];
 
 await mkdir(mediaDirectory, { recursive: true });
+
+// Decode the exact portrait supplied for this portfolio and create the production asset.
+const portraitBase64Path = resolve(root, 'scripts', 'assets', 'ambkeshwar-portrait.webp.b64');
+const portraitBase64 = (await readFile(portraitBase64Path, 'utf8')).trim();
+const portraitBuffer = Buffer.from(portraitBase64, 'base64');
+const portraitMetadata = await sharp(portraitBuffer, { failOn: 'error' }).metadata();
+if (portraitMetadata.format !== 'webp' || !portraitMetadata.width || !portraitMetadata.height) {
+  throw new Error('The supplied Ambkeshwar portrait is not a valid WebP image.');
+}
+await sharp(portraitBuffer, { failOn: 'error' })
+  .rotate()
+  .resize({ width: 840, withoutEnlargement: true, fit: 'inside' })
+  .webp({ quality: 86, effort: 5 })
+  .toFile(resolve(mediaDirectory, 'ambkeshwar-portrait.webp'));
+console.log('Prepared the supplied Ambkeshwar portrait for the portfolio.');
 
 for (const filename of assets) {
   const source = resolve(mediaDirectory, filename);
