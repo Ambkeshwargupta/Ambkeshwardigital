@@ -492,33 +492,12 @@ const proofItems=[
 {provider:'Google Cloud',image:'certifications/google-cloud-linkedin-proof.webp',alt:'Original LinkedIn Licenses and Certifications screenshot showing the ten Google Cloud learning credentials.',title:'Google Cloud · Original LinkedIn learning record',type:'ORIGINAL LINKEDIN SCREENSHOT'}
 ];
 const providerMeta={
-'MongoDB':{number:'01',mark:'MDB',count:'08',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
-'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
-};
-const learningIcons={
-'RETRIEVAL & RAG':Database,
-'VEСTOR SEARCH':Search,
-'VECTOR SEARCH':Search,
-'DATABASE DESIGN':Gauge,
-'DATABASE FUNDAMENTALS':RefreshCw,
-'ADVANCED SCHEMA DESIGN':GitBranch,
-'SCHEMA DESIGN':Layers,
-'DATA MODELLING':Table2,
-'DATABASE FOUNDATIONS':Network,
-'CLOUD DATA':Cloud,
-'IDENTITY & ACCESS':ShieldCheck,
-'CLOUD DEVELOPMENT':Globe,
-'GENERATIVE AI':Bot,
-'SPEECH & LANGUAGE AI':Languages,
-'SPEECH AI':Mic,
-'COMPUTER VISION':Eye,
-'AI PROTOTYPING':Sparkles,
-'GEMINI / ENTERPRISE AI':Bot,
-'CLOUD COMPUTE':Server
+'MongoDB':{number:'01',mark:'MDB',count:'08',columns:4,sheet:'certifications/mongodb-thumbnails.webp',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
+'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',columns:5,sheet:'certifications/google-cloud-thumbnails.webp',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
 };
 const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,kicker:'AMBKESHWAR DIGITAL / ORIGINAL PROVIDER EVIDENCE'});};
 return <section className="credentials-section section-pad" id="credentials"><div className="section-inner">
-<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen course and skill credentials across two technology ecosystems. Each entry focuses on the knowledge gained, while the original LinkedIn screenshots remain available as provider-level evidence.</p></div>
+<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen learning credentials across two technology ecosystems. Custom topic thumbnails make the subjects easier to scan; the original LinkedIn learning records remain available as source evidence.</p></div>
 <div className="credential-hero"><div className="credential-hero-copy"><small>LEARNING RECORD / 2026</small><h3>18 credentials.<br/><em>Two technology ecosystems.</em></h3><p>From document databases and semantic retrieval to cloud infrastructure, generative AI, speech and computer vision.</p><div className="credential-hero-tags"><span>DATABASES</span><span>CLOUD</span><span>GENERATIVE AI</span><span>APPLIED APIs</span></div></div><div className="credential-hero-stats"><div><strong>08</strong><span>MONGODB</span></div><div><strong>10</strong><span>GOOGLE CLOUD</span></div><div><strong>02</strong><span>LEARNING ECOSYSTEMS</span></div><div className="credential-hero-foot"><span>ORIGINAL LINKEDIN RECORDS</span><span>ISSUED NOV–DEC 2026</span></div></div></div>
 <div className="certification-groups">{['MongoDB','Google Cloud'].map(provider=>{
 const items=certifications.filter(item=>item.provider===provider);
@@ -529,20 +508,35 @@ return <section className={'learning-provider-group learning-provider-'+(provide
 <div className="learning-provider-mark" aria-hidden="true"><b>{meta.mark}</b><span>{meta.count}</span></div>
 <div className="learning-provider-title"><small>{meta.number} / LEARNING ECOSYSTEM</small><h3 id={'learning-provider-'+meta.number}>{provider}</h3><p>{meta.summary}</p></div>
 </div>
-<div className="learning-provider-action"><span>{meta.count} LEARNING RECORDS · {provider==='MongoDB'?'DEC 2026':'NOV 2026'}</span><button type="button" onClick={()=>openProof(provider)}>VIEW ORIGINAL LINKEDIN SCREENSHOT <ArrowUpRight size={14}/></button></div>
+<div className="learning-provider-action"><span>{meta.count} LEARNING RECORDS · {provider==='MongoDB'?'DEC 2026':'NOV 2026'}</span><button type="button" onClick={()=>openProof(provider)}>VIEW ORIGINAL LINKEDIN RECORD <ArrowUpRight size={14}/></button></div>
 </div>
 <div className="learning-provider-topics">{meta.topics.map(topic=><span key={topic}>{topic}</span>)}</div>
 <div className="learning-grid">{items.map(item=>{
-const Icon=learningIcons[item.area]||BookOpen;
+const offset=Number(item.n)-(provider==='MongoDB'?1:9);
+const col=offset%meta.columns;
+const row=Math.floor(offset/meta.columns);
+const x=meta.columns===1?0:(col/(meta.columns-1))*100;
+const y=row===0?0:100;
+const sheetWidth=meta.columns*100;
 return <article className="learning-card" data-reveal key={item.n}>
-<div className="learning-card-mark" aria-hidden="true"><span className="learning-card-mark-index">{item.n}</span><Icon size={27} strokeWidth={1.35}/><span className="learning-card-mark-provider">{provider==='MongoDB'?'MDB':'GCP'}</span></div>
+<div className="learning-card-visual" role="img" aria-label={'Illustrative topic thumbnail for '+item.title} style={{
+'--learning-thumb-image':'url("'+media(meta.sheet)+'")',
+'--learning-thumb-size':sheetWidth+'% 200%',
+'--learning-thumb-x':x+'%',
+'--learning-thumb-y':y+'%'
+}}>
+<span className="learning-card-visual-top"><b>{provider==='MongoDB'?'MDB':'GOOGLE CLOUD'}</b><span>{item.n} / 18</span></span>
+<span className="learning-card-visual-bottom">{item.area}</span>
+</div>
 <div className="learning-card-copy">
 <div className="learning-card-meta"><span>{item.area}</span><span>{item.period}</span></div>
 <h4>{item.title}</h4>
 <div className="learning-card-takeaway"><small>WHAT I LEARNED</small><p>{item.learning}</p></div>
+<div className="learning-card-foot"><span>ORIGINAL SOURCE AVAILABLE</span><button type="button" onClick={()=>openProof(provider)}>VIEW LINKEDIN RECORD <ArrowUpRight size={12}/></button></div>
 </div>
 </article>;
 })}</div>
+<p className="learning-visual-note">THUMBNAILS ARE ORIGINAL TOPIC ILLUSTRATIONS, NOT OFFICIAL ISSUER BADGES. ORIGINAL LINKEDIN RECORDS ARE AVAILABLE ABOVE.</p>
 </section>;
 })}</div>
 <div className="professional-records"><div className="professional-records-heading"><div><small>SUPPORTING DOCUMENTS / 03</small><h3>Professional experience, on record.</h3></div><p>Selected offer and appointment letters from previous roles. Open a document to inspect its original copy.</p></div><div className="credential-grid">{credentials.map(item=><article className="credential-card" data-reveal key={item.n}><button className="credential-image" onClick={()=>setActive({...item,title:item.name+' · '+item.role,kicker:'APPOINTMENT LETTER / ORIGINAL DOCUMENT'})} aria-label={'Preview '+item.name+' letter'} data-cursor="PREVIEW"><Img file={item.image} alt={item.role}/><span>VIEW DOCUMENT <ArrowUpRight size={14}/></span></button><div className="credential-text"><small>{item.n} / APPOINTMENT</small><h3>{item.name}</h3><p>{item.role}</p><a href={item.href} target="_blank" rel="noreferrer">COMPANY PAGE <ArrowUpRight size={13}/></a></div></article>)}</div></div>
