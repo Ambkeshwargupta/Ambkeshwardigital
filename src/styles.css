@@ -808,3 +808,124 @@
  .experience-brand-lockup.mentorsir-wordmark{width:148px;height:60px}
  .experience-brand-lockup.schola-logo{width:174px;height:58px}
 }
+
+
+/* --------------------------------------------------------------------------
+   Art-directed Approach + Toolkit
+   Fine linework, layered illustrations and slow, deliberate interaction.
+   -------------------------------------------------------------------------- */
+
+/* Approach — a four-stage sequence with a visual thought at every step. */
+.approach-section{position:relative;isolation:isolate;overflow:hidden;background:#1C1813}
+.approach-section:before{content:"";position:absolute;z-index:-1;right:-205px;top:-285px;width:650px;height:650px;border:1px solid rgba(217,189,141,.12);border-radius:50%;box-shadow:0 0 0 32px rgba(217,189,141,.018),0 0 0 74px rgba(217,189,141,.014),0 0 0 120px rgba(217,189,141,.01);pointer-events:none}
+.approach-section:after{content:"";position:absolute;z-index:-1;left:-220px;bottom:-310px;width:620px;height:620px;background:radial-gradient(circle,rgba(185,154,108,.075),transparent 68%);pointer-events:none}
+.approach-section .section-inner{position:relative}
+.approach-intro{position:relative;margin-bottom:40px}
+.approach-intro h2{max-width:730px;font-size:clamp(58px,6.6vw,88px);line-height:.9;letter-spacing:-.045em}
+.approach-intro>p{max-width:360px;font-size:11px;line-height:1.9}
+.approach-flowline{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;margin-bottom:14px;border-top:1px solid rgba(217,189,141,.24);border-bottom:1px solid rgba(217,189,141,.24);color:#A99A83;font:7px var(--mono);letter-spacing:.15em}
+.approach-flowline span:last-child{color:#D9BD8D}
+.approach-flowline i{padding:0 7px;color:#81745F;font-style:normal}
+.approach-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;border:0}
+.approach-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px 16px 19px;border:1px solid rgba(217,189,141,.2);background:linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden;transition:transform .45s var(--ease),border-color .4s,background .4s,box-shadow .4s}
+.approach-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent);opacity:.55}
+.approach-card:after{content:"";position:absolute;right:-64px;bottom:-82px;width:165px;height:165px;border:1px solid rgba(217,189,141,.09);border-radius:50%;pointer-events:none;transition:transform .8s var(--ease),border-color .5s}
+.approach-card:hover{transform:translateY(-5px);border-color:rgba(217,189,141,.55);background:linear-gradient(155deg,rgba(217,189,141,.09),rgba(255,255,255,.018));box-shadow:0 17px 48px rgba(0,0,0,.15)}
+.approach-card:hover:after{transform:scale(1.22);border-color:rgba(217,189,141,.2)}
+.approach-card-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;color:var(--gold-light)}
+.approach-card-top>span{font:8px var(--mono);letter-spacing:.12em}
+.approach-card-top>i{display:grid;place-items:center;width:26px;height:26px;border:1px solid rgba(217,189,141,.3);color:#A99472;font-style:normal;transition:transform .35s,background .35s,color .35s}
+.approach-card:hover .approach-card-top>i{transform:translate(2px,-2px);background:var(--gold-light);color:var(--ink)}
+.approach-visual{height:154px;position:relative;display:grid;place-items:center;margin:13px 0 20px;overflow:hidden;border:1px solid rgba(217,189,141,.17);background:radial-gradient(ellipse at 48% 48%,rgba(217,189,141,.095),transparent 62%),linear-gradient(135deg,#2B241B,#211C16 65%,#252017);color:#D9BD8D;isolation:isolate}
+.approach-visual:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,189,141,.08);pointer-events:none}
+.approach-visual-glow{position:absolute;left:50%;top:50%;width:135px;height:135px;border-radius:50%;background:rgba(185,154,108,.12);filter:blur(37px);transform:translate(-50%,-50%);animation:visual-aura 8s ease-in-out infinite alternate}
+.approach-visual svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible;transition:transform .65s var(--ease)}
+.approach-card:hover .approach-visual svg{transform:scale(1.045)}
+.approach-visual-index{position:absolute;z-index:2;right:10px;bottom:8px;color:rgba(217,189,141,.68);font:5px var(--mono);letter-spacing:.11em}
+.art-label{fill:#C9B795;font-family:var(--mono);font-size:6.5px;letter-spacing:1.1px}
+.art-label-dark{fill:#E8D8BC;font-size:5.5px;letter-spacing:.5px}
+.approach-card-copy{position:relative;z-index:2;margin-top:auto}
+.approach-card-copy h3{margin:0 0 9px;color:var(--cream);font:500 27px/.98 var(--serif);letter-spacing:-.02em}
+.approach-card-copy p{max-width:265px;margin:0;color:#B7AEA0;font-size:9px;line-height:1.85;font-weight:300}
+.approach-signature{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(217,189,141,.2)}
+.approach-signature span,.approach-signature i{color:#928571;font:6px var(--mono);letter-spacing:.14em;font-style:normal}
+.approach-signature b{color:#D8C5A4;font:italic 20px/1 var(--serif);font-weight:400}
+
+/* Toolkit — four disciplines shown as art-directed mini workspaces. */
+.toolkit-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 12% 78%,rgba(185,154,108,.08),transparent 34%),linear-gradient(145deg,#211C16,#1B1712 76%)}
+.toolkit-section:before{content:"";position:absolute;z-index:-1;left:-260px;top:-320px;width:720px;height:720px;border:1px solid rgba(217,189,141,.1);border-radius:50%;box-shadow:0 0 0 42px rgba(217,189,141,.015),0 0 0 95px rgba(217,189,141,.012);pointer-events:none}
+.toolkit-section:after{content:"";position:absolute;z-index:-1;right:-240px;bottom:-360px;width:700px;height:700px;background:radial-gradient(circle,rgba(185,154,108,.08),transparent 68%);pointer-events:none}
+.toolkit-section .section-inner{position:relative}
+.toolkit-section .section-heading{position:relative;z-index:1;margin-bottom:43px}
+.toolkit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;border:0}
+.toolkit-panel{position:relative;display:flex;flex-direction:column;min-width:0;min-height:390px;padding:16px 15px 17px;border:1px solid rgba(217,189,141,.2);background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;transition:transform .45s var(--ease),border-color .4s,box-shadow .4s,background .4s}
+.toolkit-panel:after{content:"";position:absolute;right:-50px;top:-65px;width:150px;height:150px;border:1px solid rgba(217,189,141,.08);border-radius:50%;pointer-events:none;transition:transform .8s var(--ease)}
+.toolkit-panel:hover{transform:translateY(-5px);border-color:rgba(217,189,141,.55);box-shadow:0 18px 46px rgba(0,0,0,.18);background:linear-gradient(155deg,rgba(217,189,141,.075),rgba(255,255,255,.016))}
+.toolkit-panel:hover:after{transform:scale(1.24)}
+.toolkit-panel-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;color:var(--gold-light);font:8px var(--mono)}
+.toolkit-panel-top small{color:#938673;font:6px var(--mono);letter-spacing:.13em}
+.toolkit-visual{height:151px;position:relative;display:grid;place-items:center;flex:0 0 auto;margin:18px 0 19px;overflow:hidden;border:1px solid rgba(217,189,141,.17);background:radial-gradient(ellipse at 50% 48%,rgba(217,189,141,.11),transparent 63%),linear-gradient(135deg,#2B241B,#211C16 70%,#262017);color:#D9BD8D;isolation:isolate}
+.toolkit-visual:before{content:"";position:absolute;inset:7px;border:1px solid rgba(217,189,141,.075);pointer-events:none}
+.toolkit-visual-glow{position:absolute;left:50%;top:50%;width:140px;height:120px;border-radius:50%;background:rgba(185,154,108,.12);filter:blur(38px);transform:translate(-50%,-50%);animation:visual-aura 9s ease-in-out infinite alternate}
+.toolkit-visual svg{position:relative;z-index:1;width:100%;height:100%;overflow:visible;transition:transform .7s var(--ease)}
+.toolkit-panel:hover .toolkit-visual svg{transform:scale(1.035)}
+.toolkit-visual-caption{position:absolute;right:9px;bottom:7px;color:rgba(217,189,141,.65);font:5px var(--mono);letter-spacing:.1em}
+.toolkit-art-type{fill:#F6F1E8;font:italic 30px var(--serif)}
+.toolkit-panel h3{position:relative;z-index:1;min-height:49px;margin:0 0 14px;color:var(--cream);font:500 25px/1 var(--serif);letter-spacing:-.02em}
+.skill-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.skill-tags span{padding:7px 8px;border:1px solid rgba(217,189,141,.21);color:#C6BBAA;font-size:7px;line-height:1.3;font-weight:300;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s}
+.skill-tags span:hover{transform:translateY(-2px);background:var(--gold-light);border-color:var(--gold-light);color:var(--ink)}
+.toolkit-footnote{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding-top:14px;border-top:1px solid rgba(217,189,141,.2);color:#978A76;font:6px var(--mono);letter-spacing:.14em}
+
+@keyframes visual-aura{0%{opacity:.48;transform:translate(-50%,-50%) scale(.86)}100%{opacity:.92;transform:translate(-50%,-50%) scale(1.12)}}
+@keyframes visual-etch{0%{opacity:.35}50%{opacity:.8}100%{opacity:.35}}
+
+/* Elegant motion language used across the page: responsive, never noisy. */
+.project-visual img,.archive-visual-image img,.creative-card-image img{will-change:transform}
+.project-visual:hover img{transform:scale(1.045)}
+.document-thumb img{transition:transform .7s var(--ease),filter .7s}
+.document-row:hover .document-thumb img{transform:scale(1.04);filter:saturate(1.08)}
+.product-card,.testimonial,.note-card{transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.product-card:hover,.testimonial:hover,.note-card:hover{transform:translateY(-3px)}
+.section-heading h2 em{transition:color .5s}
+.button-gold,.button-dark,.text-link,.product-open-link,.document-action{transition:transform .35s var(--ease),color .3s,background .3s,border-color .3s}
+.button-gold:hover,.button-dark:hover{transform:translateY(-2px)}
+@media(max-width:1100px){
+ .approach-grid,.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .approach-visual{height:165px}
+ .toolkit-panel{min-height:370px}
+}
+@media(max-width:760px){
+ .approach-intro{margin-bottom:29px}
+ .approach-intro h2{font-size:clamp(50px,10vw,68px)}
+ .approach-flowline{align-items:flex-start;flex-direction:column;gap:8px;font-size:6px}
+ .approach-grid,.toolkit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .approach-card{padding:13px 12px 16px}
+ .approach-visual{height:130px;margin:10px 0 15px}
+ .approach-card-copy h3{font-size:23px}
+ .approach-card-copy p{font-size:8px}
+ .approach-signature{align-items:flex-start;flex-direction:column;gap:8px}
+ .approach-signature b{font-size:18px}
+ .toolkit-panel{min-height:0;padding:13px 12px 15px}
+ .toolkit-visual{height:124px;margin:13px 0 14px}
+ .toolkit-panel h3{min-height:46px;font-size:22px}
+ .skill-tags{gap:5px}
+ .skill-tags span{padding:6px 7px;font-size:6px}
+ .toolkit-footnote{font-size:5px}
+}
+@media(max-width:480px){
+ .approach-grid,.toolkit-grid{grid-template-columns:1fr;gap:12px}
+ .approach-card{padding:15px 15px 18px}
+ .approach-visual{height:168px;margin:12px 0 16px}
+ .approach-card-copy h3{font-size:27px}
+ .approach-card-copy p{max-width:340px;font-size:9px}
+ .toolkit-panel{padding:15px}
+ .toolkit-visual{height:158px;margin:14px 0 17px}
+ .toolkit-panel h3{min-height:0;font-size:25px}
+ .skill-tags span{font-size:7px}
+ .toolkit-footnote{line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){
+ .approach-visual-glow,.toolkit-visual-glow{animation:none!important}
+ .approach-card,.toolkit-panel,.skill-tags span{transition:none!important}
+}
