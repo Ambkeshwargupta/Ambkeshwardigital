@@ -777,3 +777,7 @@
  .learning-card-copy{padding:15px}
  .learning-card h4{font-size:23px}
 }
+
+/* Tight evidence windows keep each card focused on one individual credential row. */
+.learning-evidence{height:96px}
+@media(max-width:760px){.learning-evidence{height:96px}}
