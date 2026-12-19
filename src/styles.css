@@ -3166,3 +3166,6 @@ body{background:#F8FAFC;color:#111827}
  .button svg,.nav-resume svg,.nav-contact svg,.project-case-link svg,.project-instagram-link svg,
  .learning-provider-action button svg,.learning-card-foot-actions svg,.product-link svg,.document-action svg{transition:none!important}
 }
+
+/* GSAP owns transform interpolation on actively tracked hover targets. */
+.motion-tilt-target,.motion-magnetic{transition:none!important}
