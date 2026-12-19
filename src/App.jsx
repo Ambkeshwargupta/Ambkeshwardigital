@@ -485,6 +485,27 @@ function Archive(){return <section className="archive-section section-pad" id="a
 
 function Lightbox({item,onClose}){const close=useRef(null);useEffect(()=>{const prev=document.activeElement;document.body.classList.add('modal-open');const id=requestAnimationFrame(()=>close.current?.focus());const key=e=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',key);return()=>{cancelAnimationFrame(id);window.removeEventListener('keydown',key);document.body.classList.remove('modal-open');prev?.focus?.();};},[onClose]);return <div className="lightbox" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><div className="lightbox-card" role="dialog" aria-modal="true" aria-label={item.title}><div className="lightbox-head"><span>{item.kicker||'AMBKESHWAR DIGITAL / THE ARCHIVE'}</span><button ref={close} onClick={onClose} aria-label="Close preview"><X/></button></div><div className="lightbox-image"><Img file={item.image} alt={item.alt||item.title}/></div><div className="lightbox-caption"><div><small>{item.type||'SELECTED WORK'}</small><h3>{item.title}</h3></div>{item.href&&<a href={item.href} target="_blank" rel="noreferrer">OPEN ORIGINAL <ArrowUpRight size={14}/></a>}</div></div></div>;}
 
+const credentialBadgeAssets={
+'01':{image:'https://images.credly.com/images/2aff887d-ee1e-479f-b26f-dcb20d647bd6/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/building-rag-apps-using-mongodb',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: Building RAG Apps Using MongoDB.'},
+'02':{image:'https://images.credly.com/images/730e9c82-7869-4288-b580-9f8500a94465/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/building-ai-powered-search-with-mongodb-vector-sear.1',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: Building AI-Powered Search with MongoDB Vector Search.'},
+'03':{image:'https://images.credly.com/images/27213be6-415d-411f-a69a-0171ca2c89f5/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/mongodb-indexing-design-fundamentals',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: MongoDB Indexing Design Fundamentals.'},
+'04':{image:'https://d36ai2hkxl16us.cloudfront.net/course-uploads/ae62dcd7-abdc-4e90-a570-83eccba49043/3ms0s5jh782c-CRUDOperations.png',issuerUrl:'https://www.credly.com/badges/1a48a3d1-d6a2-4e95-9cd5-aced5e6170ca/linked_in_profile',source:'VIEW CREDLY BADGE',alt:'Official MongoDB Skill Badge: CRUD Operations in MongoDB.'},
+'05':{image:'https://images.credly.com/images/592afcf7-1323-4dc4-af0d-0c3cad726e95/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/mongodb-advanced-schema-design-patterns-and-anti-pa',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: Advanced Schema Design Patterns and Anti-patterns.'},
+'06':{image:'https://images.credly.com/images/71a08fbf-178b-4342-9b17-a5239942846c/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/mongodb-schema-design-patterns-and-anti-patterns-sk',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: Schema Design Patterns and Anti-patterns.'},
+'07':{image:'https://images.credly.com/images/234edfc5-0177-46e7-a61a-071f060af2f6/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/from-relational-model-sql-to-mongodbs-document-mode.1',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: From Relational Model to MongoDB Document Model.'},
+'08':{image:'https://images.credly.com/images/0b4c54ef-b1d8-4aa7-a658-230b74dec7f6/twitter_thumb_201604_blob',issuerUrl:'https://www.credly.com/org/mongodb/badge/mongodb-overview-core-concepts-and-architecture',source:'VIEW MONGODB BADGE',alt:'Official MongoDB Skill Badge: MongoDB Overview, Core Concepts and Architecture.'},
+'09':{image:'https://images.credly.com/images/449ee94a-268c-4a6d-9983-0507fbdeaf46/twitter_thumb_201604_image.png',issuerUrl:'https://www.credly.com/org/google-cloud/badge/store-process-and-manage-data-on-google-cloud-conso',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: Store, Process, and Manage Data on Google Cloud Console.'},
+'10':{image:'https://images.credly.com/images/374800df-53a7-407e-b660-1efa73da122a/twitter_thumb_201604_image.png',issuerUrl:'https://www.credly.com/org/google-cloud/badge/configure-service-accounts-and-iam-roles-for-google',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: Configure Service Accounts and IAM Roles for Google Cloud.'},
+'11':{image:'https://images.credly.com/images/cfcacbf1-1f76-40ad-be09-a5b057e31ebf/twitter_thumb_201604_image.png',issuerUrl:'https://www.credly.com/org/google-cloud/badge/build-a-website-on-google-cloud-skill-badge',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: Build a Website on Google Cloud.'},
+'12':{kind:'course',issuerUrl:'https://www.skills.google/course_templates/959?locale=en',source:'VIEW GOOGLE SKILLS COURSE',alt:'Google Skills course record: Explore Generative AI in Agent Platform.'},
+'13':{image:'https://cdn.qwiklabs.com/C/wwFzk2gRlCHBlvEzKrgEM93WfwaqpGFrnMH9GS4jU%3D',issuerUrl:'https://www.credly.com/org/google-cloud/badge/implement-speech-and-language-solutions-with-pre-tr',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: Implement Speech and Language Solutions with Pre-trained APIs.'},
+'14':{image:'https://images.credly.com/images/2f0d66d4-9479-43e5-a101-42cda01123dc/image.png',issuerUrl:'https://www.credly.com/org/google-cloud/badge/using-the-google-cloud-speech-api',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: Using the Google Cloud Speech API.'},
+'15':{image:'https://images.credly.com/images/bb8edfd1-9d69-48a3-bf81-3ab830caf393/image.png',issuerUrl:'https://www.credly.com/org/google-cloud/badge/analyze-images-with-the-cloud-vision-api-skill-badg',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: Analyze Images with the Cloud Vision API.'},
+'16':{kind:'course',issuerUrl:'https://www.skills.google/course_templates/1426?locale=en',source:'VIEW GOOGLE SKILLS COURSE',alt:'Google Skills course record: Develop AI-Powered Prototypes in Google AI Studio.'},
+'17':{kind:'issued-record',issuerUrl:'https://www.credly.com/badges/b0e0d30d-1074-44ba-abc1-c43308302dc9?trk=public_profile_see-credential',source:'VIEW CREDLY BADGE',alt:'Google Cloud Credly badge record: Create Your First Gemini Enterprise Application.'},
+'18':{image:'https://images.credly.com/images/7623fefd-ebbd-4d8f-a053-f41dca852d9e/image.png',issuerUrl:'https://www.credly.com/org/google-cloud/badge/the-basics-of-google-cloud-compute-skill-badge',source:'VIEW GOOGLE CLOUD BADGE',alt:'Official Google Cloud Skill Badge: The Basics of Google Cloud Compute.'}
+};
+
 function Credentials(){
 const [active,setActive]=useState(null);
 const proofItems=[
@@ -495,17 +516,9 @@ const providerMeta={
 'MongoDB':{number:'01',mark:'MDB',count:'08',summary:'Document modelling, database design, indexing, vector search and retrieval-augmented generation.',topics:['DOCUMENT DATABASES','DATA MODELLING','VECTOR SEARCH']},
 'Google Cloud':{number:'02',mark:'G CLOUD',count:'10',summary:'Cloud foundations, identity and access, Gemini, agent workflows, speech APIs and computer vision.',topics:['CLOUD FOUNDATIONS','GENERATIVE AI','APPLIED APIs']}
 };
-const learningIcons={
-'RETRIEVAL & RAG':Database,'VECTOR SEARCH':Search,'DATABASE DESIGN':Gauge,
-'DATABASE FUNDAMENTALS':RefreshCw,'ADVANCED SCHEMA DESIGN':GitBranch,'SCHEMA DESIGN':Layers,
-'DATA MODELLING':Table2,'DATABASE FOUNDATIONS':Network,'CLOUD DATA':Cloud,
-'IDENTITY & ACCESS':ShieldCheck,'CLOUD DEVELOPMENT':Globe,'GENERATIVE AI':Bot,
-'SPEECH & LANGUAGE AI':Languages,'SPEECH AI':Mic,'COMPUTER VISION':Eye,
-'AI PROTOTYPING':Sparkles,'GEMINI / ENTERPRISE AI':Bot,'CLOUD COMPUTE':Server
-};
 const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,kicker:'AMBKESHWAR DIGITAL / ORIGINAL PROVIDER EVIDENCE'});};
 return <section className="credentials-section section-pad" id="credentials"><div className="section-inner">
-<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen learning credentials across two technology ecosystems. Custom topic thumbnails make the subjects easier to scan; the original LinkedIn learning records remain available as source evidence.</p></div>
+<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen learning records across MongoDB and Google Cloud. Official issuer badge artwork is shown wherever a public image is available; other entries link directly to their Google Skills or Credly record.</p></div>
 <div className="credential-hero"><div className="credential-hero-copy"><small>LEARNING RECORD / 2026</small><h3>18 credentials.<br/><em>Two technology ecosystems.</em></h3><p>From document databases and semantic retrieval to cloud infrastructure, generative AI, speech and computer vision.</p><div className="credential-hero-tags"><span>DATABASES</span><span>CLOUD</span><span>GENERATIVE AI</span><span>APPLIED APIs</span></div></div><div className="credential-hero-stats"><div><strong>08</strong><span>MONGODB</span></div><div><strong>10</strong><span>GOOGLE CLOUD</span></div><div><strong>02</strong><span>LEARNING ECOSYSTEMS</span></div><div className="credential-hero-foot"><span>ORIGINAL LINKEDIN RECORDS</span><span>ISSUED NOV–DEC 2026</span></div></div></div>
 <div className="certification-groups">{['MongoDB','Google Cloud'].map(provider=>{
 const items=certifications.filter(item=>item.provider===provider);
@@ -520,22 +533,27 @@ return <section className={'learning-provider-group learning-provider-'+(provide
 </div>
 <div className="learning-provider-topics">{meta.topics.map(topic=><span key={topic}>{topic}</span>)}</div>
 <div className="learning-grid">{items.map(item=>{
-const Icon=learningIcons[item.area]||BookOpen;
+const badge=credentialBadgeAssets[item.n];
 return <article className="learning-card" data-reveal key={item.n}>
-<div className="learning-card-visual" role="img" aria-label={'Topic illustration for '+item.title}>
-<span className="learning-card-visual-top"><b>{provider==='MongoDB'?'MDB':'GOOGLE CLOUD'}</b><span>{item.n} / 18</span></span>
-<span className="learning-card-visual-art"><i/><i/><i/><Icon size={34} strokeWidth={1.35}/></span>
-<span className="learning-card-visual-bottom">{item.area}</span>
+<div className={'learning-card-visual learning-card-badge-visual'+(badge?.kind?' is-record-preview':'')} role="group" aria-label={badge.alt}>
+{badge?.image?<img className="learning-badge-image" src={badge.image} alt={badge.alt} loading="lazy" decoding="async" onError={e=>{e.currentTarget.style.display='none';const fallback=e.currentTarget.parentElement.querySelector('.learning-badge-fallback');if(fallback)fallback.style.display='grid';}}/>:null}
+<div className="learning-badge-fallback" style={{display:badge?.image?'none':'grid'}}>
+<div className="learning-fallback-brand"><span className="google-cloud-dots"><i/><i/><i/><i/></span>{provider==='MongoDB'?'MongoDB':'Google Cloud'}</div>
+<strong>{item.title}</strong>
+<span className="learning-fallback-category">{provider==='MongoDB'?'DATABASES & DEVELOPER TOOLS':'CLOUD TECHNOLOGY'}</span>
+<small>{badge?.kind==='issued-record'?'CREDLY BADGE RECORD · OPEN ISSUER PAGE':'GOOGLE SKILLS COURSE RECORD · NOT BADGE ARTWORK'}</small>
+</div>
+<div className="learning-card-visual-top"><b>{badge?.image?'OFFICIAL ISSUER BADGE':badge?.kind==='issued-record'?'ISSUED CREDLY BADGE':'COURSE RECORD'}</b><span>{item.n} / 18</span></div>
 </div>
 <div className="learning-card-copy">
 <div className="learning-card-meta"><span>{item.area}</span><span>{item.period}</span></div>
 <h4>{item.title}</h4>
 <div className="learning-card-takeaway"><small>WHAT I LEARNED</small><p>{item.learning}</p></div>
-<div className="learning-card-foot"><span>ORIGINAL SOURCE AVAILABLE</span><button type="button" onClick={()=>openProof(provider)}>VIEW LINKEDIN RECORD <ArrowUpRight size={12}/></button></div>
+<div className="learning-card-foot"><span>ORIGINAL LINKEDIN RECORD</span><div className="learning-card-foot-actions"><a href={badge.issuerUrl} target="_blank" rel="noreferrer">{badge.source} <ArrowUpRight size={12}/></a><button type="button" onClick={()=>openProof(provider)}>LINKEDIN PROOF</button></div></div>
 </div>
 </article>;
 })}</div>
-<p className="learning-visual-note">THUMBNAILS ARE ORIGINAL TOPIC ILLUSTRATIONS, NOT OFFICIAL ISSUER BADGES. ORIGINAL LINKEDIN RECORDS ARE AVAILABLE ABOVE.</p>
+<p className="learning-visual-note">ISSUER BADGE IMAGES ARE SHOWN WHERE A PUBLIC IMAGE IS AVAILABLE. COURSE-RECORD PANELS ARE CLEARLY MARKED; THEY ARE NOT ISSUER-ISSUED BADGE ARTWORK.</p>
 </section>;
 })}</div>
 <div className="professional-records"><div className="professional-records-heading"><div><small>SUPPORTING DOCUMENTS / 03</small><h3>Professional experience, on record.</h3></div><p>Selected offer and appointment letters from previous roles. Open a document to inspect its original copy.</p></div><div className="credential-grid">{credentials.map(item=><article className="credential-card" data-reveal key={item.n}><button className="credential-image" onClick={()=>setActive({...item,title:item.name+' · '+item.role,kicker:'APPOINTMENT LETTER / ORIGINAL DOCUMENT'})} aria-label={'Preview '+item.name+' letter'} data-cursor="PREVIEW"><Img file={item.image} alt={item.role}/><span>VIEW DOCUMENT <ArrowUpRight size={14}/></span></button><div className="credential-text"><small>{item.n} / APPOINTMENT</small><h3>{item.name}</h3><p>{item.role}</p><a href={item.href} target="_blank" rel="noreferrer">COMPANY PAGE <ArrowUpRight size={13}/></a></div></article>)}</div></div>
