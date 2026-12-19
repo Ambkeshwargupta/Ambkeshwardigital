@@ -64,6 +64,10 @@ try{
       productPreviewLinks:document.querySelectorAll('.product-preview-link').length,
       documentRows:document.querySelectorAll('.document-row').length,
       documentThumbnails:document.querySelectorAll('.document-thumb img').length,
+      documentThumbnailLabels:document.querySelectorAll('.document-thumb-label').length,
+      documentOriginalLinks:document.querySelectorAll('.document-row[href]').length,
+      uniqueDocumentThumbnailSources:new Set([...document.querySelectorAll('.document-thumb img')].map(img=>img.currentSrc||img.src)).size,
+      documentThumbnailFit:getComputedStyle(document.querySelector('.document-thumb img')||document.body).objectFit,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
       approachCards:document.querySelectorAll('.approach-card').length,
       approachVisuals:document.querySelectorAll('.approach-visual svg').length,
@@ -120,7 +124,11 @@ try{
     assert.equal(layout.productHomeLinks,6,width+'px direct project homepage links are missing.');
     assert.equal(layout.productPreviewLinks,6,width+'px clickable homepage previews are missing.');
     assert.equal(layout.documentRows,6,width+'px archive documents are missing.');
-    assert.equal(layout.documentThumbnails,6,width+'px generated archive thumbnails are missing.');
+    assert.equal(layout.documentThumbnails,6,width+'px editorial archive thumbnails are missing.');
+    assert.equal(layout.documentThumbnailLabels,6,width+'px editorial preview labels are missing.');
+    assert.equal(layout.documentOriginalLinks,6,width+'px original document links are missing.');
+    assert.equal(layout.uniqueDocumentThumbnailSources,6,width+'px archive entries do not have distinct images.');
+    assert.equal(layout.documentThumbnailFit,'cover',width+'px archive photos are not filling their preview frames.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
     assert.equal(layout.approachCards,4,width+'px approach steps are missing.');
     assert.equal(layout.approachVisuals,4,width+'px illustrated approach visuals are missing.');
