@@ -1,11 +1,21 @@
 
 import React,{useEffect,useRef,useState} from 'react';
+import mediaVariants from './generated-media.json';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {ArrowDown,ArrowRight,ArrowUpRight,ArrowLeft,Menu,X,Instagram,Linkedin,Github,Mail,MessageCircle,Download,Play,ExternalLink,Compass,Target,Clapperboard,TrendingUp,Users,BookOpen,Palette,Search,Quote,ChevronRight,Database,Gauge,RefreshCw,Layers,GitBranch,Table2,Network,Cloud,ShieldCheck,Globe,Bot,Languages,Mic,Eye,Sparkles,Server} from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const media=file=>import.meta.env.BASE_URL+'media/'+file;
+const responsiveMediaSet=file=>{
+const variants=mediaVariants[file]||[];
+return variants.map(variant=>media(variant.src)+' '+variant.width+'w').join(', ');
+};
+function Img({file,alt,className='',loading='lazy',sizes='(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 720px',innerRef,fetchPriority,style}){
+const srcSet=responsiveMediaSet(file);
+const image=<img ref={innerRef} className={className} src={media(file)} alt={alt} loading={loading} decoding="async" fetchPriority={fetchPriority} style={style}/>;
+return srcSet?<picture className="responsive-media"><source type="image/webp" srcSet={srcSet} sizes={sizes}/>{image}</picture>:image;
+}
 const resumeUrl=import.meta.env.BASE_URL+'Ambkeshwar_Gupta_Resume.docx';
 const apiBase=(import.meta.env.VITE_API_BASE_URL||'').replace(/\/+$/,'');
 const email='official.ambkeshwargupta@gmail.com';
@@ -123,7 +133,7 @@ const strategy=[
 ['06','What to measure','Profile visits, saves, qualified DMs, product questions, repeat visits and the number of enquiries that progress to an order.']
 ];
 
-function Img({file,alt,className='',loading='lazy'}){return <img className={className} src={media(file)} alt={alt} loading={loading} decoding="async"/>;}
+
 function Mark(){return <a className="wordmark" href="#top" aria-label="Ambkeshwar Digital home"><span className="wordmark-symbol">A<span>G</span></span><span className="wordmark-name"><b>AMBKESHWAR</b><small>DIGITAL / 2026</small></span></a>;}
 function Eyebrow({children,dark=false}){return <span className={'eyebrow'+(dark?' eyebrow-light':'')}><i/>{children}</span>;}
 
@@ -434,15 +444,15 @@ return <section className="hero hero-editorial" id="top">
 <div className="hero-stage hero-carousel" aria-label="Selected highlights slideshow" role="region" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}}} tabIndex="0">
 <div className="hero-stage-top"><span>SELECTED HIGHLIGHTS / 2026</span><span>0{active+1} / 0{heroHighlights.length}</span></div>
 <button className="hero-slide-preview hero-slide-preview-prev" type="button" onClick={()=>go(-1)} aria-label={'Previous highlight: '+previous.title}>
-<img src={media(previous.file)} alt="" loading="lazy"/><span>{previous.label}</span>
+<Img file={previous.file} alt="" loading="lazy" sizes="(max-width: 760px) 28vw, 160px"/><span>{previous.label}</span>
 </button>
 <div className={'hero-slide-frame hero-slide-frame-'+current.key} key={current.key}>
-<img ref={imageRef} className={'hero-slide-image hero-slide-image-'+current.fit} src={media(current.file)} alt={current.alt} fetchPriority={active===0?'high':'auto'} loading={active===0?'eager':'lazy'} style={{objectPosition:current.position||'center'}}/>
+<Img innerRef={imageRef} file={current.file} className={'hero-slide-image hero-slide-image-'+current.fit} alt={current.alt} fetchPriority={active===0?'high':'auto'} loading={active===0?'eager':'lazy'} sizes="(max-width: 760px) 92vw, (max-width: 1200px) 48vw, 680px" style={{objectPosition:current.position||'center'}}/>
 <div className="hero-slide-topline"><span>{current.kind}</span><span>FIG. 0{active+1}</span></div>
 <div className="hero-carousel-caption" aria-live="polite"><div><small>{current.label}</small><h3>{current.title}</h3><p>{current.detail}</p></div><span className="hero-caption-action"><ArrowUpRight size={17}/></span></div>
 </div>
 <button className="hero-slide-preview hero-slide-preview-next" type="button" onClick={()=>go(1)} aria-label={'Next highlight: '+next.title}>
-<img src={media(next.file)} alt="" loading="lazy"/><span>{next.label}</span>
+<Img file={next.file} alt="" loading="lazy" sizes="(max-width: 760px) 28vw, 160px"/><span>{next.label}</span>
 </button>
 <div className="hero-carousel-orbit" aria-hidden="true"><span>AG</span><i/></div>
 <div className="hero-stage-bottom"><span>REAL PEOPLE. REAL PROJECTS. THOUGHTFUL EXECUTION.</span><span>REWA · INDIA</span></div>
