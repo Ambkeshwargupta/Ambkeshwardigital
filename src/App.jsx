@@ -406,7 +406,7 @@ const previous=heroHighlights[(active-1+heroHighlights.length)%heroHighlights.le
 const next=heroHighlights[(active+1)%heroHighlights.length];
 const go=(step)=>{setDirection(step>=0?1:-1);setActive(value=>(value+step+heroHighlights.length)%heroHighlights.length);};
 const goTo=(index)=>{const delta=(index-active+heroHighlights.length)%heroHighlights.length;setDirection(delta<=heroHighlights.length/2?1:-1);setActive(index);};
-useEffect(()=>{if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=window.setTimeout(()=>go(1),6800);return()=>window.clearTimeout(timer);},[active,paused]);
+useEffect(()=>{if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(max-width: 760px)').matches)return;const timer=window.setTimeout(()=>go(1),6800);return()=>window.clearTimeout(timer);},[active,paused]);
 useEffect(()=>{
 const image=imageRef.current;
 if(!image)return;
