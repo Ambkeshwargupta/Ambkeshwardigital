@@ -229,6 +229,134 @@ const heroHighlights=[
 {key:'travel',file:'creative/lux-travel-reel.jpg',alt:'Luxury travel short-form reel creative',label:'SHORT-FORM VIDEO',kind:'CREATIVE PRACTICE',title:'Travel storytelling',detail:'Reels · Visual pacing · Editing',fit:'contain'}
 ];
 
+
+function HeroAtmosphere(){
+const canvasRef=useRef(null);
+useEffect(()=>{
+const canvas=canvasRef.current;
+if(!canvas)return;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gl=null,program=null,buffer=null,raf=0,resizeObserver=null,lastFrame=0;
+let mouseX=.78,mouseY=.52,uniforms={};
+const vertexSource=[
+'attribute vec2 a_position;',
+'varying vec2 v_uv;',
+'void main(){',
+' v_uv=a_position*.5+.5;',
+' gl_Position=vec4(a_position,0.0,1.0);',
+'}'
+].join('\n');
+const fragmentSource=[
+'precision mediump float;',
+'uniform vec2 u_resolution;',
+'uniform vec2 u_mouse;',
+'uniform float u_time;',
+'varying vec2 v_uv;',
+'void main(){',
+' vec2 uv=gl_FragCoord.xy/u_resolution.xy;',
+' float aspect=u_resolution.x/max(1.0,u_resolution.y);',
+' vec2 p=(uv-.5)*vec2(aspect,1.0);',
+' vec2 q=p-vec2(.245,.005);',
+' float dist=length(q);',
+' float angle=atan(q.y,q.x);',
+' float t=u_time;',
+' float warp=sin(q.x*5.1+t*.28)*.16+sin(q.x*10.2-t*.17)*.045+sin(angle*3.0+t*.16)*.025;',
+' float d1=abs(q.y-warp-.012);',
+' float d2=abs(q.y-warp*.73-.105);',
+' float d3=abs(q.y-warp*1.18+.125);',
+' float ribbon1=exp(-d1*43.0);',
+' float ribbon2=exp(-d2*31.0);',
+' float ribbon3=exp(-d3*35.0);',
+' float ringRadius=.305+sin(angle*2.0+t*.2)*.035+cos(angle*5.0-t*.12)*.012;',
+' float rings=exp(-abs(dist-ringRadius)*48.0);',
+' float fineRing=exp(-abs(dist-(ringRadius+.044))*85.0);',
+' vec2 mouse=(u_mouse-.5)*vec2(aspect,1.0);',
+' float mouseGlow=exp(-length(p-mouse)*5.0);',
+' float fieldMask=1.0-smoothstep(.35,.88,dist);',
+' float ambient=exp(-dist*3.0);',
+' float energy=(ribbon1*.095+ribbon2*.052+ribbon3*.045+rings*.072+fineRing*.024+mouseGlow*.07+ambient*.025)*fieldMask;',
+' vec3 blue=vec3(.035,.24,.78);',
+' vec3 cyan=vec3(.0,.68,.79);',
+' vec3 ice=vec3(.28,.73,.98);',
+' float blend=clamp(.5+.5*sin(angle*2.2+t*.2+q.x*4.0),0.0,1.0);',
+' vec3 color=mix(blue,cyan,blend);',
+' color=mix(color,ice,clamp(ribbon1*.62+mouseGlow*.24,0.0,.8));',
+' float alpha=clamp(energy*1.5,0.0,.24);',
+' gl_FragColor=vec4(color*1.08,alpha);',
+'}'
+].join('\n');
+const compile=(type,source)=>{
+const shader=gl.createShader(type);
+gl.shaderSource(shader,source);gl.compileShader(shader);
+if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){
+const message=gl.getShaderInfoLog(shader);
+gl.deleteShader(shader);
+throw new Error(message||'Shader compilation failed');
+}
+return shader;
+};
+const setup=()=>{
+try{
+gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+if(!gl)return false;
+const vs=compile(gl.VERTEX_SHADER,vertexSource),fs=compile(gl.FRAGMENT_SHADER,fragmentSource);
+program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+gl.deleteShader(vs);gl.deleteShader(fs);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'Shader link failed');
+gl.useProgram(program);
+buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+const position=gl.getAttribLocation(program,'a_position');
+gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+uniforms={resolution:gl.getUniformLocation(program,'u_resolution'),mouse:gl.getUniformLocation(program,'u_mouse'),time:gl.getUniformLocation(program,'u_time')};
+gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+return true;
+}catch(error){console.warn('Hero atmosphere fallback:',error);return false;}
+};
+const resize=()=>{
+if(!gl)return;
+const rect=canvas.getBoundingClientRect();
+const ratio=Math.min(window.devicePixelRatio||1,window.innerWidth<760?1:1.35);
+const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
+if(canvas.width!==width||canvas.height!==height){
+canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height);
+gl.uniform2f(uniforms.resolution,width,height);
+}
+};
+const draw=now=>{
+if(!gl||document.visibilityState==='hidden')return;
+if(now-lastFrame<30){raf=requestAnimationFrame(draw);return;}
+lastFrame=now;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(uniforms.time,reduced?0:now*.0005);
+gl.uniform2f(uniforms.mouse,mouseX,mouseY);gl.drawArrays(gl.TRIANGLES,0,6);
+if(!reduced)raf=requestAnimationFrame(draw);
+};
+const pointer=e=>{
+const rect=canvas.getBoundingClientRect();
+if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom){
+mouseX=(e.clientX-rect.left)/Math.max(1,rect.width);
+mouseY=1-(e.clientY-rect.top)/Math.max(1,rect.height);
+}
+};
+const visibility=()=>{
+if(document.visibilityState==='visible'&&!reduced&&!raf)raf=requestAnimationFrame(draw);
+else if(document.visibilityState==='hidden'&&raf){cancelAnimationFrame(raf);raf=0;}
+};
+if(setup()){
+resize();
+resizeObserver=typeof ResizeObserver!=='undefined'?new ResizeObserver(resize):null;resizeObserver?.observe(canvas);
+window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',pointer,{passive:true});
+document.addEventListener('visibilitychange',visibility);raf=requestAnimationFrame(draw);
+}
+return()=>{
+if(raf)cancelAnimationFrame(raf);resizeObserver?.disconnect();
+window.removeEventListener('resize',resize);window.removeEventListener('pointermove',pointer);
+document.removeEventListener('visibilitychange',visibility);
+if(gl&&buffer)gl.deleteBuffer(buffer);if(gl&&program)gl.deleteProgram(program);
+};
+},[]);
+return <div className="hero-atmosphere" aria-hidden="true"><canvas className="hero-atmosphere-canvas" ref={canvasRef}/></div>;
+}
+
 function Hero(){
 const [active,setActive]=useState(0);
 const [paused,setPaused]=useState(false);
@@ -253,11 +381,11 @@ return()=>{gsap.killTweensOf(image);if(caption)gsap.killTweensOf(caption);};
 const handleTouchStart=e=>{touchStart.current=e.touches[0]?.clientX??null;setPaused(true);};
 const handleTouchEnd=e=>{if(touchStart.current===null)return;const dx=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(dx)>42)go(dx<0?1:-1);touchStart.current=null;setPaused(false);};
 return <section className="hero hero-editorial" id="top">
-<div className="hero-grain"/><div className="hero-contours"/>
+<div className="hero-grain"/><div className="hero-contours"/><HeroAtmosphere/>
 <div className="hero-shell">
 <div className="hero-copy">
 <div className="hero-pretitle"><span className="hero-pretitle-line"/> DIGITAL MARKETING <b>×</b> BRAND GROWTH <b>×</b> CREATIVE TECHNOLOGY</div>
-<h1>Make the<br/>brand <em>matter.</em></h1>
+<h1 className="hero-title"><span className="hero-title-line"><span>Make the</span></span><span className="hero-title-line"><span>brand <em>matter.</em></span></span></h1>
 <p className="hero-description">I’m Ambkeshwar Gupta — a digital marketer who connects brand strategy, sharp content and practical technology to help businesses grow with purpose.</p>
 <div className="hero-ctas"><a className="button button-gold" href="#work">EXPLORE SELECTED WORK <ArrowUpRight size={16}/></a><a className="hero-secondary" href="#contact">LET’S BUILD SOMETHING <ArrowRight size={15}/></a></div>
 <div className="hero-proof-strip"><div><strong>17K+</strong><span>FOLLOWERS ACROSS MANAGED PAGES</span></div><div><strong>07</strong><span>BRAND PROJECTS</span></div><div><strong>06</strong><span>DIGITAL BUILDS</span></div></div>
@@ -304,10 +432,15 @@ const [filter,setFilter]=useState('All work');
 const [active,setActive]=useState(null);
 const categories=['All work','Retail & Jewellery','Fashion & Retail','Beauty & Personal Brand','Creator & Media'];
 const visible=projects.filter(p=>filter==='All work'||p.category===filter);
+useEffect(()=>{
+const frame=requestAnimationFrame(()=>ScrollTrigger.refresh());
+return()=>cancelAnimationFrame(frame);
+},[filter,visible.length]);
 return <section className="work-section section-pad" id="work"><div className="section-inner">
 <div className="section-heading work-heading"><div><Eyebrow>02 / SELECTED WORK</Eyebrow><h2>Real brands.<br/><em>Real movement.</em></h2></div><div className="section-heading-side"><p>Seven original brand and creator profiles, presented as the real work behind the strategy — not cropped fragments of a social feed.</p><span>07 SELECTED PROJECTS / 2026</span></div></div>
 <div className="work-toolbar"><span>PROJECT INDEX <b>—</b> {String(visible.length).padStart(2,'0')} / 07</span><div className="work-filters" role="group" aria-label="Filter projects">{categories.map(category=><button className={filter===category?'is-active':''} type="button" key={category} onClick={()=>setFilter(category)}>{category}</button>)}</div></div>
-<div className="project-grid">{visible.map(item=><article className={'project-card project-card-'+item.id} key={item.slug} data-reveal>
+<div className="project-reel-viewport" data-project-reel>
+<div className="project-grid">{visible.map((item,index)=><article className={'project-card project-card-'+item.id} key={item.slug} data-reveal>
 <div className="project-card-visual-column">
 <button className="project-visual" data-cursor="VIEW PROJECT" onClick={()=>setActive(item)} aria-label={'View '+item.name+' Instagram profile and case study'}>
 <span className="project-device" aria-hidden="true"><span className="project-device-screen"><Img file={item.image} alt={item.alt}/></span><span className="project-device-speaker"/></span>
@@ -327,6 +460,8 @@ return <section className="work-section section-pad" id="work"><div className="s
 </div>
 </div>
 </article>)}</div>
+</div>
+<div className="project-reel-footer"><span>SCROLL TO MOVE THROUGH THE WORK <b>↘</b></span><div className="project-reel-progress"><i/></div><strong>DRAG OF THE PAGE / 0{visible.length} PROJECTS</strong></div>
 <div className="work-endnote"><span>INDEPENDENT BRAND WORK & CONTENT SUPPORT</span><span>ORIGINAL PROFILES · REAL PROJECTS · CLEAR CONTRIBUTION</span></div>
 </div>{active&&<CaseStudy item={active} onClose={()=>setActive(null)}/>}</section>;
 }
