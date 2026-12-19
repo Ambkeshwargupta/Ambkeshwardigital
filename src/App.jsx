@@ -984,6 +984,7 @@ cleanups.push(()=>{marqueeObserver?.disconnect();marqueeTrack.style.removeProper
 }
 
 const ctx=gsap.context(()=>{
+gsap.fromTo('.work-toolbar',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.64,ease:'power3.out',scrollTrigger:{trigger:'.work-section',start:'top 72%',once:true}});
 const heroTimeline=gsap.timeline({defaults:{ease:'power3.out'}});
 heroTimeline
 .fromTo('.hero-pretitle',{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.62},0)
@@ -1022,22 +1023,28 @@ if(projectGroup){
 const workTimeline=gsap.timeline({scrollTrigger:{
 trigger:container,start:'top 82%',once:true,invalidateOnRefresh:true
 }});
+const desktopDepth=window.matchMedia('(min-width: 761px) and (hover:hover) and (pointer:fine)').matches;
 items.forEach((card,index)=>{
 const direction=index%2===0?-1:1;
 const position=index*.15;
 const device=card.querySelector('.project-device');
+const caption=card.querySelector('.project-image-caption');
 const copy=card.querySelector('.project-card-content');
 workTimeline.fromTo(card,
-{x:direction*92,y:86,z:-170,rotationY:direction*15,rotationX:8,scale:.88,autoAlpha:0,transformPerspective:1500},
-{x:0,y:0,z:0,rotationY:0,rotationX:0,scale:1,autoAlpha:1,duration:1.08,ease:'power4.out',overwrite:'auto'},position
+{x:desktopDepth?direction*92:0,y:desktopDepth?86:42,z:desktopDepth?-170:0,rotationY:desktopDepth?direction*15:0,rotationX:desktopDepth?8:2,scale:desktopDepth?.88:.97,autoAlpha:0,transformPerspective:1500},
+{x:0,y:0,z:0,rotationY:0,rotationX:0,scale:1,autoAlpha:1,duration:desktopDepth?1.08:.72,ease:'power4.out',overwrite:'auto'},position
 );
 if(device)workTimeline.fromTo(device,
-{y:62,z:-85,rotationY:-direction*19,rotationX:10,scale:.88,transformPerspective:1250},
-{y:0,z:0,rotationY:0,rotationX:0,scale:1,duration:.92,ease:'back.out(1.25)',overwrite:'auto'},position+.16
+{y:desktopDepth?62:24,z:desktopDepth?-85:0,rotationY:desktopDepth?-direction*19:0,rotationX:desktopDepth?10:0,scale:desktopDepth?.88:.97,transformPerspective:1250},
+{y:0,z:0,rotationY:0,rotationX:0,scale:1,duration:desktopDepth?.92:.58,ease:desktopDepth?'back.out(1.25)':'power3.out',overwrite:'auto'},position+.16
+);
+if(caption)workTimeline.fromTo(caption,
+{y:desktopDepth?16:8,autoAlpha:0},
+{y:0,autoAlpha:1,duration:.46,ease:'power2.out',overwrite:'auto'},position+.2
 );
 if(copy)workTimeline.fromTo(copy,
-{y:34,z:-28,autoAlpha:0},
-{y:0,z:23,autoAlpha:1,duration:.72,ease:'power3.out',overwrite:'auto'},position+.28
+{y:desktopDepth?34:18,z:desktopDepth?-28:0,autoAlpha:0},
+{y:0,z:23,autoAlpha:1,duration:desktopDepth?.72:.5,ease:'power3.out',overwrite:'auto'},position+.28
 );
 });
 }else{
