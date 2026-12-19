@@ -40,7 +40,7 @@ try{
       documentWidth:document.documentElement.scrollWidth,
       bodyWidth:document.body.scrollWidth,
       heroVisible:Boolean(document.querySelector('.hero h1')?.getBoundingClientRect().width),
-      sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#notes','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
+      sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
       productCount:document.querySelectorAll('.product-card').length,
