@@ -140,7 +140,76 @@ useEffect(()=>{const targets=nav.map(([,href])=>document.querySelector(href)).fi
 return <header className="site-header"><div className="nav-wrap"><Mark/><nav className="desktop-nav" aria-label="Main navigation">{nav.map(([n,h])=><a className={active===h?'is-active':''} key={n} href={h}>{n}</a>)}</nav><div className="nav-right"><a className="nav-resume" href={resumeUrl} download>Résumé <Download size={13}/></a><a className="nav-contact" href="#contact">LET’S TALK <ArrowUpRight size={14}/></a><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open?<X/>:<Menu/>}</button></div></div>{open&&<div className="mobile-nav" ref={drawer} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation"><div className="mobile-nav-head"><span>EXPLORE</span><button onClick={()=>setOpen(false)} aria-label="Close navigation"><X/></button></div>{[...nav,['Creative practice','#creative'],['Campus & credentials','#campus'],['Credentials','#credentials'],['Contact','#contact']].map(([n,h],i)=><a className={active===h?'is-active':''} href={h} key={n} onClick={()=>setOpen(false)}><small>0{i+1}</small>{n}<ArrowUpRight size={17}/></a>)}<div className="mobile-nav-bottom"><a href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a><span>REWA · MADHYA PRADESH · INDIA</span></div></div>}</header>;
 }
 
-function Hero(){return <section className="hero hero-editorial" id="top"><div className="hero-grain"/><div className="hero-contours"/><div className="hero-shell"><div className="hero-copy"><div className="hero-pretitle"><span className="hero-pretitle-line"/> DIGITAL MARKETING <b>×</b> BRAND GROWTH <b>×</b> CREATIVE TECHNOLOGY</div><h1>Make the<br/>brand <em>matter.</em></h1><p className="hero-description">I’m Ambkeshwar Gupta — a digital marketer who connects brand strategy, sharp content and practical technology to help businesses grow with purpose.</p><div className="hero-ctas"><a className="button button-gold" href="#work">EXPLORE SELECTED WORK <ArrowUpRight size={16}/></a><a className="hero-secondary" href="#contact">LET’S BUILD SOMETHING <ArrowRight size={15}/></a></div><div className="hero-proof-strip"><div><strong>17K+</strong><span>FOLLOWERS ACROSS MANAGED PAGES</span></div><div><strong>07</strong><span>BRAND PROJECTS</span></div><div><strong>06</strong><span>DIGITAL BUILDS</span></div></div><div className="hero-footnote"><span><i className="availability-dot"/> OPEN TO SELECT PROJECTS & COLLABORATIONS</span><span>REWA, INDIA <b>·</b> WORKING EVERYWHERE</span></div></div><div className="hero-stage" aria-label="Portrait and selected brand work"><div className="hero-stage-top"><span>AMBKESHWAR GUPTA / 2026</span><span>PERSONAL PORTFOLIO</span></div><div className="hero-main-card" data-cursor="MEET AMBKESHWAR"><Img file="ambkeshwar-portrait.jpg" alt="Portrait of Ambkeshwar Gupta" loading="eager"/><div className="hero-image-caption"><span>STRATEGY / STORY / EXECUTION</span><b>AMBKESHWAR GUPTA</b></div></div><div className="hero-float-card hero-float-one"><Img file="brands/dheeraj-jewellers-profile.jpg" alt="Dheeraj Jewellers brand growth project"/><span>BRAND GROWTH / REWA</span></div><div className="hero-float-card hero-float-two"><Img file="brands/rama-cloth-store-profile.jpg" alt="Rama Cloth Store social media project"/><span>CONTENT SYSTEM / JAWA</span></div><div className="hero-orbit"><span>IDEAS<br/>INTO<br/>IMPACT</span></div><div className="hero-stage-bottom"><span>HUMAN INSIGHT. USEFUL CREATIVE. MEANINGFUL GROWTH.</span><span>26°31' N · 81°18' E</span></div></div></div><div className="hero-scroll"><span>SCROLL TO DISCOVER</span><i/><ArrowDown size={14}/></div><div className="hero-side-index">AMBKESHWAR DIGITAL / PERSONAL PORTFOLIO</div></section>;}
+const heroHighlights=[
+{key:'portrait',file:'ambkeshwar-portrait.webp',alt:'Ambkeshwar Gupta wearing a black blazer and white shirt',label:'THE PERSON',kind:'INTRODUCTION',title:'Ambkeshwar Gupta',detail:'Digital marketing · Brand growth · Creative technology',fit:'cover',position:'50% 19%'},
+{key:'dheeraj',file:'brands/dheeraj-jewellers-profile.jpg',alt:'Dheeraj Jewellers Rewa Instagram profile and content',label:'JEWELLERY / REWA',kind:'BRAND GROWTH',title:'Dheeraj Jewellers',detail:'Social media direction · Product-led storytelling',fit:'contain'},
+{key:'rama',file:'brands/rama-cloth-store-profile.jpg',alt:'Rama Cloth Store Jawa Instagram profile and content',label:'RETAIL / JAWA',kind:'CONTENT SYSTEM',title:'Rama Cloth Store',detail:'Retail content · Profile storytelling',fit:'contain'},
+{key:'vk',file:'brands/vk-jewellers-profile.jpg',alt:'VK Jewellers social media profile and content',label:'JEWELLERY / RETAIL',kind:'BRAND PRESENCE',title:'VK Jewellers',detail:'Visual content · Digital presence',fit:'contain'},
+{key:'priya',file:'brands/priya-makeover-profile.jpg',alt:'Priya Makeover social profile and visual content',label:'BEAUTY / PERSONAL BRAND',kind:'SOCIAL CONTENT',title:'Priya Makeover',detail:'Personal-brand presentation · Visual storytelling',fit:'contain'},
+{key:'voice',file:'creator/her-voice-media.jpg',alt:'HER VOICE Media editorial and creator platform',label:'OWNED MEDIA',kind:'CREATOR PROJECT',title:'HER VOICE Media',detail:'Editorial direction · Creator content · Community',fit:'contain'},
+{key:'travel',file:'creative/lux-travel-reel.jpg',alt:'Luxury travel short-form reel creative',label:'SHORT-FORM VIDEO',kind:'CREATIVE PRACTICE',title:'Travel storytelling',detail:'Reels · Visual pacing · Editing',fit:'contain'}
+];
+
+function Hero(){
+const [active,setActive]=useState(0);
+const [paused,setPaused]=useState(false);
+const [direction,setDirection]=useState(1);
+const imageRef=useRef(null);
+const touchStart=useRef(null);
+const current=heroHighlights[active];
+const previous=heroHighlights[(active-1+heroHighlights.length)%heroHighlights.length];
+const next=heroHighlights[(active+1)%heroHighlights.length];
+const go=(step)=>{setDirection(step>=0?1:-1);setActive(value=>(value+step+heroHighlights.length)%heroHighlights.length);};
+const goTo=(index)=>{const delta=(index-active+heroHighlights.length)%heroHighlights.length;setDirection(delta<=heroHighlights.length/2?1:-1);setActive(index);};
+useEffect(()=>{if(paused)return;const timer=window.setTimeout(()=>go(1),6800);return()=>window.clearTimeout(timer);},[active,paused]);
+useEffect(()=>{
+const image=imageRef.current;
+if(!image)return;
+const caption=document.querySelector('.hero-carousel-caption');
+gsap.fromTo(image,{x:direction*62,opacity:.28,scale:1.045},{x:0,opacity:1,scale:1,duration:.82,ease:'power3.out'});
+if(caption)gsap.fromTo(caption,{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.58,delay:.16,ease:'power2.out'});
+return()=>{gsap.killTweensOf(image);if(caption)gsap.killTweensOf(caption);};
+},[active,direction]);
+const handleTouchStart=e=>{touchStart.current=e.touches[0]?.clientX??null;setPaused(true);};
+const handleTouchEnd=e=>{if(touchStart.current===null)return;const dx=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(dx)>42)go(dx<0?1:-1);touchStart.current=null;setPaused(false);};
+return <section className="hero hero-editorial" id="top">
+<div className="hero-grain"/><div className="hero-contours"/>
+<div className="hero-shell">
+<div className="hero-copy">
+<div className="hero-pretitle"><span className="hero-pretitle-line"/> DIGITAL MARKETING <b>×</b> BRAND GROWTH <b>×</b> CREATIVE TECHNOLOGY</div>
+<h1>Make the<br/>brand <em>matter.</em></h1>
+<p className="hero-description">I’m Ambkeshwar Gupta — a digital marketer who connects brand strategy, sharp content and practical technology to help businesses grow with purpose.</p>
+<div className="hero-ctas"><a className="button button-gold" href="#work">EXPLORE SELECTED WORK <ArrowUpRight size={16}/></a><a className="hero-secondary" href="#contact">LET’S BUILD SOMETHING <ArrowRight size={15}/></a></div>
+<div className="hero-proof-strip"><div><strong>17K+</strong><span>FOLLOWERS ACROSS MANAGED PAGES</span></div><div><strong>07</strong><span>BRAND PROJECTS</span></div><div><strong>06</strong><span>DIGITAL BUILDS</span></div></div>
+<div className="hero-footnote"><span><i className="availability-dot"/> OPEN TO SELECT PROJECTS & COLLABORATIONS</span><span>REWA, INDIA <b>·</b> WORKING EVERYWHERE</span></div>
+</div>
+<div className="hero-stage hero-carousel" aria-label="Selected highlights slideshow" role="region" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}}} tabIndex="0">
+<div className="hero-stage-top"><span>SELECTED HIGHLIGHTS / 2026</span><span>0{active+1} / 0{heroHighlights.length}</span></div>
+<button className="hero-slide-preview hero-slide-preview-prev" type="button" onClick={()=>go(-1)} aria-label={'Previous highlight: '+previous.title}>
+<img src={media(previous.file)} alt="" loading="lazy"/><span>{previous.label}</span>
+</button>
+<div className={'hero-slide-frame hero-slide-frame-'+current.key} key={current.key}>
+<img ref={imageRef} className={'hero-slide-image hero-slide-image-'+current.fit} src={media(current.file)} alt={current.alt} fetchPriority={active===0?'high':'auto'} loading={active===0?'eager':'lazy'} style={{objectPosition:current.position||'center'}}/>
+<div className="hero-slide-topline"><span>{current.kind}</span><span>FIG. 0{active+1}</span></div>
+<div className="hero-carousel-caption" aria-live="polite"><div><small>{current.label}</small><h3>{current.title}</h3><p>{current.detail}</p></div><span className="hero-caption-action"><ArrowUpRight size={17}/></span></div>
+</div>
+<button className="hero-slide-preview hero-slide-preview-next" type="button" onClick={()=>go(1)} aria-label={'Next highlight: '+next.title}>
+<img src={media(next.file)} alt="" loading="lazy"/><span>{next.label}</span>
+</button>
+<div className="hero-carousel-orbit" aria-hidden="true"><span>AG</span><i/></div>
+<div className="hero-stage-bottom"><span>REAL PEOPLE. REAL PROJECTS. THOUGHTFUL EXECUTION.</span><span>REWA · INDIA</span></div>
+<div className="hero-carousel-controls" aria-label="Slideshow controls">
+<button className="hero-carousel-arrow" type="button" onClick={()=>go(-1)} aria-label="Previous highlight"><ArrowLeft size={16}/></button>
+<div className="hero-carousel-dots">{heroHighlights.map((slide,index)=><button key={slide.key} type="button" className={index===active?'is-active':''} onClick={()=>goTo(index)} aria-label={'Show highlight '+(index+1)+': '+slide.title} aria-current={index===active?'true':undefined}><span/></button>)}</div>
+<button className="hero-carousel-arrow" type="button" onClick={()=>go(1)} aria-label="Next highlight"><ArrowRight size={16}/></button>
+<span className="hero-carousel-count">0{active+1} <i>/</i> 0{heroHighlights.length}</span>
+</div>
+<div className="hero-autoplay-track" aria-hidden="true"><span key={active} className={paused?'is-paused':''}/></div>
+</div>
+</div>
+<div className="hero-scroll"><span>SCROLL TO DISCOVER</span><i/><ArrowDown size={14}/></div><div className="hero-side-index">AMBKESHWAR DIGITAL / PERSONAL PORTFOLIO</div>
+</section>;
+}
 
 function Marquee(){return <div className="marquee" aria-label="Brand strategy, content and digital growth"><div className="marquee-track">{Array.from({length:4},(_,i)=><span key={i}>STRATEGY <i>✳</i> STORYTELLING <i>✳</i> DIGITAL GROWTH <i>✳</i> CREATIVE DIRECTION <i>✳</i> HUMAN CONNECTION <i>✳</i></span>)}</div></div>;}
 
