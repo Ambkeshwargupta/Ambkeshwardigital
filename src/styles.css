@@ -3536,8 +3536,8 @@ body{background:#F8FAFC;color:#111827}
  font-weight:450;
 }
 .product-role-note p{color:#E1EAF2!important;font-weight:300}
-.section-heading-side>p,
-.section-heading>p{color:#40566D;font-weight:450}
+:is(.intro-statement,.impact-bar,.product-section,.capabilities-section,.experience-section,.about-section,.archive-section,.strategy-section,.creative-section,.notes-section,.contact-section) .section-heading-side>p,
+:is(.intro-statement,.impact-bar,.product-section,.capabilities-section,.experience-section,.about-section,.archive-section,.strategy-section,.creative-section,.notes-section,.contact-section) .section-heading>p{color:#40566D;font-weight:450}
 .intro-index,
 .section-heading-side>span,
 .impact-intro small,
