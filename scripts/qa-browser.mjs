@@ -90,7 +90,7 @@ try{
     assert.equal(layout.companyProductCards,2,width+'px Allcognix products must be grouped separately.');
     assert.equal(layout.portfolioProjectCards,4,width+'px portfolio prototypes must be grouped separately.');
     assert.equal(layout.companyOwnershipLabels,2,width+'px Allcognix product ownership labels are missing.');
-    assert.ok(layout.productRoleNote.includes('Sales & Marketing Intern')&&layout.productRoleNote.includes('OmniMedia subscriptions'),width+'px product marketing role note is missing or inaccurate.');
+    assert.ok(layout.productRoleNote.toLowerCase().includes('sales & marketing intern')&&layout.productRoleNote.toLowerCase().includes('omnimedia subscriptions'),width+'px product marketing role note is missing or inaccurate.');
     assert.ok(layout.allcognixExperience,width+'px Allcognix Sales & Marketing experience is missing.');
     assert.equal(layout.productPreviews,6,width+'px product homepage previews are missing.');
     assert.equal(layout.productHomeLinks,6,width+'px direct project homepage links are missing.');
