@@ -3674,3 +3674,22 @@ body{background:#F8FAFC;color:#111827}
  .work-section .project-visual:hover .project-device,.learning-card:hover,.credential-card:hover,.creative-card:hover,.document-row:hover{transform:none!important}
  .button-gold:before,.button-dark:before,.nav-contact:before,.floating-contact:before{display:none!important}
 }
+
+
+/* Archive copy inherited a lighter legacy color with more-specific selectors. */
+.archive-section .document-copy p{
+ color:#40566D!important;
+ font-size:10px;
+ line-height:1.7;
+ font-weight:450;
+}
+@media(max-width:760px){
+ .archive-section .document-copy p{font-size:10px;line-height:1.62}
+ .archive-section .document-copy small{font-size:7px}
+ .archive-section .document-action{font-size:7px}
+}
+@media(max-width:480px){
+ .archive-section .document-copy p{font-size:9px;line-height:1.55}
+ .archive-section .document-copy small{font-size:6.5px}
+ .archive-section .document-action{font-size:6.5px}
+}
