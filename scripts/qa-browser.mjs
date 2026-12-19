@@ -50,6 +50,9 @@ try{
       documentRows:document.querySelectorAll('.document-row').length,
       documentThumbnails:document.querySelectorAll('.document-thumb img').length,
       toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
+      approachCards:document.querySelectorAll('.approach-card').length,
+      approachVisuals:document.querySelectorAll('.approach-visual svg').length,
+      toolkitVisuals:document.querySelectorAll('.toolkit-visual svg').length,
       credentials:document.querySelectorAll('.credential-card').length,
       experienceBrands:document.querySelectorAll('.experience-brand-lockup').length,
       experienceBrandVisuals:document.querySelectorAll('.experience-brand-lockup img,.experience-brand-lockup .experience-brand-wordmark').length,
@@ -75,6 +78,9 @@ try{
     assert.equal(layout.documentRows,6,width+'px archive documents are missing.');
     assert.equal(layout.documentThumbnails,6,width+'px generated archive thumbnails are missing.');
     assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
+    assert.equal(layout.approachCards,4,width+'px approach steps are missing.');
+    assert.equal(layout.approachVisuals,4,width+'px illustrated approach visuals are missing.');
+    assert.equal(layout.toolkitVisuals,4,width+'px illustrated toolkit visuals are missing.');
     assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
     assert.equal(layout.experienceBrands,6,width+'px experience brand panels are missing.');
     assert.equal(layout.experienceBrandVisuals,6,width+'px experience brand logos or wordmarks are missing.');
