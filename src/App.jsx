@@ -305,7 +305,7 @@ const fragmentSource=[
 ' float distanceField=0.0;',
 ' bool hit=false;',
 ' vec3 position=ro;',
-' for(int i=0;i<56;i++){',
+' for(int i=0;i<44;i++){',
 '  position=ro+rd*travel;',
 '  distanceField=scene(position);',
 '  if(distanceField<.0016){hit=true;break;}',
@@ -364,7 +364,7 @@ return true;
 const resize=()=>{
 if(!gl)return;
 const rect=canvas.getBoundingClientRect();
-const areaScale=Math.min(.88,900/Math.max(1,rect.width),540/Math.max(1,rect.height));
+const areaScale=Math.min(.84,800/Math.max(1,rect.width),480/Math.max(1,rect.height));
 const ratio=Math.min(window.devicePixelRatio||1,1)*areaScale;
 const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
 if(canvas.width!==width||canvas.height!==height){
@@ -381,7 +381,7 @@ if(reduced||!isInView||!isPageVisible||raf||timer||!gl)return;
 timer=window.setTimeout(()=>{
 timer=0;
 if(isInView&&isPageVisible)raf=requestAnimationFrame(draw);
-},40);
+},44);
 };
 const draw=now=>{
 raf=0;
