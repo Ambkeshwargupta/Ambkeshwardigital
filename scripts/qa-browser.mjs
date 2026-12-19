@@ -96,9 +96,10 @@ try{
       learningCardVisualWidth:Math.round(document.querySelector('.learning-card-visual')?.getBoundingClientRect().width||0),
       approachCopyRight:document.querySelector('.approach-intro>p')?.getBoundingClientRect().right??0,
       campusPrograms:document.querySelectorAll('.campus-card').length,
-      campusProofs:document.querySelectorAll('.campus-proof-image img').length,
-      orientationProof:document.querySelectorAll('.campus-extra-image img').length,
+      campusProofs:document.querySelectorAll('.campus-proof-image .campus-email-preview').length,
+      orientationProof:document.querySelectorAll('.campus-extra-image .campus-email-preview').length,
       campusOrientation:document.querySelectorAll('.campus-extra').length,
+      campusEmailVariants:[...document.querySelectorAll('.campus-proof-image .campus-email-preview')].map(el=>[...el.classList].find(name=>name.startsWith('campus-email-'))||'').length,
       canvasCount:document.querySelectorAll('canvas').length
     }));
     assert.ok(layout.documentWidth<=width+1,width+'px viewport has horizontal overflow: '+layout.documentWidth);
@@ -155,10 +156,11 @@ try{
     assert.ok(layout.learningCardCopyWidth>160,width+'px learning card text area is too narrow: '+layout.learningCardCopyWidth);
     assert.equal(layout.providerLayoutColumns,width<=580?1:width<=1100?2:width<=1360?3:4,width+'px credential grid columns are incorrect.');
     assert.ok(layout.approachCopyRight<=width-12,width+'px approach copy is clipped at the right edge: '+layout.approachCopyRight);
-    assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
-    assert.equal(layout.campusProofs,4,width+'px original campus-selection email screenshots are missing.');
-    assert.equal(layout.orientationProof,1,width+'px original Careers360 orientation screenshot is missing.');
-    assert.equal(layout.campusOrientation,1,width+'px Careers360 orientation note is missing.');
+    assert.equal(layout.campusPrograms,4,width+'px campus selection cards are missing.');
+    assert.equal(layout.campusProofs,4,width+'px crisp campus email previews are missing.');
+    assert.equal(layout.orientationProof,1,width+'px crisp Careers360 selection preview is missing.');
+    assert.equal(layout.campusOrientation,1,width+'px Careers360 selection explanation is missing.');
+    assert.equal(layout.campusEmailVariants,4,width+'px campus email preview variants are missing.');
     assert.deepEqual(layout.missingImages,[],width+'px has missing portfolio images.');
     assert.equal(layout.canvasCount,0,'Portfolio should not load a WebGL canvas.');
     assert.deepEqual(errors,[],width+'px JavaScript errors: '+errors.join('; '));
@@ -196,16 +198,21 @@ try{
     await page.locator('.learning-provider-1 .learning-provider-action button').click();
     const dialog=page.getByRole('dialog',{name:/MongoDB · Original LinkedIn learning record/i});
     await dialog.waitFor({state:'visible'});
-    await page.waitForFunction(()=>document.querySelector('.lightbox-image img')?.naturalWidth>0);
     const state=await page.evaluate(()=>({
       heading:document.querySelector('.lightbox-caption h3')?.textContent||'',
-      imageLoaded:(document.querySelector('.lightbox-image img')?.naturalWidth||0)>0,
-      isOriginalScreenshot:document.querySelector('.lightbox-caption small')?.textContent==='ORIGINAL LINKEDIN SCREENSHOT'
+      previewVisible:Boolean(document.querySelector('.lightbox-image .credential-proof-preview')),
+      recordCount:document.querySelectorAll('.lightbox-image .credential-proof-row').length,
+      originalExpandable:Boolean(document.querySelector('.lightbox-image .credential-proof-original summary')),
+      clearlyLabelled:document.querySelector('.lightbox-image .credential-proof-note')?.textContent.includes('NOT A LINKEDIN SCREENSHOT')||false
     }));
-    assert.ok(state.heading.includes('MongoDB')&&state.imageLoaded&&state.isOriginalScreenshot,'MongoDB original evidence lightbox failed.');
+    assert.ok(state.heading.includes('MongoDB')&&state.previewVisible&&state.recordCount===8&&state.originalExpandable&&state.clearlyLabelled,'MongoDB readable credential reference preview failed.');
+    await page.locator('.credential-proof-original summary').click();
+    await page.waitForFunction(()=>document.querySelector('.credential-proof-original img')?.naturalWidth>0);
+    const originalImageLoaded=await page.evaluate(()=>document.querySelector('.credential-proof-original img')?.naturalWidth>0);
+    assert.ok(originalImageLoaded,'Unmodified original MongoDB LinkedIn screenshot could not be opened.');
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'detached'});
-    results.credentialEvidence=state;
+    results.credentialEvidence={...state,originalImageLoaded};
     await context.close();
   }
   {
