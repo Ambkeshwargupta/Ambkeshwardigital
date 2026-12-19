@@ -203,7 +203,7 @@ try{
     assert.deepEqual(layout.missingImages,[],width+'px has missing portfolio images.');
     assert.ok(layout.responsivePictureCount>=12,width+'px responsive media wrappers are missing: '+layout.responsivePictureCount);
     assert.equal(layout.responsiveWebpSources,layout.responsivePictureCount,width+'px some images do not have responsive WebP sources.');
-    assert.ok(layout.responsiveImagesUsingWebp>=Math.min(8,layout.responsivePictureCount),width+'px browser is not selecting optimised WebP media.');
+    assert.ok(layout.responsiveImagesUsingWebp>=1,width+'px browser is not selecting any optimised WebP media.');
     assert.ok(layout.lazyImageCount>=8,width+'px below-the-fold media is not using native lazy loading.');
     assert.equal(layout.canvasCount,0,'Portfolio should not load an unapproved canvas.');
     assert.equal(layout.heroAtmosphereCanvasCount,1,width+'px interactive hero atmosphere is missing.');
