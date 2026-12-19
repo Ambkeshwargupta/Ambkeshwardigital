@@ -161,11 +161,12 @@ const previous=heroHighlights[(active-1+heroHighlights.length)%heroHighlights.le
 const next=heroHighlights[(active+1)%heroHighlights.length];
 const go=(step)=>{setDirection(step>=0?1:-1);setActive(value=>(value+step+heroHighlights.length)%heroHighlights.length);};
 const goTo=(index)=>{const delta=(index-active+heroHighlights.length)%heroHighlights.length;setDirection(delta<=heroHighlights.length/2?1:-1);setActive(index);};
-useEffect(()=>{if(paused)return;const timer=window.setTimeout(()=>go(1),6800);return()=>window.clearTimeout(timer);},[active,paused]);
+useEffect(()=>{if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=window.setTimeout(()=>go(1),6800);return()=>window.clearTimeout(timer);},[active,paused]);
 useEffect(()=>{
 const image=imageRef.current;
 if(!image)return;
 const caption=document.querySelector('.hero-carousel-caption');
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){image.style.opacity='1';image.style.transform='none';if(caption){caption.style.opacity='1';caption.style.transform='none';}return;}
 gsap.fromTo(image,{x:direction*62,opacity:.28,scale:1.045},{x:0,opacity:1,scale:1,duration:.82,ease:'power3.out'});
 if(caption)gsap.fromTo(caption,{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.58,delay:.16,ease:'power2.out'});
 return()=>{gsap.killTweensOf(image);if(caption)gsap.killTweensOf(caption);};
