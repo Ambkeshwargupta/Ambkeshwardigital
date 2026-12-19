@@ -234,7 +234,7 @@ function HeroAtmosphere(){
 const canvasRef=useRef(null);
 useEffect(()=>{
 const canvas=canvasRef.current;
-if(!canvas)return;
+if(!canvas||window.matchMedia('(max-width: 760px)').matches)return;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let gl=null,program=null,buffer=null,raf=0,resizeObserver=null,lastFrame=0;
 let mouseX=.78,mouseY=.52,uniforms={};
