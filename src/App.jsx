@@ -855,8 +855,27 @@ const cleanups=[];
 const ctx=gsap.context(()=>{
 const heroTimeline=gsap.timeline({defaults:{ease:'power3.out'}});
 heroTimeline
-.fromTo('.hero-copy > *',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:.92,stagger:.085},0)
-.fromTo('.hero-stage',{y:26,autoAlpha:0,rotate:1.1},{y:0,autoAlpha:1,rotate:0,duration:1.15},.16);
+.fromTo('.hero-pretitle',{y:18,autoAlpha:0,filter:'blur(5px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:.7},0)
+.fromTo('.hero-title-line > span',{yPercent:118,rotationX:-17,filter:'blur(9px)'},{yPercent:0,rotationX:0,filter:'blur(0px)',duration:1.18,stagger:.13,ease:'power4.out'},.12)
+.fromTo('.hero-description,.hero-ctas,.hero-proof-strip,.hero-footnote',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.11,ease:'power3.out'},.48)
+.fromTo('.hero-stage',{y:42,autoAlpha:0,scale:.94,rotationY:-9,rotationX:3},{y:0,autoAlpha:1,scale:1,rotationY:0,rotationX:0,duration:1.35,ease:'power3.out'},.18);
+gsap.to('.hero-stage',{y:-42,rotationY:3.5,scale:.975,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+if(window.matchMedia('(min-width: 1100px)').matches){
+const reel=document.querySelector('[data-project-reel]');
+const track=reel?.querySelector('.project-grid');
+const progress=reel?.parentElement?.querySelector('.project-reel-progress i');
+if(reel&&track&&progress){
+const distance=()=>Math.max(0,track.scrollWidth-reel.clientWidth);
+if(distance()>80){
+const reelTimeline=gsap.timeline({scrollTrigger:{
+trigger:reel,start:'top top+=112',
+end:()=>'+='+(distance()+window.innerHeight*.62),
+pin:reel,scrub:1.05,anticipatePin:1,invalidateOnRefresh:true
+}});
+reelTimeline.to(track,{x:()=>-distance(),ease:'none'},0).to(progress,{scaleX:1,ease:'none'},0);
+gsap.fromTo('.project-reel-footer',{autoAlpha:.45},{autoAlpha:1,duration:.6,scrollTrigger:{trigger:reel,start:'top 70%',once:true}});
+}
+}
 
 const revealGroups=[
 ['.project-grid','.project-card'],
@@ -953,6 +972,7 @@ bindTilt('.learning-card','.learning-card-visual',2.4);
 bindTilt('.creative-card','.creative-card-image',2.8);
 bindTilt('.document-row','.document-thumb',2.1);
 bindTilt('.campus-proof-image','.campus-email-preview',1.8);
+bindTilt('.testimonial',null,2.4);
 
 const magneticSelector='.nav-resume,.nav-contact,.floating-contact,.learning-provider-action button,.learning-card-foot-actions a,.learning-card-foot-actions button,.product-link,.document-action,.project-case-link,.project-instagram-link,.hero-secondary';
 if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
