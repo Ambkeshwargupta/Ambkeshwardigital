@@ -876,6 +876,7 @@ reelTimeline.to(track,{x:()=>-distance(),ease:'none'},0).to(progress,{scaleX:1,e
 gsap.fromTo('.project-reel-footer',{autoAlpha:.45},{autoAlpha:1,duration:.6,scrollTrigger:{trigger:reel,start:'top 70%',once:true}});
 }
 }
+}
 
 const revealGroups=[
 ['.project-grid','.project-card'],
