@@ -67,9 +67,15 @@ try{
       experienceBrands:document.querySelectorAll('.experience-brand-lockup').length,
       experienceBrandVisuals:document.querySelectorAll('.experience-brand-lockup img,.experience-brand-lockup .experience-brand-wordmark').length,
       certificationItems:document.querySelectorAll('.learning-card').length,
-      credentialLearningNotes:document.querySelectorAll('.learning-card-copy>p').length,
+      credentialLearningNotes:document.querySelectorAll('.learning-card-takeaway p').length,
       certificationGroups:document.querySelectorAll('.learning-provider-group').length,
-      certificationProofs:document.querySelectorAll('.learning-evidence-crop').length,
+      certificationMarks:document.querySelectorAll('.learning-card-mark').length,
+      certificationIcons:document.querySelectorAll('.learning-card-mark svg').length,
+      providerEvidenceButtons:document.querySelectorAll('.learning-provider-action button').length,
+      mongodbLearningCards:document.querySelectorAll('.learning-provider-1 .learning-card').length,
+      googleCloudLearningCards:document.querySelectorAll('.learning-provider-2 .learning-card').length,
+      legacyScreenshotCrops:document.querySelectorAll('.learning-evidence-crop').length,
+      providerLayoutColumns:getComputedStyle(document.querySelector('.learning-grid'))?.gridTemplateColumns.split(' ').length||0,
       approachCopyRight:document.querySelector('.approach-intro>p')?.getBoundingClientRect().right??0,
       campusPrograms:document.querySelectorAll('.campus-card').length,
       campusProofs:document.querySelectorAll('.campus-proof-image img').length,
@@ -104,10 +110,16 @@ try{
     assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
     assert.equal(layout.experienceBrands,7,width+'px experience brand panels are missing.');
     assert.equal(layout.experienceBrandVisuals,7,width+'px experience brand logos or wordmarks are missing.');
-    assert.equal(layout.certificationItems,18,width+'px individual certification cards are missing.');
-    assert.equal(layout.credentialLearningNotes,18,width+'px certification learning notes are missing.');
-    assert.equal(layout.certificationGroups,2,width+'px certification providers are missing.');
-    assert.equal(layout.certificationProofs,18,width+'px individual LinkedIn credential evidence crops are missing.');
+    assert.equal(layout.certificationItems,18,width+'px individual learning records are missing.');
+    assert.equal(layout.credentialLearningNotes,18,width+'px learning takeaways are missing.');
+    assert.equal(layout.certificationGroups,2,width+'px provider groups are missing.');
+    assert.equal(layout.certificationMarks,18,width+'px topic marks are missing.');
+    assert.equal(layout.certificationIcons,18,width+'px topic icons are missing.');
+    assert.equal(layout.providerEvidenceButtons,2,width+'px original provider evidence controls are missing.');
+    assert.equal(layout.mongodbLearningCards,8,width+'px MongoDB records are missing.');
+    assert.equal(layout.googleCloudLearningCards,10,width+'px Google Cloud records are missing.');
+    assert.equal(layout.legacyScreenshotCrops,0,width+'px still uses repeated full-page screenshot crops.');
+    assert.equal(layout.providerLayoutColumns,width<=760?1:2,width+'px credential grid columns are incorrect.');
     assert.ok(layout.approachCopyRight<=width-12,width+'px approach copy is clipped at the right edge: '+layout.approachCopyRight);
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
     assert.equal(layout.campusProofs,4,width+'px original campus-selection email screenshots are missing.');
@@ -141,6 +153,25 @@ try{
     const third=await page.locator('.hero-carousel-caption h3').textContent();
     assert.equal(third,'Rama Cloth Store','Next-highlight preview did not advance the carousel.');
     results.heroCarousel={slides:await dots.count(),firstTitle:first.title,secondTitle:second,thirdTitle:third,portraitSrc:first.src};
+    await context.close();
+  }
+  {
+    const context=await browser.newContext({viewport:{width:1280,height:900}});
+    const page=await context.newPage();
+    await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+    await page.locator('.learning-provider-1 .learning-provider-action button').click();
+    const dialog=page.getByRole('dialog',{name:/MongoDB · Original LinkedIn learning record/i});
+    await dialog.waitFor({state:'visible'});
+    await page.waitForFunction(()=>document.querySelector('.lightbox-image img')?.naturalWidth>0);
+    const state=await page.evaluate(()=>({
+      heading:document.querySelector('.lightbox-caption h3')?.textContent||'',
+      imageLoaded:(document.querySelector('.lightbox-image img')?.naturalWidth||0)>0,
+      isOriginalScreenshot:document.querySelector('.lightbox-caption small')?.textContent==='ORIGINAL LINKEDIN SCREENSHOT'
+    }));
+    assert.ok(state.heading.includes('MongoDB')&&state.imageLoaded&&state.isOriginalScreenshot,'MongoDB original evidence lightbox failed.');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'detached'});
+    results.credentialEvidence=state;
     await context.close();
   }
   {
