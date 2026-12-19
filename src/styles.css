@@ -781,3 +781,30 @@
 /* Tight evidence windows keep each card focused on one individual credential row. */
 .learning-evidence{height:96px}
 @media(max-width:760px){.learning-evidence{height:96px}}
+
+/* Experience identity lockups — employer logos replace decorative initials. */
+.experience-brand-lockup{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:190px;max-width:74%;height:64px;padding:7px 14px;background:#F7F3EB;border:1px solid rgba(217,189,141,.56);box-shadow:0 9px 22px rgba(0,0,0,.16)}
+.experience-brand-lockup img{display:block;max-width:100%;max-height:48px;width:100%;height:100%;object-fit:contain}
+.experience-brand-wordmark{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#211C16;text-align:center}
+.experience-brand-wordmark b{font:700 17px/1 var(--sans);letter-spacing:.16em}
+.experience-brand-wordmark small{color:#8A7658;font:5px var(--mono);letter-spacing:.16em}
+.experience-brand-lockup.xportlane-wordmark{background:#F6F1E8}
+.xportlane-wordmark .experience-brand-wordmark b{font:700 17px/1 var(--sans);letter-spacing:.18em}
+.xportlane-wordmark .experience-brand-wordmark small{font-size:5px}
+.experience-brand-lockup.mentorsir-wordmark{width:154px;height:64px;background:#F6F1E8}
+.mentorsir-wordmark .experience-brand-wordmark b{font:500 39px/.82 var(--serif);letter-spacing:-.08em}
+.mentorsir-wordmark .experience-brand-wordmark small{margin-top:3px;font-size:5px;letter-spacing:.1em}
+.experience-brand-lockup.afthonia-logo{width:182px;height:64px;padding:4px 12px}
+.afthonia-logo img{max-height:54px}
+.experience-brand-lockup.evepaper-logo{width:184px;height:60px;padding:5px 11px}
+.evepaper-logo img{max-height:48px}
+.experience-brand-lockup.ilearnings-logo{width:184px;height:60px}
+.ilearnings-logo img{max-height:48px}
+.experience-brand-lockup.schola-logo{width:182px;height:60px;background:#211C16;border-color:rgba(217,189,141,.42)}
+.schola-logo img{max-height:43px;filter:brightness(.15) invert(1)}
+@media(max-width:760px){
+ .experience-brand-lockup{width:178px;height:60px;max-width:77%}
+ .experience-brand-lockup img{max-height:45px}
+ .experience-brand-lockup.mentorsir-wordmark{width:148px;height:60px}
+ .experience-brand-lockup.schola-logo{width:174px;height:58px}
+}
