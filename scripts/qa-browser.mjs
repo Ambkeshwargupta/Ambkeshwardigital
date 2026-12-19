@@ -32,6 +32,7 @@ try{
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto(baseURL,{waitUntil:'domcontentloaded',timeout:60000});
     await page.locator('.hero h1').waitFor({state:'visible'});
+    if(width>760)await page.locator('.hero-carousel').hover();
     await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2500))]));
     await page.evaluate(()=>{for(const img of document.images)img.loading='eager';});
     await page.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0),{timeout:20000}).catch(()=>{});
