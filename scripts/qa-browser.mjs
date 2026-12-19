@@ -151,7 +151,7 @@ try{
     assert.equal(layout.googleCloudLearningCards,10,width+'px Google Cloud records are missing.');
     assert.equal(layout.legacyScreenshotCrops,0,width+'px still uses repeated full-page screenshot crops.');
     assert.equal(layout.providerGroupColumns,1,width+'px learning providers must stack vertically.');
-    assert.equal(layout.learningCardDisplay,width<=580?'grid':'flex',width+'px credential cards are not using the intended image-over-copy layout.');
+    assert.equal(layout.learningCardDisplay,'flex',width+'px credential cards are not using the intended image-over-copy layout.');
     assert.ok(layout.learningCardCopyWidth>160,width+'px learning card text area is too narrow: '+layout.learningCardCopyWidth);
     assert.equal(layout.providerLayoutColumns,width<=580?1:width<=1100?2:width<=1360?3:4,width+'px credential grid columns are incorrect.');
     assert.ok(layout.approachCopyRight<=width-12,width+'px approach copy is clipped at the right edge: '+layout.approachCopyRight);
