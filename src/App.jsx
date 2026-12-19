@@ -664,8 +664,8 @@ return <div className={'campus-email-preview campus-email-'+type+(compact?' is-c
 <div className="campus-email-heading"><h4>{meta.subject}</h4><div className="campus-email-sender"><b>{meta.mark}</b><span><strong>{meta.sender}</strong><small>to Ambkeshwar</small></span><time>{meta.date}</time></div></div>
 <div className="campus-email-message">
 {type==='naukri'&&<div className="campus-mail-naukri">
-<div className="naukri-mail-brands"><img src="https://www.ieplads.com/mailers/2024_ui/naukri-campus/nc-young-turks-23aug/images/logo.png" alt="Naukri Campus" loading="lazy"/><img src="https://www.ieplads.com/mailers/2024_ui/naukri-campus/squad-30sept/images/squad.png" alt="Squad" loading="lazy"/></div>
-<img className="naukri-mail-banner" src="https://www.ieplads.com/mailers/2024_ui/naukri-campus/squad-30sept/images/banner2.jpg" alt="Naukri Campus Squad email banner" loading="lazy"/>
+<div className="naukri-mail-brands"><span className="naukri-mail-wordmark">naukri <b>CAMPUS</b></span><span className="naukri-mail-squad">YOUNG TURKS <i> / </i> CAMPUS SQUAD</span></div>
+<div className="naukri-mail-banner naukri-mail-banner-designed" role="img" aria-label="Reconstructed Naukri Campus Squad welcome banner"><span>THE CAMPUS SQUAD</span><strong>YOUR NEXT CHAPTER STARTS HERE</strong></div>
 <div className="naukri-mail-main"><h3>WELCOME<br/>TO THE SQUAD</h3><p>Out of <b>10037 applicants</b> you're one of the few who made it this far!</p><small>READY TO SHINE &amp; INSPIRE?</small><span className="naukri-mail-cta">Start your journey</span></div>
 <div className="naukri-mail-foot">You have received this mail because your e-mail ID is registered with Naukri.com. Please do not pay money to anyone who promises to find you a job.</div>
 </div>}
