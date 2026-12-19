@@ -3918,3 +3918,174 @@ body{background:#F8FAFC;color:#111827}
  .hero-editorial .hero-slide-frame,.hero-editorial .hero-slide-preview,
  .work-section .project-device,.product-preview,.creative-card-image{transition:none!important;transform:none!important}
 }
+
+
+
+/* ------------------------------------------------------------------
+   ELECTRIC REACTOR / CINEMATIC HERO BACKDROP
+   A vivid, localized plasma field behind the hero collage. The left
+   typography column remains light and readable; the portrait stays
+   above the light field while the 3D canvas adds its metallic core.
+   ------------------------------------------------------------------ */
+.hero-atmosphere{
+ z-index:0!important;
+ opacity:1!important;
+ mix-blend-mode:normal!important;
+ isolation:isolate;
+ overflow:hidden;
+}
+.hero-atmosphere:before{
+ content:"";position:absolute;z-index:0;inset:-13%;
+ pointer-events:none;transform-origin:71% 51%;
+ background:
+  radial-gradient(ellipse 31% 47% at 70% 50%,rgba(4,10,39,.94) 0%,rgba(10,24,75,.82) 24%,rgba(22,54,146,.58) 42%,rgba(20,124,203,.24) 59%,transparent 77%),
+  radial-gradient(ellipse 24% 38% at 70% 48%,rgba(0,228,255,.52),transparent 68%),
+  radial-gradient(ellipse 19% 37% at 83% 65%,rgba(185,42,255,.36),transparent 72%),
+  radial-gradient(ellipse 22% 36% at 60% 28%,rgba(39,105,255,.40),transparent 72%),
+  radial-gradient(ellipse 18% 30% at 88% 31%,rgba(0,216,255,.28),transparent 72%),
+  radial-gradient(ellipse 20% 30% at 53% 75%,rgba(81,52,239,.24),transparent 74%);
+ opacity:.98;
+ animation:hero-nebula-breathe 17s ease-in-out infinite alternate;
+}
+.hero-atmosphere:after{
+ content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
+ background:
+  repeating-conic-gradient(from 8deg at 70% 51%,
+   rgba(69,222,255,.13) 0deg .55deg,
+   transparent .8deg 16deg),
+  radial-gradient(ellipse at 70% 51%,transparent 28%,rgba(16,222,255,.15) 39%,transparent 58%),
+  radial-gradient(ellipse at 73% 50%,rgba(255,255,255,.17),transparent 2.2%);
+ -webkit-mask-image:radial-gradient(ellipse 53% 91% at 72% 51%,#000 0%,rgba(0,0,0,.85) 52%,transparent 100%);
+ mask-image:radial-gradient(ellipse 53% 91% at 72% 51%,#000 0%,rgba(0,0,0,.85) 52%,transparent 100%);
+ mix-blend-mode:screen;opacity:.56;
+ animation:hero-energy-beams 58s linear infinite;
+}
+.hero-energy-field{
+ position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden;
+}
+.hero-energy-ring{
+ position:absolute;left:70.5%;top:51%;
+ width:min(80vw,1160px);height:min(65vw,770px);
+ border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg);
+ transform-origin:center;
+}
+.hero-energy-ring-outer{
+ background:conic-gradient(from 8deg,
+  transparent 0deg 30deg,
+  rgba(0,232,255,.08) 34deg,
+  rgba(0,236,255,.96) 38deg,
+  rgba(97,103,255,.72) 42deg,
+  transparent 49deg 116deg,
+  rgba(183,77,255,.78) 123deg,
+  rgba(0,218,255,.92) 128deg,
+  transparent 134deg 226deg,
+  rgba(32,107,255,.72) 234deg,
+  rgba(0,230,255,.95) 240deg,
+  transparent 247deg 360deg);
+ -webkit-mask:radial-gradient(ellipse,transparent 65.4%,#000 66% 66.35%,transparent 67%);
+ mask:radial-gradient(ellipse,transparent 65.4%,#000 66% 66.35%,transparent 67%);
+ filter:drop-shadow(0 0 7px rgba(0,226,255,.9)) drop-shadow(0 0 25px rgba(61,92,255,.56));
+ opacity:.9;animation:hero-outer-orbit 48s linear infinite;
+}
+.hero-energy-ring-middle{
+ width:min(68vw,940px);height:min(55vw,650px);
+ transform:translate(-50%,-50%) rotate(28deg);
+ background:conic-gradient(from 178deg,
+  transparent 0 24deg,rgba(0,250,255,.92) 29deg,
+  rgba(73,110,255,.55) 34deg,transparent 42deg 150deg,
+  rgba(217,77,255,.76) 160deg,rgba(0,222,255,.92) 166deg,
+  transparent 174deg 300deg,rgba(20,128,255,.66) 306deg,transparent 315deg);
+ -webkit-mask:radial-gradient(ellipse,transparent 61.5%,#000 62.1% 62.55%,transparent 63.2%);
+ mask:radial-gradient(ellipse,transparent 61.5%,#000 62.1% 62.55%,transparent 63.2%);
+ filter:drop-shadow(0 0 8px rgba(33,209,255,.82)) drop-shadow(0 0 19px rgba(150,54,255,.42));
+ opacity:.76;animation:hero-middle-orbit 34s linear infinite reverse;
+}
+.hero-energy-ring-inner{
+ width:min(46vw,680px);height:min(38vw,470px);
+ transform:translate(-50%,-50%) rotate(-38deg);
+ border:1px solid rgba(107,232,255,.5);
+ box-shadow:0 0 12px rgba(0,222,255,.62),inset 0 0 20px rgba(32,123,255,.22);
+ opacity:.42;animation:hero-inner-orbit 29s ease-in-out infinite alternate;
+}
+.hero-energy-streak{
+ position:absolute;left:41%;width:65%;height:2px;border-radius:50%;
+ transform-origin:center;
+ background:linear-gradient(90deg,transparent,rgba(0,228,255,.14) 18%,rgba(101,214,255,.95) 48%,rgba(255,255,255,.95) 51%,rgba(135,76,255,.72) 58%,transparent 100%);
+ box-shadow:0 0 9px rgba(0,223,255,.85),0 0 24px rgba(50,101,255,.52);
+ opacity:.82;filter:blur(.25px);
+}
+.hero-energy-streak-one{top:31%;transform:rotate(-22deg);animation:hero-streak-one 10s ease-in-out infinite alternate}
+.hero-energy-streak-two{top:66%;left:49%;width:51%;transform:rotate(17deg);opacity:.65;animation:hero-streak-two 12s ease-in-out infinite alternate}
+.hero-energy-streak-three{top:48%;left:57%;width:35%;height:1px;transform:rotate(-4deg);opacity:.52;animation:hero-streak-three 8s ease-in-out infinite alternate}
+.hero-energy-core{
+ position:absolute;left:70%;top:51%;width:min(40vw,570px);aspect-ratio:1;border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:radial-gradient(circle,rgba(17,226,255,.24) 0%,rgba(33,102,255,.16) 27%,rgba(157,62,255,.12) 42%,transparent 70%);
+ filter:blur(11px);opacity:.92;animation:hero-core-pulse 7s ease-in-out infinite alternate;
+}
+.hero-energy-particles{
+ position:absolute;inset:0;opacity:.72;
+ background:
+  radial-gradient(2px 2px at 55% 20%,rgba(255,255,255,.95) 40%,transparent 100%),
+  radial-gradient(1px 1px at 62% 68%,rgba(82,238,255,.95) 40%,transparent 100%),
+  radial-gradient(2px 2px at 78% 22%,rgba(255,255,255,.9) 40%,transparent 100%),
+  radial-gradient(1px 1px at 86% 44%,rgba(116,230,255,.95) 40%,transparent 100%),
+  radial-gradient(2px 2px at 92% 76%,rgba(255,255,255,.88) 40%,transparent 100%),
+  radial-gradient(1px 1px at 69% 82%,rgba(174,114,255,.9) 40%,transparent 100%),
+  radial-gradient(1px 1px at 48% 51%,rgba(90,221,255,.8) 40%,transparent 100%),
+  radial-gradient(2px 2px at 82% 91%,rgba(255,255,255,.85) 40%,transparent 100%);
+ animation:hero-particle-glint 4.8s ease-in-out infinite alternate;
+}
+.hero-atmosphere-canvas{
+ z-index:2;opacity:1!important;
+ filter:drop-shadow(0 0 14px rgba(0,218,255,.38)) drop-shadow(0 0 34px rgba(69,64,255,.2));
+}
+@keyframes hero-nebula-breathe{
+ 0%{transform:scale(.96) translate3d(-1.2%,.4%,0)}
+ 100%{transform:scale(1.07) translate3d(1.4%,-.7%,0)}
+}
+@keyframes hero-energy-beams{to{transform:rotate(360deg)}}
+@keyframes hero-outer-orbit{
+ from{transform:translate(-50%,-50%) rotate(-22deg)}
+ to{transform:translate(-50%,-50%) rotate(338deg)}
+}
+@keyframes hero-middle-orbit{
+ from{transform:translate(-50%,-50%) rotate(28deg)}
+ to{transform:translate(-50%,-50%) rotate(388deg)}
+}
+@keyframes hero-inner-orbit{
+ from{transform:translate(-50%,-50%) rotate(-38deg) scale(.98)}
+ to{transform:translate(-50%,-50%) rotate(-18deg) scale(1.035)}
+}
+@keyframes hero-streak-one{from{translate:-3% -7px;opacity:.38}to{translate:4% 9px;opacity:.95}}
+@keyframes hero-streak-two{from{translate:3% 8px;opacity:.28}to{translate:-4% -9px;opacity:.8}}
+@keyframes hero-streak-three{from{translate:-3% 0;opacity:.2}to{translate:5% 0;opacity:.72}}
+@keyframes hero-core-pulse{from{scale:.86;opacity:.55}to{scale:1.12;opacity:1}}
+@keyframes hero-particle-glint{from{opacity:.35;translate:0 2px}to{opacity:.88;translate:0 -3px}}
+
+@media(max-width:1100px){
+ .hero-energy-ring{left:72%;width:90vw;height:74vw}
+ .hero-energy-ring-middle{width:77vw;height:62vw}
+}
+@media(max-width:760px){
+ .hero-atmosphere{opacity:.82!important}
+ .hero-atmosphere:before{
+  inset:-5%;background:
+   radial-gradient(ellipse 54% 33% at 70% 71%,rgba(4,10,39,.82),rgba(19,63,160,.5) 36%,transparent 77%),
+   radial-gradient(ellipse 42% 25% at 71% 70%,rgba(0,220,255,.3),transparent 72%),
+   radial-gradient(ellipse 30% 21% at 87% 79%,rgba(166,56,255,.22),transparent 75%);
+  animation:none;
+ }
+ .hero-atmosphere:after{opacity:.22;animation:none}
+ .hero-energy-ring{left:73%;top:72%;width:125vw;height:100vw;opacity:.55;animation:none}
+ .hero-energy-ring-middle,.hero-energy-ring-inner{display:none}
+ .hero-energy-streak{opacity:.3;animation:none}
+ .hero-energy-core{left:73%;top:72%;width:80vw;opacity:.6;filter:blur(16px);animation:none}
+ .hero-energy-particles{opacity:.42;animation:none}
+ .hero-atmosphere-canvas{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-atmosphere:before,.hero-atmosphere:after,
+ .hero-energy-ring,.hero-energy-streak,.hero-energy-core,.hero-energy-particles{animation:none!important}
+ .hero-atmosphere-canvas{display:none!important}
+}
