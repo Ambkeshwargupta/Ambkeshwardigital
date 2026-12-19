@@ -132,7 +132,7 @@ try{
     assert.equal(layout.mongodbLearningCards,8,width+'px MongoDB records are missing.');
     assert.equal(layout.googleCloudLearningCards,10,width+'px Google Cloud records are missing.');
     assert.equal(layout.legacyScreenshotCrops,0,width+'px still uses repeated full-page screenshot crops.');
-    assert.equal(layout.providerLayoutColumns,width<=500?1:width<=1050?2:width<=1360?3:4,width+'px credential grid columns are incorrect.');
+    assert.equal(layout.providerLayoutColumns,width<=760?1:width<=1050?2:3,width+'px credential grid columns are incorrect.');
     assert.ok(layout.approachCopyRight<=width-12,width+'px approach copy is clipped at the right edge: '+layout.approachCopyRight);
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
     assert.equal(layout.campusProofs,4,width+'px original campus-selection email screenshots are missing.');
