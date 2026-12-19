@@ -40,6 +40,11 @@ try{
       documentWidth:document.documentElement.scrollWidth,
       bodyWidth:document.body.scrollWidth,
       heroVisible:Boolean(document.querySelector('.hero h1')?.getBoundingClientRect().width),
+      heroCarouselCount:document.querySelectorAll('.hero-carousel').length,
+      heroMainFrames:document.querySelectorAll('.hero-slide-frame').length,
+      heroSlides:document.querySelectorAll('.hero-carousel-dots button').length,
+      heroSidePreviews:document.querySelectorAll('.hero-slide-preview').length,
+      heroInitialPortrait:document.querySelector('.hero-slide-image')?.getAttribute('src')||'',
       sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
@@ -69,6 +74,11 @@ try{
     }));
     assert.ok(layout.documentWidth<=width+1,width+'px viewport has horizontal overflow: '+layout.documentWidth);
     assert.ok(layout.heroVisible,width+'px hero heading is not visible');
+    assert.equal(layout.heroCarouselCount,1,width+'px hero highlights carousel is missing.');
+    assert.equal(layout.heroMainFrames,1,width+'px hero highlight frame is missing.');
+    assert.equal(layout.heroSlides,7,width+'px hero highlight navigation is incomplete.');
+    assert.equal(layout.heroSidePreviews,2,width+'px adjacent highlight previews are missing.');
+    assert.ok(layout.heroInitialPortrait?.includes('ambkeshwar-portrait.webp'),width+'px supplied portrait is not the opening hero image.');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
     assert.equal(layout.productCount,6,width+'px product projects are missing.');
