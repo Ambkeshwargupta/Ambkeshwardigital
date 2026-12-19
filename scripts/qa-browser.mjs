@@ -49,6 +49,11 @@ try{
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
       productCount:document.querySelectorAll('.product-card').length,
+      companyProductCards:document.querySelectorAll('.product-group-company .product-card').length,
+      portfolioProjectCards:document.querySelectorAll('.product-group-portfolio .product-card').length,
+      companyOwnershipLabels:document.querySelectorAll('.product-group-company .product-contribution-tag').length,
+      productRoleNote:document.querySelector('.product-role-note')?.innerText||'',
+      allcognixExperience:[...document.querySelectorAll('.experience-detail h3')].some(el=>el.textContent.trim()==='Allcognix'),
       productPreviews:document.querySelectorAll('.product-preview').length,
       productHomeLinks:document.querySelectorAll('.product-open-link').length,
       productPreviewLinks:document.querySelectorAll('.product-preview-link').length,
@@ -82,6 +87,11 @@ try{
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
     assert.equal(layout.productCount,6,width+'px product projects are missing.');
+    assert.equal(layout.companyProductCards,2,width+'px Allcognix products must be grouped separately.');
+    assert.equal(layout.portfolioProjectCards,4,width+'px portfolio prototypes must be grouped separately.');
+    assert.equal(layout.companyOwnershipLabels,2,width+'px Allcognix product ownership labels are missing.');
+    assert.ok(layout.productRoleNote.includes('Sales & Marketing Intern')&&layout.productRoleNote.includes('OmniMedia subscriptions'),width+'px product marketing role note is missing or inaccurate.');
+    assert.ok(layout.allcognixExperience,width+'px Allcognix Sales & Marketing experience is missing.');
     assert.equal(layout.productPreviews,6,width+'px product homepage previews are missing.');
     assert.equal(layout.productHomeLinks,6,width+'px direct project homepage links are missing.');
     assert.equal(layout.productPreviewLinks,6,width+'px clickable homepage previews are missing.');
@@ -92,8 +102,8 @@ try{
     assert.equal(layout.approachVisuals,4,width+'px illustrated approach visuals are missing.');
     assert.equal(layout.toolkitVisuals,4,width+'px illustrated toolkit visuals are missing.');
     assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
-    assert.equal(layout.experienceBrands,6,width+'px experience brand panels are missing.');
-    assert.equal(layout.experienceBrandVisuals,6,width+'px experience brand logos or wordmarks are missing.');
+    assert.equal(layout.experienceBrands,7,width+'px experience brand panels are missing.');
+    assert.equal(layout.experienceBrandVisuals,7,width+'px experience brand logos or wordmarks are missing.');
     assert.equal(layout.certificationItems,18,width+'px individual certification cards are missing.');
     assert.equal(layout.credentialLearningNotes,18,width+'px certification learning notes are missing.');
     assert.equal(layout.certificationGroups,2,width+'px certification providers are missing.');
