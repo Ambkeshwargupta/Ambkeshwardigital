@@ -180,7 +180,75 @@ return <div className={'capability-art capability-art-'+kind} aria-hidden="true"
 
 function Capabilities(){const items=[{icon:Target,visual:'strategy',title:'Strategy & audience insight',copy:'Understand the audience, offer and buying context before deciding what the brand should say.'},{icon:Clapperboard,visual:'content',title:'Content & social media',copy:'Content calendars, reels, carousels and publishing systems that give a brand a consistent voice.'},{icon:Palette,visual:'creative',title:'Creative direction',copy:'Visual consistency, campaign concepts and brand communication that feel considered, not templated.'},{icon:TrendingUp,visual:'growth',title:'Campaigns & growth',copy:'Plan, publish, review the response and improve the next iteration using practical audience signals.'},{icon:Users,visual:'outreach',title:'B2B marketing & outreach',copy:'Market research, prospect communication, LinkedIn presence and relationship-led business development.'},{icon:BookOpen,visual:'research',title:'Research & product thinking',copy:'Turn a complicated brief into a useful message, a clear experience and a product people can understand.'}];return <section className="capabilities-section section-pad" id="capabilities"><div className="section-inner"><div className="section-heading"><div><Eyebrow>04 / CAPABILITIES</Eyebrow><h2>Many disciplines.<br/><em>One clear intention.</em></h2></div><p>Good marketing is not simply more content. It is choosing the right message, making it easy to understand and giving the audience a clear next step.</p></div><div className="capability-grid">{items.map(({icon:Icon,visual,title,copy},i)=><article className={'capability-card capability-card-'+visual} data-reveal key={title}><div className="capability-card-top"><span>0{i+1} / PRACTICE</span><Icon size={20} strokeWidth={1.35}/></div><CapabilityArtwork kind={visual}/><h3>{title}</h3><p>{copy}</p><span className="capability-underline"/></article>)}</div><div className="capability-footer"><span>UNDERSTAND BEFORE CREATING.</span><span>CLARITY BEFORE CONTENT.</span><span>RELATIONSHIPS BEFORE REACH.</span></div></div></section>;}
 
-function Approach(){const items=[['01','Understand','Start with the business, the customer, its offer and the context it competes in.'],['02','Find the angle','Clarify the message, audience and the reason someone should choose the brand.'],['03','Create with intent','Turn the direction into useful content, campaigns, stories and conversations.'],['04','Learn & improve','Review what the audience responds to, keep what works and improve the next iteration.']];return <section className="approach-section section-pad" id="approach"><div className="section-inner"><div className="approach-intro"><Eyebrow>THE APPROACH</Eyebrow><h2>A better way<br/><em>to move forward.</em></h2><p>Simple, collaborative and grounded in the real needs of the business. Every step should make the next one clearer.</p></div><div className="approach-grid">{items.map(([n,t,c])=><article className="approach-card" data-reveal key={n}><span>{n}</span><i><ArrowUpRight size={17}/></i><h3>{t}</h3><p>{c}</p></article>)}</div></div></section>;}
+function ApproachVisual({kind}){
+const art={
+understand:<svg viewBox="0 0 320 150" role="presentation">
+<circle className="draw-path orbit-ring" cx="158" cy="75" r="56" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle className="draw-path" cx="158" cy="75" r="38" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".55"/>
+<path className="draw-path" d="M158 11V39M158 111V139M94 75H122M194 75H222M113 30L132 49M184 101L203 120M203 30L184 49M132 101L113 120" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".6"/>
+<path className="draw-path" d="M124 87C132 73 145 67 158 67C171 67 184 73 192 87" fill="none" stroke="currentColor" strokeWidth="1.3" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle cx="158" cy="57" r="10" fill="none" stroke="currentColor" strokeWidth="1.3"/>
+<path d="M140 96C143 84 149 79 158 79C167 79 173 84 176 96" fill="none" stroke="currentColor" strokeWidth="1.3"/>
+<circle className="reveal-node" cx="92" cy="40" r="4" fill="#D9BD8D"/><circle className="reveal-node" cx="229" cy="48" r="3" fill="#D9BD8D"/><circle className="reveal-node" cx="210" cy="119" r="4" fill="#D9BD8D"/>
+<path d="M30 34H80M240 106H292" stroke="currentColor" strokeWidth=".8" opacity=".35"/>
+<text x="30" y="25" className="art-label">LISTEN FIRST</text><text x="239" y="96" className="art-label">OBSERVE</text>
+</svg>,
+angle:<svg viewBox="0 0 320 150" role="presentation">
+<path className="draw-path" d="M37 42L140 68L283 25M37 112L140 84L283 123" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".6"/>
+<path className="draw-path prism-edge" d="M160 29L206 75L160 121L114 75Z" fill="rgba(217,189,141,.10)" stroke="currentColor" strokeWidth="1.2" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<path d="M160 29V121M114 75H206" stroke="currentColor" strokeWidth=".7" opacity=".3"/>
+<path className="draw-path" d="M37 42L113 75M37 112L113 75M207 75L283 25M207 75L283 123" fill="none" stroke="#D9BD8D" strokeWidth="1.2" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle className="reveal-node" cx="37" cy="42" r="5" fill="#D9BD8D"/><circle className="reveal-node" cx="37" cy="112" r="5" fill="#D9BD8D"/><circle className="reveal-node" cx="283" cy="25" r="5" fill="#D9BD8D"/><circle className="reveal-node" cx="283" cy="123" r="5" fill="#D9BD8D"/>
+<circle cx="160" cy="75" r="12" fill="#D9BD8D"/><path d="M155 75H165M160 70V80" stroke="#211C16" strokeWidth="1.2"/>
+<text x="18" y="27" className="art-label">AUDIENCE</text><text x="18" y="136" className="art-label">NEED</text><text x="252" y="14" className="art-label">VALUE</text><text x="249" y="143" className="art-label">MESSAGE</text>
+</svg>,
+create:<svg viewBox="0 0 320 150" role="presentation">
+<rect x="58" y="20" width="142" height="105" rx="1" fill="rgba(217,189,141,.06)" stroke="currentColor" strokeWidth="1" transform="rotate(-5 58 20)"/>
+<rect x="85" y="29" width="156" height="105" rx="1" fill="#30281F" stroke="#D9BD8D" strokeWidth="1"/>
+<rect x="98" y="41" width="56" height="79" fill="#B99A6C" opacity=".72"/>
+<path d="M106 106L123 81L139 96L154 75" fill="none" stroke="#F6F1E8" strokeWidth="1.1"/>
+<circle cx="120" cy="59" r="6" fill="#F6F1E8" opacity=".9"/>
+<path d="M169 46H226M169 57H211M169 68H220" stroke="#D9BD8D" strokeWidth="1.1" opacity=".8"/>
+<path d="M169 85H226M169 93H217M169 101H228" stroke="#F6F1E8" strokeWidth=".8" opacity=".35"/>
+<circle cx="210" cy="78" r="13" fill="#D9BD8D"/><path d="M207 71L217 78L207 85Z" fill="#211C16"/>
+<path className="draw-path" d="M42 130H278" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".45"/>
+<circle className="reveal-node" cx="43" cy="130" r="3" fill="#D9BD8D"/><circle className="reveal-node" cx="278" cy="130" r="3" fill="#D9BD8D"/>
+<text x="26" y="17" className="art-label">IDEA → EXECUTION</text>
+</svg>,
+improve:<svg viewBox="0 0 320 150" role="presentation">
+<path d="M42 27V120H284" fill="none" stroke="currentColor" strokeWidth=".8" opacity=".4"/>
+<path d="M42 49H284M42 73H284M42 97H284" fill="none" stroke="currentColor" strokeWidth=".6" opacity=".16"/>
+<rect x="67" y="82" width="18" height="38" fill="#8C7657" opacity=".7"/><rect x="105" y="67" width="18" height="53" fill="#A88B61" opacity=".82"/><rect x="143" y="54" width="18" height="66" fill="#B99A6C"/><rect x="181" y="35" width="18" height="85" fill="#D9BD8D"/>
+<path className="draw-path" d="M48 88C81 86 94 72 114 77S153 61 171 55S215 35 236 27" fill="none" stroke="#F6F1E8" strokeWidth="1.5" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<path d="M228 26L239 25L235 36" fill="none" stroke="#F6F1E8" strokeWidth="1.5"/>
+<circle className="reveal-node" cx="236" cy="27" r="4" fill="#D9BD8D"/>
+<rect x="239" y="86" width="45" height="25" rx="12" fill="rgba(217,189,141,.12)" stroke="#D9BD8D" strokeWidth=".8"/>
+<text x="261" y="102" textAnchor="middle" className="art-label">LEARN</text>
+<text x="42" y="15" className="art-label">TEST · MEASURE · REFINE</text>
+</svg>
+};
+return <div className={'approach-visual approach-visual-'+kind} aria-hidden="true"><div className="approach-visual-glow"/>{art[kind]}<span className="approach-visual-index">FIELD NOTE / {kind==='understand'?'A':kind==='angle'?'B':kind==='create'?'C':'D'}</span></div>;
+}
+
+function Approach(){
+const items=[
+{n:'01',kind:'understand',title:'Understand',copy:'Start with the business, the customer, its offer and the context it competes in.'},
+{n:'02',kind:'angle',title:'Find the angle',copy:'Clarify the message, audience and the reason someone should choose the brand.'},
+{n:'03',kind:'create',title:'Create with intent',copy:'Turn the direction into useful content, campaigns, stories and conversations.'},
+{n:'04',kind:'improve',title:'Learn & improve',copy:'Review what the audience responds to, keep what works and improve the next iteration.'}
+];
+return <section className="approach-section section-pad" id="approach"><div className="section-inner">
+<div className="approach-intro"><Eyebrow>THE APPROACH</Eyebrow><h2>A better way<br/><em>to move forward.</em></h2><p>Simple, collaborative and grounded in the real needs of the business. Every step should make the next one clearer.</p></div>
+<div className="approach-flowline"><span>THE WORKING SEQUENCE</span><span>OBSERVE <i>→</i> POSITION <i>→</i> CREATE <i>→</i> REFINE</span></div>
+<div className="approach-grid">{items.map(item=><article className={'approach-card approach-card-'+item.kind} data-reveal key={item.n}>
+<div className="approach-card-top"><span>{item.n}</span><i><ArrowUpRight size={16}/></i></div>
+<ApproachVisual kind={item.kind}/>
+<div className="approach-card-copy"><h3>{item.title}</h3><p>{item.copy}</p></div>
+</article>)}</div>
+<div className="approach-signature"><span>THE PRINCIPLE</span><b>Clarity first. Creative second. Progress always.</b><i>AG / 2026</i></div>
+</div></section>;
+}
+
 
 function ExperienceBrand({item}){
 const [failed,setFailed]=useState(false);
@@ -216,8 +284,72 @@ return <section className="campus-section section-pad" id="campus"><div classNam
 
 function About(){return <section className="about-section section-pad" id="about"><div className="section-inner about-layout"><div className="about-collage" data-reveal><div className="about-collage-frame"><Img file="creator/her-voice-media.jpg" alt="HER VOICE Media profile and content" /><span>OWN MEDIA / 01</span></div><div className="about-collage-small"><Img file="designs/apple-concept.jpg" alt="Apple-inspired creative practice design"/><span>CREATIVE PRACTICE / 02</span></div><div className="about-collage-label"><b>AG</b><span>THE PERSON<br/>BEHIND THE WORK</span></div></div><div className="about-copy" data-reveal><Eyebrow>07 / A LITTLE ABOUT ME</Eyebrow><h2>Marketing at heart.<br/>Building by <em>curiosity.</em></h2><p className="about-lead">I’m Ambkeshwar — a digital marketer and B.Tech CSE (AI & Data Science) student at SATI, Vidisha.</p><p>My work sits where digital growth, clear communication and practical technology meet. I enjoy understanding what makes a brand matter to people, then translating that into content, campaigns and useful digital experiences.</p><p>From local business pages to B2B outreach, creator content and early-stage product work, I’ve learned that the best marketing is human first and platform second.</p><div className="about-facts"><div><small>EDUCATION</small><strong>B.Tech · Computer Science & Engineering</strong><span>AI & Data Science · SATI, Vidisha</span></div><div><small>BASED IN</small><strong>Rewa, Madhya Pradesh</strong><span>Working across India and beyond</span></div></div><a className="text-link" href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <ArrowUpRight size={15}/></a></div></div></section>;}
 
-function Toolkit(){return <section className="toolkit-section section-pad" id="toolkit"><div className="section-inner"><div className="section-heading"><div><Eyebrow>08 / THE TOOLKIT</Eyebrow><h2>What I bring<br/><em>to the work.</em></h2></div><p>A practical mix of audience understanding, creative production, research and digital tools. The aim is always to make the work clearer and more useful.</p></div><div className="toolkit-grid">{skills.map(group=><article className="toolkit-panel" data-reveal key={group.n}><div className="toolkit-panel-top"><span>{group.n}</span><small>DISCIPLINE</small></div><h3>{group.title}</h3><div className="skill-tags">{group.items.map(skill=><span key={skill}>{skill}</span>)}</div></article>)}</div></div></section>;}
+function ToolkitVisual({kind}){
+const art={
+marketing:<svg viewBox="0 0 300 146" role="presentation">
+<circle className="orbit-ring draw-path" cx="150" cy="72" r="50" fill="none" stroke="currentColor" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle cx="150" cy="72" r="33" fill="rgba(217,189,141,.06)" stroke="currentColor" strokeWidth=".8" opacity=".6"/>
+<path d="M150 72L150 23A49 49 0 0 1 192 47Z" fill="#D9BD8D" opacity=".88"/>
+<circle cx="150" cy="72" r="10" fill="#211C16" stroke="#D9BD8D" strokeWidth="1"/>
+<path d="M145 72H155M150 67V77" stroke="#D9BD8D" strokeWidth="1"/>
+<rect x="24" y="28" width="46" height="25" rx="1" fill="#2C251D" stroke="#8E7754" strokeWidth=".8"/><text x="47" y="44" textAnchor="middle" className="art-label art-label-dark">AUDIENCE</text>
+<rect x="229" y="21" width="45" height="25" rx="1" fill="#2C251D" stroke="#8E7754" strokeWidth=".8"/><text x="251" y="37" textAnchor="middle" className="art-label art-label-dark">SIGNAL</text>
+<rect x="211" y="107" width="63" height="25" rx="1" fill="#2C251D" stroke="#8E7754" strokeWidth=".8"/><text x="242" y="123" textAnchor="middle" className="art-label art-label-dark">GROWTH</text>
+<path className="draw-path" d="M70 40L106 57M229 35L194 57M211 115L190 95" stroke="#D9BD8D" strokeWidth=".8" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<circle className="reveal-node" cx="150" cy="22" r="3" fill="#D9BD8D"/>
+<text x="24" y="116" className="art-label">STRATEGY / 01</text>
+</svg>,
+creative:<svg viewBox="0 0 300 146" role="presentation">
+<rect x="35" y="21" width="148" height="102" fill="#D9BD8D" opacity=".16" stroke="#D9BD8D" strokeWidth=".8" transform="rotate(-6 35 21)"/>
+<rect x="62" y="20" width="155" height="104" fill="#332A20" stroke="#D9BD8D" strokeWidth=".9"/>
+<rect x="73" y="31" width="61" height="82" fill="#B99A6C" opacity=".75"/>
+<path d="M81 99L99 68L116 83L133 56" stroke="#F6F1E8" fill="none" strokeWidth="1.1"/>
+<circle cx="95" cy="47" r="6" fill="#F6F1E8" opacity=".9"/>
+<text x="145" y="51" className="toolkit-art-type">Aa</text>
+<path d="M147 66H204M147 76H194M147 86H200M147 96H188" stroke="#F6F1E8" strokeWidth="1" opacity=".6"/>
+<circle cx="199" cy="105" r="13" fill="#D9BD8D"/><path d="M196 98L206 105L196 112Z" fill="#211C16"/>
+<path className="draw-path" d="M27 130H273" stroke="currentColor" strokeWidth=".8" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset="1" opacity=".4"/>
+<text x="24" y="14" className="art-label">COMPOSITION / RHYTHM / STORY</text>
+</svg>,
+technology:<svg viewBox="0 0 300 146" role="presentation">
+<rect x="33" y="19" width="158" height="108" fill="#29231C" stroke="#8F7858" strokeWidth=".9"/>
+<path d="M33 35H191" stroke="#8F7858" strokeWidth=".8"/>
+<circle cx="44" cy="27" r="2" fill="#D9BD8D"/><circle cx="52" cy="27" r="2" fill="#8F7858"/><circle cx="60" cy="27" r="2" fill="#8F7858"/>
+<path d="M51 55L62 64L51 73M73 73H109M51 88L62 97L51 106" fill="none" stroke="#D9BD8D" strokeWidth="1.2"/>
+<path d="M77 55H137M77 88H157M77 106H125" stroke="#F6F1E8" strokeWidth=".9" opacity=".4"/>
+<rect x="176" y="48" width="91" height="64" fill="#3B3023" stroke="#D9BD8D" strokeWidth="1"/>
+<circle className="reveal-node" cx="220" cy="80" r="17" fill="none" stroke="#D9BD8D" strokeWidth="1"/>
+<circle className="reveal-node" cx="220" cy="80" r="5" fill="#D9BD8D"/>
+<path className="draw-path" d="M191 70L203 77M191 94L203 84M220 48V33M220 112V125" fill="none" stroke="#D9BD8D" strokeWidth=".9" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+<text x="34" y="14" className="art-label">SYSTEMS / MODELS / TOOLS</text>
+</svg>,
+research:<svg viewBox="0 0 300 146" role="presentation">
+<rect x="34" y="29" width="125" height="91" fill="#3A3024" stroke="#927B59" strokeWidth=".8" transform="rotate(-5 34 29)"/>
+<rect x="59" y="20" width="125" height="96" fill="#2A241D" stroke="#D9BD8D" strokeWidth=".9"/>
+<path d="M73 39H165M73 49H152M73 59H158" stroke="#D9BD8D" strokeWidth=".9" opacity=".65"/>
+<rect x="73" y="70" width="29" height="30" fill="#B99A6C" opacity=".7"/>
+<path d="M109 95L119 85L131 91L145 77L165 88" fill="none" stroke="#F6F1E8" strokeWidth="1.1"/>
+<circle cx="214" cy="56" r="24" fill="none" stroke="#D9BD8D" strokeWidth="1.2"/><path d="M231 74L253 96" stroke="#D9BD8D" strokeWidth="2" strokeLinecap="round"/>
+<path d="M201 56H227M214 43V69" stroke="#D9BD8D" strokeWidth=".7" opacity=".5"/>
+<rect x="189" y="109" width="75" height="20" rx="10" fill="rgba(217,189,141,.10)" stroke="#8E7754" strokeWidth=".8"/>
+<text x="226" y="122" className="art-label" textAnchor="middle">INSIGHT</text>
+<path className="draw-path" d="M183 76L194 76L201 68" fill="none" stroke="#D9BD8D" strokeWidth="1" pathLength="1" strokeDasharray="1" strokeDashoffset="1"/>
+</svg>
+};
+return <div className={'toolkit-visual toolkit-visual-'+kind} aria-hidden="true"><div className="toolkit-visual-glow"/>{art[kind]}<span className="toolkit-visual-caption">{kind==='marketing'?'AUDIENCE → MOMENTUM':kind==='creative'?'IDEA → EXPRESSION':kind==='technology'?'TOOLS → APPLICATION':'QUESTION → INSIGHT'}</span></div>;
+}
 
+function Toolkit(){return <section className="toolkit-section section-pad" id="toolkit"><div className="section-inner">
+<div className="section-heading"><div><Eyebrow>08 / THE TOOLKIT</Eyebrow><h2>What I bring<br/><em>to the work.</em></h2></div><p>A practical mix of audience understanding, creative production, research and digital tools. The aim is always to make the work clearer and more useful.</p></div>
+<div className="toolkit-grid">{skills.map((group,i)=><article className={'toolkit-panel toolkit-panel-'+group.n} data-reveal key={group.n}>
+<div className="toolkit-panel-top"><span>{group.n}</span><small>DISCIPLINE / 0{i+1}</small></div>
+<ToolkitVisual kind={['marketing','creative','technology','research'][i]}/>
+<h3>{group.title}</h3>
+<div className="skill-tags">{group.items.map(skill=><span key={skill}>{skill}</span>)}</div>
+</article>)}</div>
+<div className="toolkit-footnote"><span>CRAFT IS A MIX OF JUDGEMENT AND TOOLS.</span><span>THE RIGHT TOOL. THE RIGHT REASON.</span></div>
+</div></section>;
+}
 function Archive(){return <section className="archive-section section-pad" id="archive"><div className="section-inner"><div className="section-heading"><div><Eyebrow>09 / THE ARCHIVE</Eyebrow><h2>Work behind<br/><em>the work.</em></h2></div><p>Reels, research, campaign documents and supporting material. A closer look at how the thinking gets made.</p></div><div className="archive-visuals">{creative.map((item,i)=><a className="archive-visual" href={item.href} target="_blank" rel="noreferrer" key={item.n}><div className="archive-visual-image" data-cursor="OPEN"><Img file={item.image} alt={item.brand+' '+item.title}/><span>{item.type}</span><i><ArrowUpRight size={18}/></i></div><div className="archive-visual-info"><small>{item.n} / SELECTED CREATIVE</small><h3>{item.brand} <em>{item.title}</em></h3><span>VIEW WORK <ArrowUpRight size={13}/></span></div></a>)}</div><div className="document-list"><div className="document-list-head"><span>DOCUMENTS, RESEARCH & REPORTS</span><span>OPEN ORIGINAL FILE ↗</span></div>{archive.map(item=><a className="document-row" href={item.href} target="_blank" rel="noreferrer" key={item.n}><span className="document-number">{item.n}</span><div className="document-thumb" data-cursor="OPEN FILE"><Img file={item.image} alt={item.alt}/><span>OPEN ORIGINAL <ArrowUpRight size={12}/></span></div><div className="document-copy"><small>{item.kind}</small><h3>{item.title}</h3><p>{item.description}</p></div><span className="document-action">{item.action} <ArrowUpRight size={15}/></span></a>)}</div></div></section>;}
 
 function Lightbox({item,onClose}){const close=useRef(null);useEffect(()=>{const prev=document.activeElement;document.body.classList.add('modal-open');const id=requestAnimationFrame(()=>close.current?.focus());const key=e=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',key);return()=>{cancelAnimationFrame(id);window.removeEventListener('keydown',key);document.body.classList.remove('modal-open');prev?.focus?.();};},[onClose]);return <div className="lightbox" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><div className="lightbox-card" role="dialog" aria-modal="true" aria-label={item.title}><div className="lightbox-head"><span>{item.kicker||'AMBKESHWAR DIGITAL / THE ARCHIVE'}</span><button ref={close} onClick={onClose} aria-label="Close preview"><X/></button></div><div className="lightbox-image"><Img file={item.image} alt={item.alt||item.title}/></div><div className="lightbox-caption"><div><small>{item.type||'SELECTED WORK'}</small><h3>{item.title}</h3></div>{item.href&&<a href={item.href} target="_blank" rel="noreferrer">OPEN ORIGINAL <ArrowUpRight size={14}/></a>}</div></div></div>;}
@@ -256,6 +388,29 @@ return <section className="contact-section section-pad" id="contact"><div classN
 
 function Footer(){return <footer className="site-footer"><div className="section-inner"><div className="footer-top"><div><Mark/><p>Clear thinking. Thoughtful content.<br/>Meaningful digital momentum.</p></div><div className="footer-links"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram <ArrowUpRight size={12}/></a><a href="https://github.com/ambkeshwargupta" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={12}/></a><a href={'mailto:'+email}><Mail size={15}/> Email <ArrowUpRight size={12}/></a><a href={resumeUrl} download><Download size={14}/> Résumé</a></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© 2026 AMBKESHWAR GUPTA</span><span>REWA · MADHYA PRADESH · INDIA</span><span>AMBKESHWAR DIGITAL</span></div></div></footer>;}
 
-function Motion(){useEffect(()=>{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=gsap.context(()=>{gsap.fromTo('.hero-copy > *',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:1,stagger:.09,ease:'power3.out',delay:.15});gsap.fromTo('.hero-stage',{y:22,autoAlpha:0,rotate:1},{y:0,autoAlpha:1,rotate:0,duration:1.15,ease:'power3.out',delay:.28});gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:23,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 89%',once:true}}));gsap.utils.toArray('.section-heading,.approach-intro,.experience-intro,.strategy-intro').forEach(el=>gsap.fromTo(el,{y:20,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));});return()=>ctx.revert();},[]);return null;}
+function Motion(){useEffect(()=>{
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const ctx=gsap.context(()=>{
+gsap.fromTo('.hero-copy > *',{y:30,autoAlpha:0},{y:0,autoAlpha:1,duration:1,stagger:.09,ease:'power3.out',delay:.15});
+gsap.fromTo('.hero-stage',{y:22,autoAlpha:0,rotate:1},{y:0,autoAlpha:1,rotate:0,duration:1.15,ease:'power3.out',delay:.28});
+gsap.utils.toArray('[data-reveal]').forEach(el=>gsap.fromTo(el,{y:23,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 89%',once:true}}));
+gsap.utils.toArray('.section-heading,.approach-intro,.experience-intro,.strategy-intro').forEach(el=>gsap.fromTo(el,{y:20,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+gsap.utils.toArray('.approach-visual,.toolkit-visual').forEach((visual,index)=>{
+const paths=visual.querySelectorAll('.draw-path');
+const nodes=visual.querySelectorAll('.reveal-node');
+if(paths.length)gsap.to(paths,{strokeDashoffset:0,duration:1.45,stagger:.07,ease:'power2.inOut',scrollTrigger:{trigger:visual,start:'top 88%',once:true}});
+if(nodes.length)gsap.fromTo(nodes,{scale:.35,transformOrigin:'50% 50%',autoAlpha:0},{scale:1,autoAlpha:1,duration:.65,stagger:.1,ease:'back.out(1.6)',scrollTrigger:{trigger:visual,start:'top 85%',once:true,delay:index*.04}});
+});
+gsap.utils.toArray('.approach-card,.toolkit-panel').forEach((card,index)=>{
+const visual=card.querySelector('.approach-visual,.toolkit-visual');
+if(!visual)return;
+card.addEventListener('mouseenter',()=>gsap.to(visual,{y:-3,duration:.35,ease:'power2.out',overwrite:true}));
+card.addEventListener('mouseleave',()=>gsap.to(visual,{y:0,duration:.5,ease:'power3.out',overwrite:true}));
+});
+gsap.to('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring',{rotation:360,transformOrigin:'50% 50%',duration:34,ease:'none',repeat:-1});
+gsap.utils.toArray('.hero-float-card').forEach((el,i)=>gsap.to(el,{y:i?'-=8':'=8',duration:4+i*.7,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+});
+return()=>ctx.revert();
+},[]);return null;}
 
 export default function App(){return <div className="app-shell"><IntroLoader/><CustomCursor/><ReadingLine/><Motion/><Header/><main><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><FieldNotes/><Ready/><Contact/></main><Footer/><a className="floating-contact" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Ambkeshwar on WhatsApp"><MessageCircle size={17}/><span>LET’S TALK</span></a></div>;}
