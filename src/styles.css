@@ -3375,3 +3375,47 @@ body{background:#F8FAFC;color:#111827}
  }
  .project-reel-footer{display:none!important}
 }
+
+
+/* Stronger separation around white issuer artwork on the credentials surface. */
+.credentials-section .learning-card-visual.learning-card-badge-visual{
+ background:linear-gradient(145deg,#CFDCE8,#E2EAF2 58%,#C8D6E3);
+ border:1px solid #AEBECD;border-bottom:1px solid #A8BACB;
+ padding:14px;
+}
+.credentials-section .learning-badge-image{
+ width:calc(100% - 12px);height:calc(100% - 12px);
+ padding:6px;background:#FFFFFF;border:1px solid #B8C7D5;
+ box-shadow:0 9px 24px rgba(21,45,69,.13);
+}
+.credentials-section .learning-card-visual-top b,
+.credentials-section .learning-card-visual-top span{
+ border-color:#B5C4D2;background:#FFFFFF;color:#334A60;
+ box-shadow:0 3px 9px rgba(16,40,63,.1);
+}
+.credentials-section .learning-card-visual-top span{color:#174FA5}
+
+/* Pointer spotlight follows the actual pointer position on desktop cards. */
+.project-card,.learning-card,.testimonial{position:relative;isolation:isolate}
+.project-card:after,.learning-card:after,.testimonial:after{
+ content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;pointer-events:none;
+ opacity:0;transition:opacity .28s ease;
+}
+.project-card:after,.testimonial:after{
+ background:radial-gradient(390px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(63,205,224,.16),transparent 68%);
+}
+.learning-card:after{
+ background:radial-gradient(330px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(37,99,235,.10),transparent 70%);
+}
+.project-card.has-pointer-spotlight:after,.learning-card.has-pointer-spotlight:after,.testimonial.has-pointer-spotlight:after{opacity:1}
+.project-card>* ,.learning-card>* ,.testimonial>*{position:relative;z-index:1}
+.testimonial:before{z-index:0}
+
+/* The card text and controls sit above the spotlight paint layer. */
+.testimonial-mark,.testimonial>p,.testimonial-by{z-index:1}
+@media(hover:none),(pointer:coarse){
+ .project-card:after,.learning-card:after,.testimonial:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-card:after,.learning-card:after,.testimonial:after{display:none}
+}
