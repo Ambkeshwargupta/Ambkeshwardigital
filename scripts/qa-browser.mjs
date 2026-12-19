@@ -48,6 +48,11 @@ try{
       sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       projectCount:document.querySelectorAll('.project-card').length,
+      projectPhones:document.querySelectorAll('.project-device').length,
+      projectProfileImages:document.querySelectorAll('.project-device-screen img').length,
+      instagramProfileLinks:document.querySelectorAll('.project-instagram-link').length,
+      profileScreenshotFit:getComputedStyle(document.querySelector('.project-device-screen img')||document.body).objectFit,
+      profilePhoneAspect:getComputedStyle(document.querySelector('.project-device')||document.body).aspectRatio,
       productCount:document.querySelectorAll('.product-card').length,
       companyProductCards:document.querySelectorAll('.product-group-company .product-card').length,
       portfolioProjectCards:document.querySelectorAll('.product-group-portfolio .product-card').length,
@@ -69,8 +74,10 @@ try{
       certificationItems:document.querySelectorAll('.learning-card').length,
       credentialLearningNotes:document.querySelectorAll('.learning-card-takeaway p').length,
       certificationGroups:document.querySelectorAll('.learning-provider-group').length,
-      certificationMarks:document.querySelectorAll('.learning-card-mark').length,
-      certificationIcons:document.querySelectorAll('.learning-card-mark svg').length,
+      credentialThumbnails:document.querySelectorAll('.learning-card-visual').length,
+      credentialVisualNotes:document.querySelectorAll('.learning-visual-note').length,
+      mongodbThumbnailSheet:getComputedStyle(document.querySelector('.learning-provider-1 .learning-card-visual')||document.body).backgroundImage,
+      googleCloudThumbnailSheet:getComputedStyle(document.querySelector('.learning-provider-2 .learning-card-visual')||document.body).backgroundImage,
       providerEvidenceButtons:document.querySelectorAll('.learning-provider-action button').length,
       mongodbLearningCards:document.querySelectorAll('.learning-provider-1 .learning-card').length,
       googleCloudLearningCards:document.querySelectorAll('.learning-provider-2 .learning-card').length,
@@ -92,6 +99,10 @@ try{
     assert.ok(layout.heroInitialPortrait?.includes('ambkeshwar-portrait.webp'),width+'px supplied portrait is not the opening hero image.');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
+    assert.equal(layout.projectPhones,7,width+'px original Instagram profile device previews are missing.');
+    assert.equal(layout.projectProfileImages,7,width+'px complete Instagram profile screenshots are missing.');
+    assert.equal(layout.instagramProfileLinks,7,width+'px direct Instagram profile links are missing.');
+    assert.equal(layout.profileScreenshotFit,'contain',width+'px profile screenshot is cropped instead of fully visible.');
     assert.equal(layout.productCount,6,width+'px product projects are missing.');
     assert.equal(layout.companyProductCards,2,width+'px Allcognix products must be grouped separately.');
     assert.equal(layout.portfolioProjectCards,4,width+'px portfolio prototypes must be grouped separately.');
@@ -113,13 +124,15 @@ try{
     assert.equal(layout.certificationItems,18,width+'px individual learning records are missing.');
     assert.equal(layout.credentialLearningNotes,18,width+'px learning takeaways are missing.');
     assert.equal(layout.certificationGroups,2,width+'px provider groups are missing.');
-    assert.equal(layout.certificationMarks,18,width+'px topic marks are missing.');
-    assert.equal(layout.certificationIcons,18,width+'px topic icons are missing.');
+    assert.equal(layout.credentialThumbnails,18,width+'px individual topic thumbnails are missing.');
+    assert.equal(layout.credentialVisualNotes,2,width+'px thumbnail disclosure notes are missing.');
+    assert.ok(layout.mongodbThumbnailSheet.includes('mongodb-thumbnails.webp'),width+'px MongoDB visual sheet is missing.');
+    assert.ok(layout.googleCloudThumbnailSheet.includes('google-cloud-thumbnails.webp'),width+'px Google Cloud visual sheet is missing.');
     assert.equal(layout.providerEvidenceButtons,2,width+'px original provider evidence controls are missing.');
     assert.equal(layout.mongodbLearningCards,8,width+'px MongoDB records are missing.');
     assert.equal(layout.googleCloudLearningCards,10,width+'px Google Cloud records are missing.');
     assert.equal(layout.legacyScreenshotCrops,0,width+'px still uses repeated full-page screenshot crops.');
-    assert.equal(layout.providerLayoutColumns,width<=760?1:2,width+'px credential grid columns are incorrect.');
+    assert.equal(layout.providerLayoutColumns,width<=500?1:width<=1050?2:width<=1360?3:4,width+'px credential grid columns are incorrect.');
     assert.ok(layout.approachCopyRight<=width-12,width+'px approach copy is clipped at the right edge: '+layout.approachCopyRight);
     assert.equal(layout.campusPrograms,4,width+'px campus selections are missing.');
     assert.equal(layout.campusProofs,4,width+'px original campus-selection email screenshots are missing.');
