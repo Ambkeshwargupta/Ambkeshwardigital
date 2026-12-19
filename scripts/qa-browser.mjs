@@ -57,7 +57,7 @@ try{
       companyProductCards:document.querySelectorAll('.product-group-company .product-card').length,
       portfolioProjectCards:document.querySelectorAll('.product-group-portfolio .product-card').length,
       companyOwnershipLabels:document.querySelectorAll('.product-group-company .product-contribution-tag').length,
-      productRoleNote:document.querySelector('.product-role-note')?.innerText||'',
+      productRoleNote:document.querySelector('.product-role-note')?.textContent||'',
       allcognixExperience:[...document.querySelectorAll('.experience-detail h3')].some(el=>el.textContent.trim()==='Allcognix'),
       productPreviews:document.querySelectorAll('.product-preview').length,
       productHomeLinks:document.querySelectorAll('.product-open-link').length,
