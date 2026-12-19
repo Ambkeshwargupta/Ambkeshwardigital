@@ -2648,3 +2648,240 @@ body{background:#F8FAFC;color:#111827}
 @media(prefers-reduced-motion:reduce){
  .credentials-section .learning-card-visual-badge{transition:none!important}
 }
+
+
+/* Archive documents — realistic editorial photo thumbnails with clear hierarchy. */
+.archive-section .document-list{
+ border-top:1px solid #D6E1EC;
+}
+.archive-section .document-list-head{
+ padding:16px 0;
+ color:#63768B;
+ border-bottom:0;
+}
+.archive-section .document-row{
+ grid-template-columns:36px 220px minmax(0,1fr) auto;
+ gap:20px;
+ align-items:center;
+ padding:19px 0;
+ border-top:1px solid #DCE5ED;
+ background:transparent;
+ transition:padding .25s,background .25s,border-color .25s;
+}
+.archive-section .document-row:hover{
+ padding-left:10px;
+ padding-right:10px;
+ background:rgba(255,255,255,.62);
+ border-color:#C9D9E7;
+}
+.archive-section .document-number{
+ align-self:start;
+ padding-top:7px;
+ color:#2563EB;
+ font:7px var(--mono);
+ letter-spacing:.08em;
+}
+.archive-section .document-thumb{
+ position:relative;
+ width:100%;
+ min-width:0;
+ aspect-ratio:1.52/1;
+ overflow:hidden;
+ border:1px solid #D4DEE8;
+ border-radius:5px;
+ background:#E6EDF3;
+ box-shadow:0 4px 14px rgba(25,48,72,.07);
+ isolation:isolate;
+}
+.archive-section .document-thumb:after{
+ content:"";
+ position:absolute;
+ z-index:1;
+ inset:0;
+ background:linear-gradient(180deg,rgba(10,22,34,.12),transparent 35%,transparent 66%,rgba(10,22,34,.18));
+ pointer-events:none;
+}
+.archive-section .document-thumb img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+ filter:saturate(.91) contrast(1.015);
+ transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s;
+}
+.archive-section .document-row:hover .document-thumb img{
+ transform:scale(1.045);
+ filter:saturate(1.02) contrast(1.02);
+}
+.archive-section .document-thumb-label{
+ position:absolute;
+ z-index:2;
+ top:8px;
+ left:8px;
+ right:8px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:6px;
+ width:max-content;
+ max-width:calc(100% - 16px);
+ padding:6px 8px;
+ border:1px solid rgba(255,255,255,.48);
+ border-radius:3px;
+ background:rgba(17,34,53,.78);
+ color:#F4F8FB;
+ font:6px var(--mono);
+ letter-spacing:.1em;
+ backdrop-filter:blur(8px);
+}
+.archive-section .document-thumb-label i{
+ font-style:normal;
+ color:#93DDE8;
+ opacity:.9;
+}
+.archive-section .document-thumb>span{
+ position:absolute;
+ z-index:3;
+ left:8px;
+ right:8px;
+ bottom:8px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:7px;
+ padding:8px 10px;
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:3px;
+ background:rgba(17,34,53,.94);
+ color:#B7F0F2;
+ font:6px var(--mono);
+ letter-spacing:.12em;
+ opacity:0;
+ transform:translateY(5px);
+ transition:opacity .25s,transform .25s;
+}
+.archive-section .document-row:hover .document-thumb>span,
+.archive-section .document-row:focus-visible .document-thumb>span{
+ opacity:1;
+ transform:translateY(0);
+}
+.archive-section .document-copy{
+ align-self:center;
+ min-width:0;
+ padding:2px 0;
+}
+.archive-section .document-copy small{
+ display:block;
+ margin-bottom:7px;
+ color:#7C806B;
+ font:6px var(--mono);
+ letter-spacing:.13em;
+ text-transform:uppercase;
+}
+.archive-section .document-copy h3{
+ margin:0 0 6px;
+ color:#15263A;
+ font:500 clamp(19px,1.8vw,25px)/1.08 var(--serif);
+ letter-spacing:-.018em;
+}
+.archive-section .document-copy p{
+ max-width:68ch;
+ margin:0;
+ color:#63768A;
+ font-size:9px;
+ line-height:1.65;
+ font-weight:300;
+}
+.archive-section .document-action{
+ display:flex;
+ align-items:center;
+ justify-self:end;
+ gap:8px;
+ padding:9px 0 9px 12px;
+ color:#2563EB;
+ font:6px var(--mono);
+ letter-spacing:.1em;
+ white-space:nowrap;
+ transition:color .2s,transform .2s;
+}
+.archive-section .document-row:hover .document-action{
+ color:#06AFC6;
+ transform:translateX(2px);
+}
+@media(max-width:1100px){
+ .archive-section .document-row{
+  grid-template-columns:30px 190px minmax(0,1fr) auto;
+  gap:15px;
+ }
+ .archive-section .document-thumb{aspect-ratio:1.42/1}
+}
+@media(max-width:760px){
+ .archive-section .document-row{
+  grid-template-columns:25px 140px minmax(0,1fr);
+  gap:10px 13px;
+  padding:16px 0;
+ }
+ .archive-section .document-number{
+  grid-column:1;
+  grid-row:1/3;
+ }
+ .archive-section .document-thumb{
+  grid-column:2;
+  grid-row:1/3;
+  aspect-ratio:1.25/1;
+  align-self:center;
+ }
+ .archive-section .document-copy{
+  grid-column:3;
+  grid-row:1;
+  align-self:end;
+ }
+ .archive-section .document-action{
+  grid-column:3;
+  grid-row:2;
+  justify-self:start;
+  margin-top:3px;
+  padding:4px 0;
+ }
+ .archive-section .document-copy h3{font-size:19px}
+ .archive-section .document-copy p{font-size:8px;line-height:1.55}
+ .archive-section .document-thumb-label{top:6px;left:6px;padding:5px 6px;font-size:5px}
+ .archive-section .document-thumb>span{
+  opacity:1;
+  transform:none;
+  left:6px;
+  right:6px;
+  bottom:6px;
+  padding:6px 7px;
+  font-size:5px;
+ }
+}
+@media(max-width:500px){
+ .archive-section .document-row{
+  grid-template-columns:21px 104px minmax(0,1fr);
+  gap:8px;
+  padding:14px 0;
+ }
+ .archive-section .document-thumb{aspect-ratio:1.08/1}
+ .archive-section .document-copy small{font-size:5.5px;letter-spacing:.07em}
+ .archive-section .document-copy h3{font-size:17px;line-height:1.05}
+ .archive-section .document-copy p{font-size:7px;line-height:1.45}
+ .archive-section .document-action{font-size:5.5px;gap:5px}
+ .archive-section .document-thumb-label{
+  left:4px;right:4px;top:4px;max-width:calc(100% - 8px);
+  padding:4px 5px;font-size:4px;letter-spacing:.05em;
+ }
+ .archive-section .document-thumb-label i{display:none}
+ .archive-section .document-thumb>span{
+  left:4px;right:4px;bottom:4px;
+  padding:5px 5px;font-size:4.5px;letter-spacing:.05em;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .archive-section .document-thumb img,
+ .archive-section .document-thumb>span,
+ .archive-section .document-action{transition:none!important}
+ .archive-section .document-row:hover .document-thumb img,
+ .archive-section .document-row:hover .document-action{transform:none!important}
+}
