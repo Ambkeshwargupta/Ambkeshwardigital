@@ -1018,11 +1018,35 @@ const items=Array.from(container.querySelectorAll(itemSelector));
 if(!items.length)return;
 items.forEach(item=>groupedItems.add(item));
 const projectGroup=containerSelector==='.project-grid';
-gsap.fromTo(items,
-projectGroup?{y:48,rotationX:6,autoAlpha:0,scale:.965,transformPerspective:1100}:{y:24,autoAlpha:0,scale:.99},
-projectGroup?{y:0,rotationX:0,autoAlpha:1,scale:1,duration:.78,stagger:{each:.11,from:'start'},ease:'power3.out',overwrite:'auto',scrollTrigger:{trigger:container,start:'top 86%',once:true,invalidateOnRefresh:true}}:
-{y:0,autoAlpha:1,scale:1,duration:.68,stagger:{each:.065,from:'start'},ease:'power3.out',overwrite:'auto',scrollTrigger:{trigger:container,start:'top 86%',once:true,invalidateOnRefresh:true}}
+if(projectGroup){
+const workTimeline=gsap.timeline({scrollTrigger:{
+trigger:container,start:'top 82%',once:true,invalidateOnRefresh:true
+}});
+items.forEach((card,index)=>{
+const direction=index%2===0?-1:1;
+const position=index*.15;
+const device=card.querySelector('.project-device');
+const copy=card.querySelector('.project-card-content');
+workTimeline.fromTo(card,
+{x:direction*92,y:86,z:-170,rotationY:direction*15,rotationX:8,scale:.88,autoAlpha:0,transformPerspective:1500},
+{x:0,y:0,z:0,rotationY:0,rotationX:0,scale:1,autoAlpha:1,duration:1.08,ease:'power4.out',overwrite:'auto'},position
 );
+if(device)workTimeline.fromTo(device,
+{y:62,z:-85,rotationY:-direction*19,rotationX:10,scale:.88,transformPerspective:1250},
+{y:0,z:0,rotationY:0,rotationX:0,scale:1,duration:.92,ease:'back.out(1.25)',overwrite:'auto'},position+.16
+);
+if(copy)workTimeline.fromTo(copy,
+{y:34,z:-28,autoAlpha:0},
+{y:0,z:23,autoAlpha:1,duration:.72,ease:'power3.out',overwrite:'auto'},position+.28
+);
+});
+}else{
+gsap.fromTo(items,
+{y:24,autoAlpha:0,scale:.99},
+{y:0,autoAlpha:1,scale:1,duration:.68,stagger:{each:.065,from:'start'},ease:'power3.out',overwrite:'auto',
+scrollTrigger:{trigger:container,start:'top 86%',once:true,invalidateOnRefresh:true}}
+);
+}
 });
 });
 
@@ -1075,7 +1099,7 @@ gsap.to('.hero-contours',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero'
 // Scroll-linked image depth: the media moves inside its own frame rather than shifting layout.
 gsap.utils.toArray('.project-device-screen img,.creative-card-image img').forEach(image=>{
 const scene=image.closest('.project-card,.creative-card')||image.parentElement;
-gsap.fromTo(image,{yPercent:5,scale:1.055},{yPercent:-5,scale:1.015,ease:'none',scrollTrigger:{trigger:scene,start:'top bottom',end:'bottom top',scrub:.7,invalidateOnRefresh:true}});
+gsap.fromTo(image,{yPercent:7,scale:1.07},{yPercent:-7,scale:1.02,ease:'none',scrollTrigger:{trigger:scene,start:'top bottom',end:'bottom top',scrub:.75,invalidateOnRefresh:true}});
 });
 [['.archive-visuals','.archive-visual-image img'],['.document-list','.document-thumb img']].forEach(([containerSelector,imageSelector])=>{
 gsap.utils.toArray(containerSelector).forEach(container=>{
@@ -1112,7 +1136,7 @@ cleanups.push(()=>{container.removeEventListener('pointerenter',enter);container
 });
 };
 bindTilt('.hero-carousel','.hero-slide-frame',5.6);
-bindTilt('.project-visual','.project-device',4.1);
+bindTilt('.project-visual','.project-device',7.2);
 bindTilt('.product-preview-link','.product-preview',2.8);
 
 bindTilt('.creative-card','.creative-card-image',2.8);
