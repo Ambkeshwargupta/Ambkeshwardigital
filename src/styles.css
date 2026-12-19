@@ -3693,3 +3693,118 @@ body{background:#F8FAFC;color:#111827}
  .archive-section .document-copy small{font-size:6.5px}
  .archive-section .document-action{font-size:6.5px}
 }
+
+
+/* ------------------------------------------------------------------
+   SELECTED WORK — RESTORE THE PROJECT CARD GRID
+   A legacy 12-column reel rule was forcing every project into a sliver.
+   The gallery is now two cards per row on wide desktop and one per row
+   at narrower widths; card content keeps its own image/copy columns.
+   ------------------------------------------------------------------ */
+.work-section .project-reel-viewport{
+ width:100%!important;max-width:100%!important;overflow:visible!important;
+}
+.work-section .project-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ align-items:stretch!important;
+ gap:26px!important;
+ width:100%!important;max-width:100%!important;
+}
+.work-section .project-card,
+.work-section .project-card:nth-child(n){
+ grid-column:auto!important;
+ grid-row:auto!important;
+ flex:initial!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:460px;
+ display:grid!important;
+ grid-template-columns:minmax(0,.78fr) minmax(0,1fr)!important;
+ align-items:center!important;
+ align-self:stretch!important;
+ gap:clamp(18px,2vw,28px)!important;
+ padding:clamp(18px,2vw,25px)!important;
+}
+.work-section .project-card-visual-column{
+ min-width:0;width:100%;align-self:center;
+}
+.work-section .project-visual{
+ width:100%;max-width:100%;min-width:0;
+}
+.work-section .project-device{
+ width:min(100%,260px);max-width:260px;
+}
+.work-section .project-image-caption{
+ width:100%;max-width:260px;
+}
+.work-section .project-card-content{
+ width:100%;min-width:0;max-width:100%;
+}
+.work-section .project-meta,
+.work-section .project-title-row,
+.work-section .project-card-content>p,
+.work-section .project-result,
+.work-section .project-role,
+.work-section .project-card-actions{
+ min-width:0;max-width:100%;
+}
+.work-section .project-title-row h3{
+ min-width:0;overflow-wrap:anywhere;
+ font-size:clamp(27px,2.35vw,36px);
+}
+.work-section .project-card-content>p{
+ font-size:11px;line-height:1.72;
+}
+.work-section .project-card-actions{align-items:flex-start}
+.work-section .project-instagram-link,
+.work-section .project-case-link{
+ white-space:normal;text-align:center;line-height:1.4;
+}
+@media(max-width:1240px){
+ .work-section .project-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  max-width:1000px!important;margin-inline:auto!important;
+ }
+ .work-section .project-card,
+ .work-section .project-card:nth-child(n){
+  grid-template-columns:minmax(220px,.72fr) minmax(0,1fr)!important;
+  min-height:0;
+ }
+}
+@media(max-width:760px){
+ .work-section .project-grid{gap:18px!important}
+ .work-section .project-card,
+ .work-section .project-card:nth-child(n){
+  grid-template-columns:minmax(150px,.58fr) minmax(0,1fr)!important;
+  gap:15px!important;padding:15px!important;
+ }
+ .work-section .project-device{width:min(100%,220px);padding:7px;border-radius:27px}
+ .work-section .project-device-screen{border-radius:19px}
+ .work-section .project-title-row h3{font-size:clamp(24px,4vw,30px)}
+ .work-section .project-card-content>p{font-size:10px}
+ .work-section .project-result{font-size:10px}
+ .work-section .project-card-actions{gap:7px}
+ .work-section .project-instagram-link,
+ .work-section .project-case-link{font-size:6px;min-height:33px;padding:7px 9px}
+}
+@media(max-width:580px){
+ .work-section .project-card,
+ .work-section .project-card:nth-child(n){
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:15px!important;padding:15px!important;
+ }
+ .work-section .project-card-visual-column{width:100%;justify-items:center}
+ .work-section .project-visual{width:78%;max-width:245px}
+ .work-section .project-device{width:100%;max-width:245px}
+ .work-section .project-image-caption{width:78%;max-width:245px}
+ .work-section .project-card-content{padding:0 2px}
+ .work-section .project-title-row h3{font-size:30px}
+ .work-section .project-card-content>p{font-size:11px}
+ .work-section .project-card-actions{flex-direction:row;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-section .project-card{transform:none!important}
+}
