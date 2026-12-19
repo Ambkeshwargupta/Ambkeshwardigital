@@ -975,6 +975,24 @@ bindTilt('.document-row','.document-thumb',2.1);
 bindTilt('.campus-proof-image','.campus-email-preview',1.8);
 bindTilt('.testimonial',null,2.4);
 
+const bindSpotlight=selector=>{
+if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+gsap.utils.toArray(selector).forEach(el=>{
+const move=e=>{
+const rect=el.getBoundingClientRect();
+el.style.setProperty('--spotlight-x',((e.clientX-rect.left)/Math.max(1,rect.width)*100).toFixed(2)+'%');
+el.style.setProperty('--spotlight-y',((e.clientY-rect.top)/Math.max(1,rect.height)*100).toFixed(2)+'%');
+el.classList.add('has-pointer-spotlight');
+};
+const leave=()=>el.classList.remove('has-pointer-spotlight');
+el.addEventListener('pointermove',move,{passive:true});
+el.addEventListener('pointerleave',leave);
+cleanups.push(()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);el.classList.remove('has-pointer-spotlight');el.style.removeProperty('--spotlight-x');el.style.removeProperty('--spotlight-y');});
+});
+};
+bindSpotlight('.project-card,.learning-card,.testimonial');
+
+
 const magneticSelector='.nav-resume,.nav-contact,.floating-contact,.learning-provider-action button,.learning-card-foot-actions a,.learning-card-foot-actions button,.product-link,.document-action,.project-case-link,.project-instagram-link,.hero-secondary';
 if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 gsap.utils.toArray(magneticSelector).forEach(el=>{
