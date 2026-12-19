@@ -45,6 +45,12 @@ try{
       heroMainFrames:document.querySelectorAll('.hero-slide-frame').length,
       heroSlides:document.querySelectorAll('.hero-carousel-dots button').length,
       heroSidePreviews:document.querySelectorAll('.hero-slide-preview').length,
+      heroEnergyRings:document.querySelectorAll('.hero-energy-ring').length,
+      heroEnergyStreaks:document.querySelectorAll('.hero-energy-streak').length,
+      heroEnergyCore:Boolean(document.querySelector('.hero-energy-core')),
+      heroEnergyParticles:Boolean(document.querySelector('.hero-energy-particles')),
+      heroNebulaGradient:getComputedStyle(document.querySelector('.hero-atmosphere'),'::before').backgroundImage,
+      heroBeamGradient:getComputedStyle(document.querySelector('.hero-atmosphere'),'::after').backgroundImage,
       heroInitialPortrait:document.querySelector('.hero-slide-image')?.getAttribute('src')||'',
       sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
@@ -143,6 +149,11 @@ try{
     assert.equal(layout.heroMainFrames,1,width+'px hero highlight frame is missing.');
     assert.equal(layout.heroSlides,7,width+'px hero highlight navigation is incomplete.');
     assert.equal(layout.heroSidePreviews,2,width+'px adjacent highlight previews are missing.');
+    assert.equal(layout.heroEnergyRings,3,width+'px electric orbital background layers are missing.');
+    assert.equal(layout.heroEnergyStreaks,3,width+'px energy streak layers are missing.');
+    assert.ok(layout.heroEnergyCore&&layout.heroEnergyParticles,width+'px hero energy core/particle field is missing.');
+    assert.ok(layout.heroNebulaGradient.includes('radial-gradient'),width+'px localised electric nebula backdrop is missing.');
+    assert.ok(layout.heroBeamGradient.includes('repeating-conic-gradient'),width+'px luminous radial beam layer is missing.');
     assert.ok(layout.heroInitialPortrait?.includes('ambkeshwar-portrait.webp'),width+'px supplied portrait is not the opening hero image.');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
