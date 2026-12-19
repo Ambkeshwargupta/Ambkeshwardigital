@@ -2178,3 +2178,280 @@ body{background:#F8FAFC;color:#111827}
 }
 .learning-provider-2 .learning-card-visual-art{color:#A9CCFF}
 .learning-provider-2 .learning-card-visual-art i{border-color:rgba(169,204,255,.24)}
+
+
+/* FINAL CREDENTIAL LAYOUT FIX — full-width providers, image-over-copy cards.
+   The old two-column provider grid and side-by-side card layout were still
+   winning the cascade at desktop sizes. These scoped rules deliberately
+   replace both layouts at every breakpoint. */
+.credentials-section .certification-groups{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ align-items:stretch;
+ gap:32px;
+ width:100%;
+ margin-top:44px;
+}
+.credentials-section .learning-provider-group{
+ display:block;
+ width:100%;
+ min-width:0;
+ padding:clamp(20px,2.2vw,32px);
+ border:1px solid #D7E2EC;
+ border-radius:10px;
+ background:rgba(255,255,255,.82);
+ box-shadow:0 12px 34px rgba(25,49,73,.045);
+}
+.credentials-section .learning-provider-heading{
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:space-between;
+ gap:24px;
+ width:100%;
+ min-width:0;
+}
+.credentials-section .learning-provider-identity{
+ flex:1 1 auto;
+ min-width:0;
+}
+.credentials-section .learning-provider-title p{
+ max-width:700px;
+}
+.credentials-section .learning-provider-action{
+ flex:0 0 auto;
+ max-width:310px;
+}
+.credentials-section .learning-provider-action button{
+ white-space:normal;
+ text-align:center;
+}
+.credentials-section .learning-provider-topics{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:18px 0 20px;
+}
+.credentials-section .learning-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch;
+ gap:16px;
+ width:100%;
+}
+.credentials-section .learning-card{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch;
+ justify-content:flex-start;
+ min-width:0;
+ min-height:0;
+ width:100%;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #DCE5ED;
+ border-radius:8px;
+ background:#FFFFFF;
+ box-shadow:0 3px 12px rgba(22,43,68,.035);
+}
+.credentials-section .learning-card:hover{
+ transform:translateY(-3px);
+ border-color:#AFC5D9;
+ box-shadow:0 14px 30px rgba(22,43,68,.09);
+}
+.credentials-section .learning-card-visual{
+ position:relative;
+ display:block;
+ flex:0 0 auto;
+ width:100%;
+ height:auto;
+ min-height:0;
+ aspect-ratio:16/9;
+ align-self:stretch;
+ overflow:hidden;
+ border:0;
+ border-bottom:1px solid rgba(145,171,197,.22);
+ border-right:0;
+}
+.credentials-section .learning-card-visual-art{
+ position:absolute;
+ inset:0;
+}
+.credentials-section .learning-card-visual-art svg{
+ width:42px;
+ height:42px;
+}
+.credentials-section .learning-card-copy{
+ display:flex;
+ flex:1 1 auto;
+ flex-direction:column;
+ align-items:stretch;
+ justify-content:flex-start;
+ width:100%;
+ min-width:0;
+ min-height:0;
+ padding:17px 17px 15px;
+}
+.credentials-section .learning-card-meta{
+ display:flex;
+ width:100%;
+ align-items:flex-start;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ line-height:1.5;
+ font-size:6px;
+}
+.credentials-section .learning-card-meta span{
+ min-width:0;
+}
+.credentials-section .learning-card h4{
+ display:block;
+ width:100%;
+ min-height:62px;
+ margin:11px 0 13px;
+ color:#15263A;
+ font:500 clamp(19px,1.35vw,23px)/1.12 var(--serif);
+ letter-spacing:-.02em;
+ overflow-wrap:break-word;
+ word-break:normal;
+}
+.credentials-section .learning-card-takeaway{
+ display:block;
+ width:100%;
+ margin-top:auto;
+ padding-top:12px;
+ border-top:1px solid #E5ECF2;
+}
+.credentials-section .learning-card-takeaway small{
+ display:block;
+ margin-bottom:6px;
+ font-size:6px;
+ letter-spacing:.14em;
+}
+.credentials-section .learning-card-takeaway p{
+ display:block;
+ width:100%;
+ margin:0;
+ color:#53687C;
+ font-size:10px;
+ line-height:1.7;
+ font-weight:300;
+ overflow-wrap:break-word;
+}
+.credentials-section .learning-card-foot{
+ display:flex;
+ width:100%;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:14px;
+ padding-top:11px;
+ border-top:1px solid #EDF1F5;
+}
+.credentials-section .learning-card-foot>span{
+ display:inline;
+ font-size:5px;
+ letter-spacing:.09em;
+}
+.credentials-section .learning-card-foot button{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ font-size:6px;
+ white-space:nowrap;
+}
+.credentials-section .learning-visual-note{
+ margin:17px 0 0;
+ line-height:1.7;
+}
+
+/* Desktop and laptop widths: keep text panels comfortably wide. */
+@media(max-width:1360px){
+ .credentials-section .learning-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px;
+ }
+ .credentials-section .learning-card-copy{padding:15px}
+ .credentials-section .learning-card h4{font-size:20px}
+}
+@media(max-width:1100px){
+ .credentials-section .learning-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px;
+ }
+ .credentials-section .learning-provider-group{padding:21px}
+ .credentials-section .learning-card h4{font-size:21px}
+}
+@media(max-width:760px){
+ .credentials-section .certification-groups{gap:22px;margin-top:32px}
+ .credentials-section .learning-provider-group{padding:17px 15px}
+ .credentials-section .learning-provider-heading{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:16px;
+ }
+ .credentials-section .learning-provider-identity{width:100%}
+ .credentials-section .learning-provider-action{
+  align-items:flex-start;
+  width:100%;
+  max-width:none;
+ }
+ .credentials-section .learning-provider-action>span{text-align:left}
+ .credentials-section .learning-provider-action button{width:100%;min-height:42px}
+ .credentials-section .learning-provider-topics{margin:14px 0 16px}
+ .credentials-section .learning-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:11px;
+ }
+ .credentials-section .learning-card-copy{padding:13px}
+ .credentials-section .learning-card h4{
+  min-height:0;
+  margin:9px 0 11px;
+  font-size:19px;
+ }
+ .credentials-section .learning-card-takeaway p{font-size:9px;line-height:1.65}
+ .credentials-section .learning-card-foot{align-items:flex-start;flex-direction:column;gap:6px}
+ .credentials-section .learning-card-foot>span{display:none}
+}
+@media(max-width:580px){
+ .credentials-section .learning-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .credentials-section .learning-card{
+  display:grid!important;
+  grid-template-columns:minmax(112px,34%) minmax(0,1fr)!important;
+  grid-template-rows:auto;
+  flex-direction:initial!important;
+ }
+ .credentials-section .learning-card-visual{
+  width:100%;
+  height:100%;
+  min-height:100%;
+  aspect-ratio:auto;
+  border-right:1px solid rgba(145,171,197,.22);
+  border-bottom:0;
+ }
+ .credentials-section .learning-card-visual-top{
+  top:8px;left:7px;right:7px;
+  flex-direction:column;align-items:flex-start;
+ }
+ .credentials-section .learning-card-visual-top b,
+ .credentials-section .learning-card-visual-top span{
+  padding:4px 5px;font-size:4.5px;
+ }
+ .credentials-section .learning-card-visual-bottom{
+  left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:4.5px;
+ }
+ .credentials-section .learning-card-copy{padding:13px 12px}
+ .credentials-section .learning-card h4{font-size:18px;line-height:1.12}
+ .credentials-section .learning-card-takeaway p{font-size:9px}
+}
+@media(max-width:390px){
+ .credentials-section .learning-card{grid-template-columns:100px minmax(0,1fr)!important}
+ .credentials-section .learning-card-copy{padding:11px 10px}
+ .credentials-section .learning-card h4{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .credentials-section .learning-card{transition:none!important}
+ .credentials-section .learning-card:hover{transform:none!important}
+}
