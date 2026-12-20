@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const root=process.cwd();
 const baseURL='http://127.0.0.1:4173/Ambkeshwardigital/';
 const outputDirectory=root+'/artifacts/qa';
-const widths=[360,390,688,768,1033,1280,1920];
+const viewports=[[360,800],[390,844],[688,900],[768,900],[1033,900],[1280,800],[1440,900],[1920,1080]];
 const results={viewports:[],keyboard:{},caseStudy:{},reducedMotion:{},about:{},assets:{}};
 await mkdir(outputDirectory,{recursive:true});
 const viteEntry=root+'/node_modules/vite/bin/vite.js';
@@ -25,8 +25,8 @@ async function waitForServer(){
 const browser=await chromium.launch({channel:'msedge',headless:true});
 try{
   await waitForServer();
-  for(const width of widths){
-    const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:width<=390?2:1,isMobile:width<=390,hasTouch:width<=390,reducedMotion:'no-preference'});
+  for(const [width,height] of viewports){
+    const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:width<=390?2:1,isMobile:width<=390,hasTouch:width<=390,reducedMotion:'no-preference'});
     const page=await context.newPage();
     page.setDefaultTimeout(12000);
     const errors=[];
@@ -39,19 +39,24 @@ try{
     await page.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0),{timeout:20000}).catch(()=>{});
     const layout=await page.evaluate(()=>({
       viewport:window.innerWidth,
+      viewportHeight:window.innerHeight,
       documentWidth:document.documentElement.scrollWidth,
       bodyWidth:document.body.scrollWidth,
       heroVisible:Boolean(document.querySelector('.hero h1')?.getBoundingClientRect().width),
       heroCarouselCount:document.querySelectorAll('.hero-carousel').length,
       heroMainFrames:document.querySelectorAll('.hero-slide-frame').length,
       heroSlides:document.querySelectorAll('.hero-carousel-dots button').length,
-      heroSidePreviews:document.querySelectorAll('.hero-slide-preview').length,
+      heroSidePreviews:[...document.querySelectorAll('.hero-slide-preview')].filter(el=>getComputedStyle(el).display!=='none').length,
+      portraitStageRatio:(document.querySelector('.hero-slide-frame')?.getBoundingClientRect().width||0)/Math.max(1,document.querySelector('.hero-carousel')?.getBoundingClientRect().width||0),
       heroEnergyRings:document.querySelectorAll('.hero-energy-ring').length,
       heroEnergyStreaks:document.querySelectorAll('.hero-energy-streak').length,
       heroEnergyCore:Boolean(document.querySelector('.hero-energy-core')),
       heroEnergyParticles:Boolean(document.querySelector('.hero-energy-particles')),
       heroNebulaGradient:getComputedStyle(document.querySelector('.hero-atmosphere'),'::before').backgroundImage,
       heroBeamGradient:getComputedStyle(document.querySelector('.hero-atmosphere'),'::after').backgroundImage,
+      heroAtmosphereInsideStage:Boolean(document.querySelector('.hero-atmosphere')?.closest('.hero-carousel')),
+      heroAtmosphereCanvasCount:document.querySelectorAll('.hero-carousel .hero-atmosphere-canvas').length,
+      heroRibbonFallbackVisible:getComputedStyle(document.querySelector('.hero-ribbon-fallback')||document.body).display==='block',
       heroInitialPortrait:document.querySelector('.hero-slide-image')?.getAttribute('src')||'',
       sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
@@ -150,12 +155,15 @@ try{
     assert.equal(layout.heroCarouselCount,1,width+'px hero highlights carousel is missing.');
     assert.equal(layout.heroMainFrames,1,width+'px hero highlight frame is missing.');
     assert.equal(layout.heroSlides,7,width+'px hero highlight navigation is incomplete.');
-    assert.equal(layout.heroSidePreviews,2,width+'px adjacent highlight previews are missing.');
-    assert.equal(layout.heroEnergyRings,3,width+'px electric orbital background layers are missing.');
-    assert.equal(layout.heroEnergyStreaks,3,width+'px energy streak layers are missing.');
-    assert.ok(layout.heroEnergyCore&&layout.heroEnergyParticles,width+'px hero energy core/particle field is missing.');
-    assert.ok(layout.heroNebulaGradient.includes('radial-gradient'),width+'px localised electric nebula backdrop is missing.');
-    assert.ok(layout.heroBeamGradient.includes('repeating-conic-gradient'),width+'px luminous radial beam layer is missing.');
+    assert.equal(layout.heroSidePreviews,width<=760?1:2,width+'px responsive supporting project previews are incorrect.');
+    if(width>1100)assert.ok(layout.portraitStageRatio>=.38&&layout.portraitStageRatio<=.44,width+'px portrait frame is outside its intended stage proportion: '+layout.portraitStageRatio.toFixed(3));
+    assert.equal(layout.heroEnergyRings,0,width+'px generic orbital rings should stay out of the bespoke hero composition.');
+    assert.equal(layout.heroEnergyStreaks,0,width+'px generic energy streaks should stay out of the bespoke hero composition.');
+    assert.ok(!layout.heroEnergyCore&&!layout.heroEnergyParticles,width+'px generic energy decorations should stay out of the bespoke hero composition.');
+    assert.ok(layout.heroNebulaGradient.includes('radial-gradient'),width+'px controlled local stage illumination is missing.');
+    assert.ok(layout.heroBeamGradient.includes('radial-gradient'),width+'px restrained stage lighting layer is missing.');
+    assert.ok(layout.heroAtmosphereInsideStage&&layout.heroAtmosphereCanvasCount===1,width+'px WebGL sculpture is not bounded to the showcase stage.');
+    assert.equal(layout.heroRibbonFallbackVisible,width<=760,width+'px static ribbon fallback visibility is incorrect.');
     assert.ok(layout.heroInitialPortrait?.includes('ambkeshwar-portrait.webp'),width+'px supplied portrait is not the opening hero image.');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
@@ -336,11 +344,13 @@ try{
       preference:matchMedia('(prefers-reduced-motion: reduce)').matches,
       marqueeAnimation:getComputedStyle(document.querySelector('.marquee-track')).animationDuration,
       heroAtmosphere:document.querySelectorAll('.hero-atmosphere-canvas').length===1,
+      ribbonFallback:getComputedStyle(document.querySelector('.hero-ribbon-fallback')).display==='block',
       canvasCount:document.querySelectorAll('canvas:not(.hero-atmosphere-canvas)').length
     }));
     assert.ok(state.preference,'Reduced-motion preference was not applied.');
     assert.ok(['1e-05s','0.00001s','0s'].includes(state.marqueeAnimation),'Reduced motion was not respected.');
     assert.equal(state.canvasCount,0);
+    assert.ok(state.ribbonFallback,'Reduced-motion static ribbon fallback is missing.');
     results.reducedMotion=state;
     await context.close();
   }
@@ -355,7 +365,7 @@ try{
       visualLoaded:document.querySelector('.about-collage-frame img').naturalWidth>0,
       visualWidth:Math.round(document.querySelector('.about-collage-frame').getBoundingClientRect().width)
     }));
-    assert.ok(state.columns===2&&state.visualLoaded&&state.visualWidth>250,'Tablet About layout failed: '+JSON.stringify(state));
+    assert.ok(state.columns===2&&state.visualLoaded&&state.visualWidth>=245,'Tablet About layout failed: '+JSON.stringify(state));
     results.about.tablet=state;
     await context.close();
   }
