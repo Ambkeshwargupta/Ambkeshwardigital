@@ -56,6 +56,15 @@ const skills=[
 {n:'03',title:'Technology & AI',items:['JavaScript','React & Vite','Node.js','Cloudflare','Supabase','Gemini API']},
 {n:'04',title:'Research & communication',items:['Audience research','Competitor analysis','Campaign planning','Brand storytelling','Content writing','Business development']}
 ];
+const constellation=[
+{name:'Digital Marketing',x:18,y:29,desc:'Audience-led brand growth, social strategy and LinkedIn marketing.',tools:['Social media strategy','LinkedIn marketing','Market research']},
+{name:'SEO',x:47,y:13,desc:'Search visibility grounded in SEO fundamentals.',tools:['SEO fundamentals']},
+{name:'Content Strategy',x:77,y:27,desc:'Plan useful content and shape a clear story across formats.',tools:['Content planning','Short-form video','Reels & carousels','Brand storytelling','Content writing']},
+{name:'Business Development',x:84,y:70,desc:'Research markets and build practical B2B outreach.',tools:['B2B outreach','Competitor analysis','Business development']},
+{name:'AI Tools',x:52,y:86,desc:'Apply AI tools in content work and product workflows.',tools:['Gemini API','AI-assisted content']},
+{name:'Automation',x:20,y:70,desc:'Built AI-assisted workflows at EvePaper that reduced ideation time by about 70%.',tools:['AI-assisted workflows','Campaign planning']},
+{name:'Creative Technology',x:51,y:49,desc:'Build and connect practical web, cloud and database experiences.',tools:['JavaScript','React & Vite','Node.js','Cloudflare','Supabase']}
+];
 
 const archive=[
 {n:'01',kind:'MARKET RESEARCH · 30 PAGES',title:'Ed-Tech Market Research',description:'Six high-impact trends and three campaign directions prepared for Schola Classes.',image:'archive/market-research.webp',imageUrl:'https://images.unsplash.com/photo-1773597996495-ec88cdf63384?auto=format&fit=crop&w=1100&q=82',imageSource:'UNSPLASH',alt:'Editorial still life of an open education research report with charts and campus photography.',href:'https://docs.google.com/document/d/14KjqfYJNNI6BWnWsDJkEJoQvbBpW-DmV/edit',action:'Open report'},
@@ -721,7 +730,7 @@ return <div className={'experience-brand-lockup '+(item.logoClass||'')}>
 </div>;
 }
 
-function Experience(){return <section className="experience-section section-pad" id="experience"><div className="section-inner experience-layout"><div className="experience-intro"><Eyebrow>05 / EXPERIENCE</Eyebrow><h2>Learning by<br/><em>doing the work.</em></h2><p>Hands-on work across SaaS product marketing, B2B business development, education, creator content, market research and independent brand growth.</p><div className="experience-intro-note"><span>07</span><div><b>WORKING CONTEXTS</b><small>Different teams. Different audiences. Practical learning.</small></div></div><a className="text-link" href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a></div><div className="experience-list">{roles.map(item=><article className="experience-item" data-reveal key={item.n}><div className={'experience-art experience-art-'+item.n}><ExperienceBrand item={item}/><span className="experience-art-number">{item.n} / 07</span><i/><small>{item.domain}</small></div><div className="experience-detail"><small>{item.period}</small><h3>{item.org}</h3><p>{item.role}</p><b>{item.focus}</b></div><ArrowUpRight className="experience-arrow" size={16}/></article>)}</div></div></section>;}
+function Experience(){return <section className="experience-section section-pad" id="experience"><div className="section-inner experience-layout"><div className="experience-intro"><Eyebrow>05 / EXPERIENCE</Eyebrow><h2>Learning by<br/><em>doing the work.</em></h2><p>Hands-on work across SaaS product marketing, B2B business development, education, creator content, market research and independent brand growth.</p><div className="experience-intro-note"><span>07</span><div><b>WORKING CONTEXTS</b><small>Different teams. Different audiences. Practical learning.</small></div></div><a className="text-link" href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a></div><div className="experience-list"><svg className="experience-timeline-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path className="timeline-track" d="M24 4 C24 13 76 14 76 25 S24 38 24 50 S76 63 76 75 S24 87 24 96"/><path className="timeline-tracer" d="M24 4 C24 13 76 14 76 25 S24 38 24 50 S76 63 76 75 S24 87 24 96"/></svg>{roles.map(item=><article className="experience-item" data-reveal key={item.n}><div className={'experience-art experience-art-'+item.n}><ExperienceBrand item={item}/><span className="experience-art-number">{item.n} / 07</span><i/><small>{item.domain}</small></div><div className="experience-detail"><small>{item.period}</small><h3>{item.org}</h3><p>{item.role}</p><b>{item.focus}</b></div><ArrowUpRight className="experience-arrow" size={16}/></article>)}</div></div></section>;}
 
 const campusPrograms=[
 {n:'01',mark:'NC',org:'Naukri Campus',program:'Campus Ambassador',date:'15 DEC 2026',status:'SELECTED',detail:'Welcome to the squad. The selection email states that the programme chose a small group from 10,037 applicants.',proof:'SELECTION CONFIRMATION',image:'campus/naukri-selection.webp',alt:'Naukri Campus ambassador welcome email, reconstructed from the original message.' ,emailType:'naukri'},
@@ -843,16 +852,20 @@ research:<svg viewBox="0 0 300 146" role="presentation">
 return <div className={'toolkit-visual toolkit-visual-'+kind} aria-hidden="true"><div className="toolkit-visual-glow"/>{art[kind]}<span className="toolkit-visual-caption">{kind==='marketing'?'AUDIENCE → MOMENTUM':kind==='creative'?'IDEA → EXPRESSION':kind==='technology'?'TOOLS → APPLICATION':'QUESTION → INSIGHT'}</span></div>;
 }
 
-function Toolkit(){return <section className="toolkit-section section-pad" id="toolkit"><div className="section-inner">
-<div className="section-heading"><div><Eyebrow>08 / THE TOOLKIT</Eyebrow><h2>A practical<br/><em>creative stack.</em></h2></div><p>Tools are not the strategy. They are the instruments behind the work — chosen for the job, not collected for a list.</p></div>
-<div className="toolkit-grid">{skills.map((group,i)=><article className={'toolkit-panel toolkit-panel-'+group.n} data-reveal key={group.n}>
-<div className="toolkit-panel-top"><span>{group.n}</span><small>WORKING DISCIPLINE / 0{i+1}</small></div>
-<ToolkitVisual kind={['marketing','creative','technology','research'][i]}/>
-<h3>{group.title}</h3>
-<div className="skill-tags">{group.items.map(skill=><span key={skill}>{skill}</span>)}</div>
-</article>)}</div>
+function Toolkit(){
+const [active,setActive]=useState(6);
+const selected=constellation[active];
+return <section className="toolkit-section section-pad" id="toolkit"><div className="section-inner">
+<div className="section-heading"><div><Eyebrow>08 / THE TOOLKIT</Eyebrow><h2>Connected by<br/><em>curiosity.</em></h2></div><p>Seven working disciplines, connected by one practical idea: use strategy, creativity and technology to move the work forward.</p></div>
+<div className="skills-constellation" data-reveal>
+<svg className="constellation-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 29L47 13L77 27L84 70L52 86L20 70L18 29M18 29L51 49L47 13M77 27L51 49L84 70M20 70L51 49L52 86"/><path className="constellation-pulse" d="M18 29L47 13L77 27L84 70L52 86L20 70L18 29M18 29L51 49L47 13M77 27L51 49L84 70M20 70L51 49L52 86"/></svg>
+{constellation.map((node,index)=><button type="button" key={node.name} className={'constellation-node'+(active===index?' is-active':'')+(index===6?' constellation-core':'')} style={{'--node-x':node.x+'%','--node-y':node.y+'%'}} onClick={()=>setActive(index)} aria-pressed={active===index}><i/><span>{node.name}</span></button>)}
+<div className="constellation-caption"><small>INTERACTIVE MAP / 07 DISCIPLINES</small><span>SELECT A NODE TO EXPLORE</span></div>
+</div>
+<aside className="constellation-detail" aria-live="polite" data-reveal><div><small>DISCIPLINE / {String(active+1).padStart(2,'0')}</small><h3>{selected.name}</h3><p>{selected.desc}</p></div><div className="constellation-tools"><small>IN PRACTICE</small><div>{selected.tools.map(tool=><span key={tool}>{tool}</span>)}</div></div></aside>
 <div className="toolkit-footnote"><span>JUDGEMENT FIRST. TOOLS SECOND.</span><span>BUILT AROUND THE OUTCOME.</span></div>
-</div></section>;}
+</div></section>;
+}
 
 function Archive(){return <section className="archive-section section-pad" id="archive"><div className="section-inner"><div className="section-heading"><div><Eyebrow>09 / THE ARCHIVE</Eyebrow><h2>Work behind<br/><em>the work.</em></h2></div><p>Reels, research, campaign documents and supporting material. A closer look at how the thinking gets made.</p></div><div className="archive-visuals">{creative.map((item,i)=><a className="archive-visual" href={item.href} target="_blank" rel="noreferrer" key={item.n}><div className="archive-visual-image" data-cursor="OPEN"><Img file={item.image} alt={item.brand+' '+item.title}/><span>{item.type}</span><i><ArrowUpRight size={18}/></i></div><div className="archive-visual-info"><small>{item.n} / SELECTED CREATIVE</small><h3>{item.brand} <em>{item.title}</em></h3><span>VIEW WORK <ArrowUpRight size={13}/></span></div></a>)}</div><div className="document-list"><div className="document-list-head"><span>DOCUMENTS, RESEARCH & REPORTS</span><span>OPEN ORIGINAL FILE ↗</span></div>{archive.map(item=><a className="document-row" href={item.href} target="_blank" rel="noreferrer" key={item.n}><span className="document-number">{item.n}</span><div className="document-thumb" data-cursor="OPEN FILE">
 <img src={item.imageUrl} alt={item.alt} loading="lazy" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=media(item.image);}}/>

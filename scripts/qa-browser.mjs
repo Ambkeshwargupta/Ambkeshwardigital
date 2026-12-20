@@ -82,10 +82,11 @@ try{
       documentOriginalLinks:document.querySelectorAll('.document-row[href]').length,
       uniqueDocumentThumbnailSources:new Set([...document.querySelectorAll('.document-thumb img')].map(img=>img.currentSrc||img.src)).size,
       documentThumbnailFit:getComputedStyle(document.querySelector('.document-thumb img')||document.body).objectFit,
-      toolkitPanels:document.querySelectorAll('.toolkit-panel').length,
+      toolkitNodes:document.querySelectorAll('.constellation-node').length,
+      toolkitActiveNode:document.querySelector('.constellation-node.is-active')?.textContent.trim()||'',
+      toolkitDetail:document.querySelector('.constellation-detail h3')?.textContent.trim()||'',
       approachCards:document.querySelectorAll('.approach-card').length,
       approachVisuals:document.querySelectorAll('.approach-visual svg').length,
-      toolkitVisuals:document.querySelectorAll('.toolkit-visual svg').length,
       credentials:document.querySelectorAll('.credential-card').length,
       experienceBrands:document.querySelectorAll('.experience-brand-lockup').length,
       experienceBrandVisuals:document.querySelectorAll('.experience-brand-lockup img,.experience-brand-lockup .experience-brand-wordmark').length,
@@ -189,10 +190,14 @@ try{
     assert.equal(layout.documentOriginalLinks,6,width+'px original document links are missing.');
     assert.equal(layout.uniqueDocumentThumbnailSources,6,width+'px archive entries do not have distinct images.');
     assert.equal(layout.documentThumbnailFit,'cover',width+'px archive photos are not filling their preview frames.');
-    assert.equal(layout.toolkitPanels,4,width+'px toolkit groups are missing.');
+    assert.equal(layout.toolkitNodes,7,width+'px interactive skill constellation is incomplete.');
+    assert.ok(layout.toolkitActiveNode&&layout.toolkitDetail,width+'px skill constellation has no active detail.');
+    const seoNode=page.locator('.constellation-node').filter({hasText:'SEO'});
+    await seoNode.scrollIntoViewIfNeeded();
+    await seoNode.click();
+    assert.equal(await page.locator('.constellation-detail h3').textContent(),'SEO',width+'px skill node did not update its detail panel.');
     assert.equal(layout.approachCards,4,width+'px approach steps are missing.');
     assert.equal(layout.approachVisuals,4,width+'px illustrated approach visuals are missing.');
-    assert.equal(layout.toolkitVisuals,4,width+'px illustrated toolkit visuals are missing.');
     assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
     assert.equal(layout.experienceBrands,7,width+'px experience brand panels are missing.');
     assert.equal(layout.experienceBrandVisuals,7,width+'px experience brand logos or wordmarks are missing.');
