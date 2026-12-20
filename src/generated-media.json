@@ -1,1 +1,236 @@
-{}
+{
+  "ambkeshwar-portrait.jpg": [
+    {
+      "src": "ambkeshwar-portrait-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "ambkeshwar-portrait-w600.webp",
+      "width": 600
+    }
+  ],
+  "brands/dheeraj-jewellers-profile.jpg": [
+    {
+      "src": "brands/dheeraj-jewellers-profile-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "brands/dheeraj-jewellers-profile-w650.webp",
+      "width": 650
+    }
+  ],
+  "brands/priya-makeover-profile.jpg": [
+    {
+      "src": "brands/priya-makeover-profile-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "brands/priya-makeover-profile-w650.webp",
+      "width": 650
+    }
+  ],
+  "brands/rama-cloth-store-profile.jpg": [
+    {
+      "src": "brands/rama-cloth-store-profile-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "brands/rama-cloth-store-profile-w650.webp",
+      "width": 650
+    }
+  ],
+  "brands/rewa-ac-profile.jpg": [
+    {
+      "src": "brands/rewa-ac-profile-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "brands/rewa-ac-profile-w650.webp",
+      "width": 650
+    }
+  ],
+  "brands/swan-elegant-clothes-profile.jpg": [
+    {
+      "src": "brands/swan-elegant-clothes-profile-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "brands/swan-elegant-clothes-profile-w650.webp",
+      "width": 650
+    }
+  ],
+  "brands/vk-jewellers-profile.jpg": [
+    {
+      "src": "brands/vk-jewellers-profile-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "brands/vk-jewellers-profile-w650.webp",
+      "width": 650
+    }
+  ],
+  "creative/brew-brand-reel.jpg": [
+    {
+      "src": "creative/brew-brand-reel-w480.webp",
+      "width": 480
+    }
+  ],
+  "creative/lux-travel-reel.jpg": [
+    {
+      "src": "creative/lux-travel-reel-w409.webp",
+      "width": 409
+    }
+  ],
+  "creator/her-voice-carousel.jpg": [
+    {
+      "src": "creator/her-voice-carousel-w480.webp",
+      "width": 480
+    }
+  ],
+  "creator/her-voice-media.jpg": [
+    {
+      "src": "creator/her-voice-media-w480.webp",
+      "width": 480
+    }
+  ],
+  "credentials/evepaper-letter.jpg": [
+    {
+      "src": "credentials/evepaper-letter-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "credentials/evepaper-letter-w900.webp",
+      "width": 900
+    }
+  ],
+  "credentials/ilearnings-letter.jpg": [
+    {
+      "src": "credentials/ilearnings-letter-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "credentials/ilearnings-letter-w900.webp",
+      "width": 900
+    }
+  ],
+  "credentials/schola-letter.jpg": [
+    {
+      "src": "credentials/schola-letter-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "credentials/schola-letter-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/apple-concept.jpg": [
+    {
+      "src": "designs/apple-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/apple-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/blinkit-concept.jpg": [
+    {
+      "src": "designs/blinkit-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/blinkit-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/nike-concept.jpg": [
+    {
+      "src": "designs/nike-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/nike-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/puma-concept.jpg": [
+    {
+      "src": "designs/puma-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/puma-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/samsung-concept.jpg": [
+    {
+      "src": "designs/samsung-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/samsung-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/swiggy-concept.jpg": [
+    {
+      "src": "designs/swiggy-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/swiggy-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "designs/zomato-concept.jpg": [
+    {
+      "src": "designs/zomato-concept-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "designs/zomato-concept-w900.webp",
+      "width": 900
+    }
+  ],
+  "dheeraj-jewellers.jpg": [
+    {
+      "src": "dheeraj-jewellers-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "dheeraj-jewellers-w650.webp",
+      "width": 650
+    }
+  ],
+  "priya-makeover.jpg": [
+    {
+      "src": "priya-makeover-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "priya-makeover-w650.webp",
+      "width": 650
+    }
+  ],
+  "rama-cloth-store.jpg": [
+    {
+      "src": "rama-cloth-store-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "rama-cloth-store-w650.webp",
+      "width": 650
+    }
+  ],
+  "vk-jewellers.jpg": [
+    {
+      "src": "vk-jewellers-w480.webp",
+      "width": 480
+    },
+    {
+      "src": "vk-jewellers-w650.webp",
+      "width": 650
+    }
+  ]
+}

@@ -9,7 +9,8 @@ const outputDirectory=root+'/artifacts/qa';
 const widths=[360,390,688,768,1033,1280,1920];
 const results={viewports:[],keyboard:{},caseStudy:{},reducedMotion:{},about:{},assets:{}};
 await mkdir(outputDirectory,{recursive:true});
-const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4173','--strictPort'],{cwd:root,stdio:['ignore','pipe','pipe']});
+const viteEntry=root+'/node_modules/vite/bin/vite.js';
+const server=spawn(process.execPath,[viteEntry,'preview','--host','127.0.0.1','--port','4173','--strictPort'],{cwd:root,stdio:['ignore','pipe','pipe']});
 let serverOutput='';
 server.stdout.on('data',chunk=>{serverOutput+=chunk.toString();});
 server.stderr.on('data',chunk=>{serverOutput+=chunk.toString();});
@@ -21,7 +22,7 @@ async function waitForServer(){
   }
   throw new Error('Vite preview did not become ready. Output:\n'+serverOutput);
 }
-const browser=await chromium.launch({headless:true,args:['--disable-dev-shm-usage','--no-sandbox']});
+const browser=await chromium.launch({channel:'msedge',headless:true});
 try{
   await waitForServer();
   for(const width of widths){
@@ -59,7 +60,7 @@ try{
       responsiveImagesUsingWebp:[...document.images].filter(img=>img.currentSrc.includes('-w')&&img.currentSrc.endsWith('.webp')).length,
       projectCount:document.querySelectorAll('.project-card').length,
       projectGridColumns:getComputedStyle(document.querySelector('.work-section .project-grid')||document.body).gridTemplateColumns.split(' ').filter(Boolean).length,
-      firstProjectCardWidth:Math.round(document.querySelector('.work-section .project-card')?.getBoundingClientRect().width||0),
+      firstProjectCardWidth:Math.round(document.querySelector('.work-section .project-card')?.offsetWidth||0),
       projectCardGridColumns:getComputedStyle(document.querySelector('.work-section .project-card')||document.body).gridTemplateColumns.split(' ').filter(Boolean).length,
       projectPhones:document.querySelectorAll('.project-device').length,
       projectProfileImages:document.querySelectorAll('.project-device-screen img').length,
@@ -162,6 +163,15 @@ try{
     assert.equal(layout.projectCardGridColumns,width<=580?1:2,width+'px project image/copy split is incorrect.');
     assert.equal(layout.projectPhones,7,width+'px original Instagram profile device previews are missing.');
     assert.equal(layout.projectProfileImages,7,width+'px complete Instagram profile screenshots are missing.');
+    const contourAsset=await page.evaluate(async()=>{
+      const background=getComputedStyle(document.querySelector('.hero-contours')).backgroundImage;
+      const url=background.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+      if(!url)return {url:null,ok:false};
+      const response=await fetch(url);
+      return {url,ok:response.ok,contentType:response.headers.get('content-type')};
+    });
+    assert.ok(contourAsset.ok&&contourAsset.contentType?.includes('image/svg+xml'),width+'px contour SVG failed to load: '+JSON.stringify(contourAsset));
+    results.assets.contourLines=contourAsset;
     assert.equal(layout.instagramProfileLinks,7,width+'px direct Instagram profile links are missing.');
     assert.equal(layout.profileScreenshotFit,'contain',width+'px profile screenshot is cropped instead of fully visible.');
     assert.equal(layout.productCount,6,width+'px product projects are missing.');
