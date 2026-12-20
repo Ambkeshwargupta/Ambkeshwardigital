@@ -328,18 +328,20 @@ const fragmentSource=[
 ' float diffuseA=max(dot(n,lightA),0.0);',
 ' float diffuseB=max(dot(n,lightB),0.0);',
 ' vec3 halfVector=normalize(lightA-rd);',
-' float specular=pow(max(dot(n,halfVector),0.0),62.0);',
+' float specular=pow(max(dot(n,halfVector),0.0),88.0);',
 ' float rim=pow(1.0-max(dot(n,-rd),0.0),3.0);',
 ' float bands=.5+.5*sin(position.y*18.0+position.x*11.0+u_time*.7);',
-' vec3 cobalt=vec3(.025,.16,.58);',
-' vec3 cyan=vec3(.0,.72,.85);',
-' vec3 silver=vec3(.72,.88,1.0);',
-' vec3 base=mix(cobalt,cyan,smoothstep(.18,.88,bands+diffuseB*.18));',
+' vec3 cobalt=vec3(.018,.075,.24);',
+' vec3 cyan=vec3(.0,.72,.92);',
+' vec3 silver=vec3(.84,.94,1.0);',
+' float brushed=.5+.5*sin(position.y*74.0+position.x*21.0);',
+' vec3 steel=mix(vec3(.025,.055,.13),vec3(.78,.88,.96),smoothstep(.18,.84,bands*.72+diffuseB*.16+brushed*.12));',
+' vec3 base=mix(steel,cyan,smoothstep(.68,.98,diffuseB+rim*.38)*.42);',
 ' vec3 violet=vec3(.36,.12,.98);',
-' vec3 colour=base*(.30+diffuseA*.78+diffuseB*.3);',
-' colour=mix(colour,violet,smoothstep(.38,.98,bands)*.22);',
-' colour+=silver*(specular*1.75+rim*.62);',
-' colour+=vec3(.0,.42,.88)*pow(max(dot(n,lightB),0.0),5.0);',
+' vec3 colour=base*(.22+diffuseA*.72+diffuseB*.24);',
+' colour=mix(colour,violet,smoothstep(.38,.98,bands)*.18);',
+' colour+=silver*(specular*2.25+rim*.55);',
+' colour+=vec3(.0,.48,.96)*pow(max(dot(n,lightB),0.0),7.0);',
 ' float alpha=.96;',
 ' gl_FragColor=vec4(colour,alpha);',
 '}'
@@ -520,6 +522,7 @@ return <section className="hero hero-editorial" id="top">
 <div className="hero-footnote"><span><i className="availability-dot"/> OPEN TO SELECT PROJECTS & COLLABORATIONS</span><span>REWA, INDIA <b>·</b> WORKING EVERYWHERE</span></div>
 </div>
 <div className="hero-stage hero-carousel" aria-label="Selected highlights slideshow" role="region" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}}} tabIndex="0">
+<div className="hero-chrome-assembly" aria-hidden="true"><i className="hero-chrome-ring hero-chrome-ring-a"/><i className="hero-chrome-ring hero-chrome-ring-b"/><i className="hero-chrome-ring hero-chrome-ring-c"/><span/></div>
 <div className="hero-stage-top"><span>SELECTED HIGHLIGHTS / 2026</span><span>0{active+1} / 0{heroHighlights.length}</span></div>
 <button className="hero-slide-preview hero-slide-preview-prev" type="button" onClick={()=>go(-1)} aria-label={'Previous highlight: '+previous.title}>
 <Img file={previous.file} alt="" loading="lazy" sizes="(max-width: 760px) 28vw, 160px"/><span>{previous.label}</span>
@@ -1118,6 +1121,8 @@ onLeave:()=>floatTimeline.pause(),onLeaveBack:()=>floatTimeline.pause()
 cleanups.push(()=>{heroLoopTrigger.kill();floatTimeline.kill();});
 }
 gsap.to('.hero-contours',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+const aboutDepth=gsap.timeline({scrollTrigger:{trigger:'.about-section',start:'top bottom',end:'bottom top',scrub:.75,invalidateOnRefresh:true}});
+aboutDepth.to('.about-collage-frame',{yPercent:-7,rotation:1.2,ease:'none'},0).to('.about-collage-small',{yPercent:9,rotation:-1.5,ease:'none'},0).to('.about-collage-label',{yPercent:-13,ease:'none'},0);
 
 
 // Scroll-linked image depth: the media moves inside its own frame rather than shifting layout.
@@ -1160,7 +1165,9 @@ cleanups.push(()=>{container.removeEventListener('pointerenter',enter);container
 });
 };
 bindTilt('.hero-carousel','.hero-slide-frame',5.6);
+bindTilt('.hero-carousel','.hero-chrome-assembly',3.2);
 bindTilt('.project-visual','.project-device',7.2);
+bindTilt('.credential-card','.credential-image',3.6);
 bindTilt('.product-preview-link','.product-preview',2.8);
 
 bindTilt('.creative-card','.creative-card-image',2.8);
