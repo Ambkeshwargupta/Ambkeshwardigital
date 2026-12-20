@@ -258,9 +258,9 @@ if(!canvas||!hero||window.matchMedia('(max-width: 760px)').matches)return;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lowPower=(navigator.hardwareConcurrency||8)<=4||((navigator.deviceMemory||8)<=4);
 if(lowPower&&!reduced)return;
-let gl=null,program=null,buffer=null,raf=0,timer=0,resizeObserver=null,intersectionObserver=null;
+let gl=null,program=null,buffer=null,raf=0,resizeObserver=null,intersectionObserver=null;
 let isInView=false,isPageVisible=document.visibilityState==='visible';
-let mouseX=.78,mouseY=.52,uniforms={};
+let mouseX=.78,mouseY=.52,uniforms={},quality=.78,lastFrame=0,averageFrame=16.7,qualityFrames=0;
 const vertexSource=[
 'attribute vec2 a_position;',
 'varying vec2 v_uv;',
@@ -375,7 +375,7 @@ return true;
 const resize=()=>{
 if(!gl)return;
 const rect=canvas.getBoundingClientRect();
-const areaScale=Math.min(.84,800/Math.max(1,rect.width),480/Math.max(1,rect.height));
+const areaScale=Math.min(quality,900/Math.max(1,rect.width),560/Math.max(1,rect.height));
 const ratio=Math.min(window.devicePixelRatio||1,1)*areaScale;
 const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
 if(canvas.width!==width||canvas.height!==height){
@@ -384,19 +384,17 @@ gl.uniform2f(uniforms.resolution,width,height);
 }
 };
 const stop=()=>{
-if(timer){window.clearTimeout(timer);timer=0;}
 if(raf){cancelAnimationFrame(raf);raf=0;}
 };
 const schedule=()=>{
-if(reduced||!isInView||!isPageVisible||raf||timer||!gl)return;
-timer=window.setTimeout(()=>{
-timer=0;
-if(isInView&&isPageVisible)raf=requestAnimationFrame(draw);
-},44);
+if(reduced||!isInView||!isPageVisible||raf||!gl)return;
+raf=requestAnimationFrame(draw);
 };
 const draw=now=>{
 raf=0;
 if(!gl||!isInView||!isPageVisible)return;
+if(lastFrame){const elapsed=now-lastFrame;averageFrame=averageFrame*.9+elapsed*.1;qualityFrames++;if(qualityFrames>=36){qualityFrames=0;const next=averageFrame>23?Math.max(.48,quality-.1):averageFrame<17?Math.min(.78,quality+.035):quality;if(next!==quality){quality=next;resize();}}}
+lastFrame=now;
 gl.clear(gl.COLOR_BUFFER_BIT);
 gl.uniform1f(uniforms.time,reduced?0:now*.00042);
 gl.uniform2f(uniforms.mouse,mouseX,mouseY);
@@ -975,7 +973,7 @@ function Ready(){return <section className="ready-section"><div className="secti
 function Contact(){
 const [status,setStatus]=useState('');const [sending,setSending]=useState(false);
 const submit=async e=>{e.preventDefault();if(sending)return;const form=e.currentTarget;const data=new FormData(form);if(data.get('website')){form.reset();setStatus('Thank you — your message has been received.');return;}const payload={name:data.get('name'),email:data.get('email'),business:data.get('business'),brief:data.get('brief'),website:data.get('website')};const subject='Project enquiry — '+(payload.business||payload.name||'Ambkeshwar Digital');const body=['Name: '+payload.name,'Email: '+payload.email,'Business: '+(payload.business||'Not provided'),'','Project brief:',payload.brief].join('\\n');if(apiBase){setSending(true);setStatus('Sending your brief…');try{const response=await fetch(apiBase+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.message||'Contact service unavailable');form.reset();setStatus('Thank you — your brief has been sent. I’ll be in touch soon.');return;}catch{setStatus('The online form is unavailable. Opening an email draft instead.');}finally{setSending(false);}}else setStatus('Opening a pre-filled email draft in your mail app…');window.location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);};
-return <section className="contact-section section-pad" id="contact"><div className="section-inner"><div className="contact-heading"><Eyebrow>15 / LET’S TALK</Eyebrow><h2>Have something<br/><em>worth building?</em></h2><p>Tell me where you are, what you are working towards and what a stronger digital presence could make possible.</p></div><div className="contact-layout"><div className="contact-info"><a href={'mailto:'+email} className="contact-line"><small>EMAIL</small><strong>{email}</strong><ArrowUpRight size={16}/></a><a href={whatsapp} target="_blank" rel="noreferrer" className="contact-line"><small>WHATSAPP</small><strong>+91 81096 69064</strong><ArrowUpRight size={16}/></a><div className="contact-line"><small>BASED IN</small><strong>Rewa, Madhya Pradesh, India</strong><Compass size={16}/></div><p>Every good collaboration begins with a thoughtful conversation. Tell me a little about yours.</p><div className="contact-social"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-honey"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="form-two"><label>Your name<input name="name" autoComplete="name" placeholder="Name" minLength="2" maxLength="80" required/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength="254" required/></label></div><label>Company / brand<input name="business" autoComplete="organization" placeholder="Your brand or organisation" maxLength="120"/></label><label>What would you like to work on?<textarea name="brief" rows="4" minLength="15" maxLength="3000" placeholder="A little about the project, the challenge or the opportunity…" required/></label><button className="button button-gold form-submit" type="submit" disabled={sending}>{sending?'SENDING…':'SEND PROJECT BRIEF'} <ArrowUpRight size={16}/></button><p className="form-status" role="status" aria-live="polite">{status}</p><small className="form-note">{apiBase?'Your enquiry is sent through the portfolio contact service.':'Your email app will open with a ready-to-send message. No information is stored on this website.'}</small></form></div></div></section>;
+return <section className="contact-section section-pad" id="contact"><div className="contact-portal" aria-hidden="true"><div className="contact-portal-rotor"><i/><i/><i/><b>OPEN<br/>TO WHAT'S NEXT</b></div><span>AMBKESHWAR DIGITAL / REWA · INDIA</span></div><div className="section-inner"><div className="contact-heading"><Eyebrow>15 / LET’S TALK</Eyebrow><h2>Have something<br/><em>worth building?</em></h2><p>Tell me where you are, what you are working towards and what a stronger digital presence could make possible.</p></div><div className="contact-layout"><div className="contact-info"><a href={'mailto:'+email} className="contact-line"><small>EMAIL</small><strong>{email}</strong><ArrowUpRight size={16}/></a><a href={whatsapp} target="_blank" rel="noreferrer" className="contact-line"><small>WHATSAPP</small><strong>+91 81096 69064</strong><ArrowUpRight size={16}/></a><div className="contact-line"><small>BASED IN</small><strong>Rewa, Madhya Pradesh, India</strong><Compass size={16}/></div><p>Every good collaboration begins with a thoughtful conversation. Tell me a little about yours.</p><div className="contact-social"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-honey"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="form-two"><label>Your name<input name="name" autoComplete="name" placeholder="Name" minLength="2" maxLength="80" required/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength="254" required/></label></div><label>Company / brand<input name="business" autoComplete="organization" placeholder="Your brand or organisation" maxLength="120"/></label><label>What would you like to work on?<textarea name="brief" rows="4" minLength="15" maxLength="3000" placeholder="A little about the project, the challenge or the opportunity…" required/></label><button className="button button-gold form-submit" type="submit" disabled={sending}>{sending?'SENDING…':'SEND PROJECT BRIEF'} <ArrowUpRight size={16}/></button><p className="form-status" role="status" aria-live="polite">{status}</p><small className="form-note">{apiBase?'Your enquiry is sent through the portfolio contact service.':'Your email app will open with a ready-to-send message. No information is stored on this website.'}</small></form></div></div></section>;
 }
 
 function Footer(){return <footer className="site-footer"><div className="section-inner"><div className="footer-top"><div><Mark/><p>Clear thinking. Thoughtful content.<br/>Meaningful digital momentum.</p></div><div className="footer-links"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram <ArrowUpRight size={12}/></a><a href="https://github.com/ambkeshwargupta" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={12}/></a><a href={'mailto:'+email}><Mail size={15}/> Email <ArrowUpRight size={12}/></a><a href={resumeUrl} download><Download size={14}/> Résumé</a></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© 2026 AMBKESHWAR GUPTA</span><span>REWA · MADHYA PRADESH · INDIA</span><span>AMBKESHWAR DIGITAL</span></div></div></footer>;}
@@ -994,6 +992,12 @@ entries.forEach(entry=>{marqueeTrack.style.animationPlayState=entry.isIntersecti
 },{threshold:0});
 marqueeObserver.observe(marquee);
 cleanups.push(()=>{marqueeObserver?.disconnect();marqueeTrack.style.removeProperty('animation-play-state');});
+}
+const animatedSections=gsap.utils.toArray('.skills-constellation,.experience-list');
+if(animatedSections.length&&'IntersectionObserver'in window){
+const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-in-view',entry.isIntersecting)),{rootMargin:'80px 0px',threshold:0});
+animatedSections.forEach(section=>sectionObserver.observe(section));
+cleanups.push(()=>{sectionObserver.disconnect();animatedSections.forEach(section=>section.classList.remove('is-in-view'));});
 }
 
 const ctx=gsap.context(()=>{
@@ -1091,7 +1095,7 @@ if(paths.length)gsap.to(paths,{strokeDashoffset:0,duration:1.45,stagger:.07,ease
 if(nodes.length)gsap.fromTo(nodes,{scale:.35,transformOrigin:'50% 50%',autoAlpha:0},{scale:1,autoAlpha:1,duration:.65,stagger:.1,ease:'back.out(1.6)',scrollTrigger:{trigger:visual,start:'top 85%',once:true,delay:index*.04}});
 });
 // Infinite decorative motion runs only while its own section is visible.
-const orbitTargets=gsap.utils.toArray('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring');
+const orbitTargets=gsap.utils.toArray('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring,.contact-portal-rotor');
 orbitTargets.forEach(target=>{
 const section=target.closest('section')||target;
 const orbit=gsap.to(target,{rotation:360,transformOrigin:'50% 50%',duration:42,ease:'none',repeat:-1,paused:true});

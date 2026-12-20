@@ -196,6 +196,7 @@ try{
     await seoNode.scrollIntoViewIfNeeded();
     await seoNode.click();
     assert.equal(await page.locator('.constellation-detail h3').textContent(),'SEO',width+'px skill node did not update its detail panel.');
+    await page.evaluate(()=>window.scrollTo(0,0));
     assert.equal(layout.approachCards,4,width+'px approach steps are missing.');
     assert.equal(layout.approachVisuals,4,width+'px illustrated approach visuals are missing.');
     assert.equal(layout.credentials,3,width+'px professional appointment records are missing.');
@@ -314,6 +315,7 @@ try{
     await page.locator('.project-visual').first().click();
     const dialog=page.getByRole('dialog',{name:/Dheeraj Jewellers case study/i});
     await dialog.waitFor({state:'visible'});
+    await page.waitForFunction(()=>Boolean(document.activeElement?.closest('.case-modal')));
     const state=await page.evaluate(()=>({
       bodyLocked:document.body.classList.contains('modal-open'),
       modalVisible:document.querySelector('.case-modal')?.getBoundingClientRect().width>0,
