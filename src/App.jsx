@@ -56,6 +56,15 @@ const skills=[
 {n:'03',title:'Technology & AI',items:['JavaScript','React & Vite','Node.js','Cloudflare','Supabase','Gemini API']},
 {n:'04',title:'Research & communication',items:['Audience research','Competitor analysis','Campaign planning','Brand storytelling','Content writing','Business development']}
 ];
+const constellation=[
+{name:'Digital Marketing',x:18,y:29,desc:'Audience-led brand growth, social strategy and LinkedIn marketing.',tools:['Social media strategy','LinkedIn marketing','Market research']},
+{name:'SEO',x:47,y:13,desc:'Search visibility grounded in SEO fundamentals.',tools:['SEO fundamentals']},
+{name:'Content Strategy',x:77,y:27,desc:'Plan useful content and shape a clear story across formats.',tools:['Content planning','Short-form video','Reels & carousels','Brand storytelling','Content writing']},
+{name:'Business Development',x:84,y:70,desc:'Research markets and build practical B2B outreach.',tools:['B2B outreach','Competitor analysis','Business development']},
+{name:'AI Tools',x:52,y:86,desc:'Apply AI tools in content work and product workflows.',tools:['Gemini API','AI-assisted content']},
+{name:'Automation',x:20,y:70,desc:'Built AI-assisted workflows at EvePaper that reduced ideation time by about 70%.',tools:['AI-assisted workflows','Campaign planning']},
+{name:'Creative Technology',x:51,y:49,desc:'Build and connect practical web, cloud and database experiences.',tools:['JavaScript','React & Vite','Node.js','Cloudflare','Supabase']}
+];
 
 const archive=[
 {n:'01',kind:'MARKET RESEARCH · 30 PAGES',title:'Ed-Tech Market Research',description:'Six high-impact trends and three campaign directions prepared for Schola Classes.',image:'archive/market-research.webp',imageUrl:'https://images.unsplash.com/photo-1773597996495-ec88cdf63384?auto=format&fit=crop&w=1100&q=82',imageSource:'UNSPLASH',alt:'Editorial still life of an open education research report with charts and campus photography.',href:'https://docs.google.com/document/d/14KjqfYJNNI6BWnWsDJkEJoQvbBpW-DmV/edit',action:'Open report'},
@@ -249,9 +258,9 @@ if(!canvas||!hero||window.matchMedia('(max-width: 760px)').matches)return;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lowPower=(navigator.hardwareConcurrency||8)<=4||((navigator.deviceMemory||8)<=4);
 if(lowPower&&!reduced)return;
-let gl=null,program=null,buffer=null,raf=0,timer=0,resizeObserver=null,intersectionObserver=null;
+let gl=null,program=null,buffer=null,raf=0,resizeObserver=null,intersectionObserver=null;
 let isInView=false,isPageVisible=document.visibilityState==='visible';
-let mouseX=.78,mouseY=.52,uniforms={};
+let mouseX=.5,mouseY=.5,uniforms={},quality=.9,lastFrame=0,averageFrame=16.7,qualityFrames=0;
 const vertexSource=[
 'attribute vec2 a_position;',
 'varying vec2 v_uv;',
@@ -268,23 +277,23 @@ const fragmentSource=[
 'varying vec2 v_uv;',
 '',
 'mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}',
-'float sdTorus(vec3 p,vec2 t){return length(vec2(length(p.xz)-t.x,p.y))-t.y;}',
-'float smin(float a,float b,float k){float h=max(k-abs(a-b),0.0)/k;return min(a,b)-h*h*k*.25;}',
+'float sdBox(vec2 p,vec2 b){vec2 d=abs(p)-b;return length(max(d,0.0))+min(max(d.x,d.y),0.0);}',
 '',
 'float scene(vec3 p){',
-' vec3 a=p;',
-' a.xz=rot(u_time*.21+(u_mouse.x-.5)*.62)*a.xz;',
-' a.xy=rot(u_time*.13+(u_mouse.y-.5)*.24)*a.xy;',
-' float ringA=sdTorus(a,vec2(.55,.092));',
-' vec3 b=p;',
-' b.yz=rot(1.08+sin(u_time*.16)*.13)*b.yz;',
-' b.xz=rot(-u_time*.18+(u_mouse.x-.5)*.35)*b.xz;',
-' float ringB=sdTorus(b,vec2(.43,.061));',
-' vec3 c=p;',
-' c.xy=rot(-.72+u_time*.11)*c.xy;',
-' float ringC=sdTorus(c,vec2(.69,.014));',
-' float core=length(p)-.205;',
-' return smin(smin(smin(ringA,ringB,.105),ringC,.055),core,.065);',
+' vec3 q=p;',
+' q.xz=rot((u_mouse.x-.5)*.16)*q.xz;',
+' q.yz=rot((u_mouse.y-.5)*.11+sin(u_time*.19)*.035)*q.yz;',
+' float y=clamp(q.y,-.68,.68);',
+' float t=(y+.68)/1.36;',
+' float centerX=.56*sin(y*2.2+.38)+.12*sin(y*4.7-.2);',
+' float centerZ=.17*sin(y*2.65-.35);',
+' float fold=.92*sin(y*2.15+.42+u_time*.035)+(u_mouse.x-.5)*.12;',
+' vec2 face=rot(fold)*(q.xz-vec2(centerX,centerZ));',
+' float halfWidth=.012+.145*sin(3.14159*t);',
+' float halfDepth=.008+.025*sin(3.14159*t);',
+' float sheet=sdBox(face,vec2(halfWidth,halfDepth));',
+' float ends=abs(q.y)-.68;',
+' return max(sheet,ends);',
 '}',
 '',
 'vec3 normalAt(vec3 p){',
@@ -298,7 +307,7 @@ const fragmentSource=[
 '',
 'void main(){',
 ' vec2 uv=(gl_FragCoord.xy-.5*u_resolution.xy)/u_resolution.y;',
-' uv.x-=.235;',
+' uv*=1.1;',
 ' vec3 ro=vec3(0.0,0.0,3.05);',
 ' vec3 rd=normalize(vec3(uv,-1.82));',
 ' float travel=0.0;',
@@ -319,18 +328,20 @@ const fragmentSource=[
 ' float diffuseA=max(dot(n,lightA),0.0);',
 ' float diffuseB=max(dot(n,lightB),0.0);',
 ' vec3 halfVector=normalize(lightA-rd);',
-' float specular=pow(max(dot(n,halfVector),0.0),62.0);',
+' float specular=pow(max(dot(n,halfVector),0.0),88.0);',
 ' float rim=pow(1.0-max(dot(n,-rd),0.0),3.0);',
 ' float bands=.5+.5*sin(position.y*18.0+position.x*11.0+u_time*.7);',
-' vec3 cobalt=vec3(.025,.16,.58);',
-' vec3 cyan=vec3(.0,.72,.85);',
-' vec3 silver=vec3(.72,.88,1.0);',
-' vec3 base=mix(cobalt,cyan,smoothstep(.18,.88,bands+diffuseB*.18));',
+' vec3 cobalt=vec3(.018,.075,.24);',
+' vec3 cyan=vec3(.0,.72,.92);',
+' vec3 silver=vec3(.84,.94,1.0);',
+' float brushed=.5+.5*sin(position.y*74.0+position.x*21.0);',
+' vec3 steel=mix(vec3(.025,.055,.13),vec3(.78,.88,.96),smoothstep(.18,.84,bands*.72+diffuseB*.16+brushed*.12));',
+' vec3 base=mix(steel,cyan,smoothstep(.68,.98,diffuseB+rim*.38)*.42);',
 ' vec3 violet=vec3(.36,.12,.98);',
-' vec3 colour=base*(.30+diffuseA*.78+diffuseB*.3);',
-' colour=mix(colour,violet,smoothstep(.38,.98,bands)*.22);',
-' colour+=silver*(specular*1.75+rim*.62);',
-' colour+=vec3(.0,.42,.88)*pow(max(dot(n,lightB),0.0),5.0);',
+' vec3 colour=base*(.22+diffuseA*.72+diffuseB*.24);',
+' colour=mix(colour,violet,smoothstep(.38,.98,bands)*.18);',
+' colour+=silver*(specular*2.25+rim*.55);',
+' colour+=vec3(.0,.48,.96)*pow(max(dot(n,lightB),0.0),7.0);',
 ' float alpha=.96;',
 ' gl_FragColor=vec4(colour,alpha);',
 '}'
@@ -347,7 +358,7 @@ return shader;
 };
 const setup=()=>{
 try{
-gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
+gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:false,stencil:false,powerPreference:'low-power'});
 if(!gl)return false;
 const vs=compile(gl.VERTEX_SHADER,vertexSource),fs=compile(gl.FRAGMENT_SHADER,fragmentSource);
 program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
@@ -366,7 +377,7 @@ return true;
 const resize=()=>{
 if(!gl)return;
 const rect=canvas.getBoundingClientRect();
-const areaScale=Math.min(.84,800/Math.max(1,rect.width),480/Math.max(1,rect.height));
+const areaScale=Math.min(quality,900/Math.max(1,rect.width),700/Math.max(1,rect.height));
 const ratio=Math.min(window.devicePixelRatio||1,1)*areaScale;
 const width=Math.max(1,Math.round(rect.width*ratio)),height=Math.max(1,Math.round(rect.height*ratio));
 if(canvas.width!==width||canvas.height!==height){
@@ -375,19 +386,17 @@ gl.uniform2f(uniforms.resolution,width,height);
 }
 };
 const stop=()=>{
-if(timer){window.clearTimeout(timer);timer=0;}
 if(raf){cancelAnimationFrame(raf);raf=0;}
 };
 const schedule=()=>{
-if(reduced||!isInView||!isPageVisible||raf||timer||!gl)return;
-timer=window.setTimeout(()=>{
-timer=0;
-if(isInView&&isPageVisible)raf=requestAnimationFrame(draw);
-},44);
+if(reduced||!isInView||!isPageVisible||raf||!gl)return;
+raf=requestAnimationFrame(draw);
 };
 const draw=now=>{
 raf=0;
 if(!gl||!isInView||!isPageVisible)return;
+if(lastFrame){const elapsed=now-lastFrame;averageFrame=averageFrame*.9+elapsed*.1;qualityFrames++;if(qualityFrames>=36){qualityFrames=0;const next=averageFrame>23?Math.max(.48,quality-.1):averageFrame<17?Math.min(.9,quality+.035):quality;if(next!==quality){quality=next;resize();}}}
+lastFrame=now;
 gl.clear(gl.COLOR_BUFFER_BIT);
 gl.uniform1f(uniforms.time,reduced?0:now*.00042);
 gl.uniform2f(uniforms.mouse,mouseX,mouseY);
@@ -403,7 +412,7 @@ gl.drawArrays(gl.TRIANGLES,0,6);
 };
 const pointer=e=>{
 if(!isInView)return;
-const rect=hero.getBoundingClientRect();
+const rect=canvas.getBoundingClientRect();
 if(e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom){
 mouseX=(e.clientX-rect.left)/Math.max(1,rect.width);
 mouseY=1-(e.clientY-rect.top)/Math.max(1,rect.height);
@@ -441,23 +450,12 @@ if(gl&&program)gl.deleteProgram(program);
 };
 },[]);
 return <div className="hero-atmosphere" aria-hidden="true">
-<div className="hero-energy-field">
- <i className="hero-energy-ring hero-energy-ring-outer"/>
- <i className="hero-energy-ring hero-energy-ring-middle"/>
- <i className="hero-energy-ring hero-energy-ring-inner"/>
- <i className="hero-energy-streak hero-energy-streak-one"/>
- <i className="hero-energy-streak hero-energy-streak-two"/>
- <i className="hero-energy-streak hero-energy-streak-three"/>
- <i className="hero-energy-core"/>
- <i className="hero-energy-particles"/>
-</div>
 <canvas className="hero-atmosphere-canvas" ref={canvasRef}/>
 </div>;
 }
 
 function Hero(){
 const [active,setActive]=useState(0);
-const [paused,setPaused]=useState(false);
 const [direction,setDirection]=useState(1);
 const imageRef=useRef(null);
 const touchStart=useRef(null);
@@ -467,30 +465,6 @@ const next=heroHighlights[(active+1)%heroHighlights.length];
 const go=(step)=>{setDirection(step>=0?1:-1);setActive(value=>(value+step+heroHighlights.length)%heroHighlights.length);};
 const goTo=(index)=>{const delta=(index-active+heroHighlights.length)%heroHighlights.length;setDirection(delta<=heroHighlights.length/2?1:-1);setActive(index);};
 useEffect(()=>{
-if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(max-width: 760px)').matches)return;
-const stage=document.querySelector('.hero-carousel');
-if(!stage||!('IntersectionObserver'in window))return;
-let inView=false;
-let pageVisible=document.visibilityState==='visible';
-let timer=0;
-const stop=()=>{if(timer){window.clearTimeout(timer);timer=0;}};
-const schedule=()=>{
-stop();
-if(inView&&pageVisible&&!paused)timer=window.setTimeout(()=>go(1),6800);
-};
-const observer=new IntersectionObserver(entries=>{
-inView=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>.2);
-if(inView)schedule();else stop();
-},{threshold:[0,.2,.5]});
-observer.observe(stage);
-const onVisibility=()=>{
-pageVisible=document.visibilityState==='visible';
-if(pageVisible)schedule();else stop();
-};
-document.addEventListener('visibilitychange',onVisibility);
-return()=>{stop();observer.disconnect();document.removeEventListener('visibilitychange',onVisibility);};
-},[active,paused]);
-useEffect(()=>{
 const image=imageRef.current;
 if(!image)return;
 const caption=document.querySelector('.hero-carousel-caption');
@@ -499,10 +473,10 @@ gsap.fromTo(image,{x:direction*76,rotationY:direction*15,z:-110,rotationX:3,opac
 if(caption)gsap.fromTo(caption,{y:24,z:70,rotationX:-9,autoAlpha:0,transformPerspective:900},{y:0,z:0,rotationX:0,autoAlpha:1,duration:.72,delay:.22,ease:'power3.out'});
 return()=>{gsap.killTweensOf(image);if(caption)gsap.killTweensOf(caption);};
 },[active,direction]);
-const handleTouchStart=e=>{touchStart.current=e.touches[0]?.clientX??null;setPaused(true);};
-const handleTouchEnd=e=>{if(touchStart.current===null)return;const dx=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(dx)>42)go(dx<0?1:-1);touchStart.current=null;setPaused(false);};
+const handleTouchStart=e=>{touchStart.current=e.touches[0]?.clientX??null;};
+const handleTouchEnd=e=>{if(touchStart.current===null)return;const dx=e.changedTouches[0].clientX-touchStart.current;if(Math.abs(dx)>42)go(dx<0?1:-1);touchStart.current=null;};
 return <section className="hero hero-editorial" id="top">
-<div className="hero-grain"/><div className="hero-contours"/><HeroAtmosphere/>
+<div className="hero-grain"/><div className="hero-contours"/>
 <div className="hero-shell">
 <div className="hero-copy">
 <div className="hero-pretitle"><span className="hero-pretitle-line"/> DIGITAL MARKETING <b>×</b> BRAND GROWTH <b>×</b> CREATIVE TECHNOLOGY</div>
@@ -512,8 +486,10 @@ return <section className="hero hero-editorial" id="top">
 <div className="hero-proof-strip"><div><strong>17K+</strong><span>FOLLOWERS ACROSS MANAGED PAGES</span></div><div><strong>07</strong><span>BRAND PROJECTS</span></div><div><strong>06</strong><span>DIGITAL BUILDS</span></div></div>
 <div className="hero-footnote"><span><i className="availability-dot"/> OPEN TO SELECT PROJECTS & COLLABORATIONS</span><span>REWA, INDIA <b>·</b> WORKING EVERYWHERE</span></div>
 </div>
-<div className="hero-stage hero-carousel" aria-label="Selected highlights slideshow" role="region" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}}} tabIndex="0">
-<div className="hero-stage-top"><span>SELECTED HIGHLIGHTS / 2026</span><span>0{active+1} / 0{heroHighlights.length}</span></div>
+<div className="hero-stage hero-carousel" aria-label="Selected highlights slideshow" role="region" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}if(e.key==='ArrowRight'){e.preventDefault();go(1);}}} tabIndex="0">
+<HeroAtmosphere/>
+<svg className="hero-ribbon-fallback" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hero-ribbon-gradient" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#14264A"/><stop offset=".34" stopColor="#2864ED"/><stop offset=".56" stopColor="#56E1F4"/><stop offset=".74" stopColor="#8264F5"/><stop offset="1" stopColor="#101C36"/></linearGradient></defs><path d="M8 86C23 76 19 31 42 20c20-10 43 4 49 20 7 19-14 30-29 39" fill="none" stroke="url(#hero-ribbon-gradient)" strokeWidth="8" strokeLinecap="round"/><path d="M8 86C23 76 19 31 42 20c20-10 43 4 49 20 7 19-14 30-29 39" fill="none" stroke="#B5F5FF" strokeOpacity=".78" strokeWidth="1.15" strokeLinecap="round"/></svg>
+<div className="hero-stage-top"><span>THE CREATIVE SIGNAL</span><span>REWA · INDIA</span></div>
 <button className="hero-slide-preview hero-slide-preview-prev" type="button" onClick={()=>go(-1)} aria-label={'Previous highlight: '+previous.title}>
 <Img file={previous.file} alt="" loading="lazy" sizes="(max-width: 760px) 28vw, 160px"/><span>{previous.label}</span>
 </button>
@@ -525,15 +501,11 @@ return <section className="hero hero-editorial" id="top">
 <button className="hero-slide-preview hero-slide-preview-next" type="button" onClick={()=>go(1)} aria-label={'Next highlight: '+next.title}>
 <Img file={next.file} alt="" loading="lazy" sizes="(max-width: 760px) 28vw, 160px"/><span>{next.label}</span>
 </button>
-<div className="hero-carousel-orbit" aria-hidden="true"><span>AG</span><i/></div>
-<div className="hero-stage-bottom"><span>REAL PEOPLE. REAL PROJECTS. THOUGHTFUL EXECUTION.</span><span>REWA · INDIA</span></div>
 <div className="hero-carousel-controls" aria-label="Slideshow controls">
 <button className="hero-carousel-arrow" type="button" onClick={()=>go(-1)} aria-label="Previous highlight"><ArrowLeft size={16}/></button>
 <div className="hero-carousel-dots">{heroHighlights.map((slide,index)=><button key={slide.key} type="button" className={index===active?'is-active':''} onClick={()=>goTo(index)} aria-label={'Show highlight '+(index+1)+': '+slide.title} aria-current={index===active?'true':undefined}><span/></button>)}</div>
 <button className="hero-carousel-arrow" type="button" onClick={()=>go(1)} aria-label="Next highlight"><ArrowRight size={16}/></button>
-<span className="hero-carousel-count">0{active+1} <i>/</i> 0{heroHighlights.length}</span>
 </div>
-<div className="hero-autoplay-track" aria-hidden="true"><span key={active} className={paused?'is-paused':''}/></div>
 </div>
 </div>
 <div className="hero-scroll"><span>SCROLL TO DISCOVER</span><i/><ArrowDown size={14}/></div><div className="hero-side-index">AMBKESHWAR DIGITAL / PERSONAL PORTFOLIO</div>
@@ -721,7 +693,7 @@ return <div className={'experience-brand-lockup '+(item.logoClass||'')}>
 </div>;
 }
 
-function Experience(){return <section className="experience-section section-pad" id="experience"><div className="section-inner experience-layout"><div className="experience-intro"><Eyebrow>05 / EXPERIENCE</Eyebrow><h2>Learning by<br/><em>doing the work.</em></h2><p>Hands-on work across SaaS product marketing, B2B business development, education, creator content, market research and independent brand growth.</p><div className="experience-intro-note"><span>07</span><div><b>WORKING CONTEXTS</b><small>Different teams. Different audiences. Practical learning.</small></div></div><a className="text-link" href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a></div><div className="experience-list">{roles.map(item=><article className="experience-item" data-reveal key={item.n}><div className={'experience-art experience-art-'+item.n}><ExperienceBrand item={item}/><span className="experience-art-number">{item.n} / 07</span><i/><small>{item.domain}</small></div><div className="experience-detail"><small>{item.period}</small><h3>{item.org}</h3><p>{item.role}</p><b>{item.focus}</b></div><ArrowUpRight className="experience-arrow" size={16}/></article>)}</div></div></section>;}
+function Experience(){return <section className="experience-section section-pad" id="experience"><div className="section-inner experience-layout"><div className="experience-intro"><Eyebrow>05 / EXPERIENCE</Eyebrow><h2>Learning by<br/><em>doing the work.</em></h2><p>Hands-on work across SaaS product marketing, B2B business development, education, creator content, market research and independent brand growth.</p><div className="experience-intro-note"><span>07</span><div><b>WORKING CONTEXTS</b><small>Different teams. Different audiences. Practical learning.</small></div></div><a className="text-link" href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a></div><div className="experience-list"><svg className="experience-timeline-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path className="timeline-track" d="M24 4 C24 13 76 14 76 25 S24 38 24 50 S76 63 76 75 S24 87 24 96"/><path className="timeline-tracer" d="M24 4 C24 13 76 14 76 25 S24 38 24 50 S76 63 76 75 S24 87 24 96"/></svg>{roles.map(item=><article className="experience-item" data-reveal key={item.n}><div className={'experience-art experience-art-'+item.n}><ExperienceBrand item={item}/><span className="experience-art-number">{item.n} / 07</span><i/><small>{item.domain}</small></div><div className="experience-detail"><small>{item.period}</small><h3>{item.org}</h3><p>{item.role}</p><b>{item.focus}</b></div><ArrowUpRight className="experience-arrow" size={16}/></article>)}</div></div></section>;}
 
 const campusPrograms=[
 {n:'01',mark:'NC',org:'Naukri Campus',program:'Campus Ambassador',date:'15 DEC 2026',status:'SELECTED',detail:'Welcome to the squad. The selection email states that the programme chose a small group from 10,037 applicants.',proof:'SELECTION CONFIRMATION',image:'campus/naukri-selection.webp',alt:'Naukri Campus ambassador welcome email, reconstructed from the original message.' ,emailType:'naukri'},
@@ -843,16 +815,20 @@ research:<svg viewBox="0 0 300 146" role="presentation">
 return <div className={'toolkit-visual toolkit-visual-'+kind} aria-hidden="true"><div className="toolkit-visual-glow"/>{art[kind]}<span className="toolkit-visual-caption">{kind==='marketing'?'AUDIENCE → MOMENTUM':kind==='creative'?'IDEA → EXPRESSION':kind==='technology'?'TOOLS → APPLICATION':'QUESTION → INSIGHT'}</span></div>;
 }
 
-function Toolkit(){return <section className="toolkit-section section-pad" id="toolkit"><div className="section-inner">
-<div className="section-heading"><div><Eyebrow>08 / THE TOOLKIT</Eyebrow><h2>A practical<br/><em>creative stack.</em></h2></div><p>Tools are not the strategy. They are the instruments behind the work — chosen for the job, not collected for a list.</p></div>
-<div className="toolkit-grid">{skills.map((group,i)=><article className={'toolkit-panel toolkit-panel-'+group.n} data-reveal key={group.n}>
-<div className="toolkit-panel-top"><span>{group.n}</span><small>WORKING DISCIPLINE / 0{i+1}</small></div>
-<ToolkitVisual kind={['marketing','creative','technology','research'][i]}/>
-<h3>{group.title}</h3>
-<div className="skill-tags">{group.items.map(skill=><span key={skill}>{skill}</span>)}</div>
-</article>)}</div>
+function Toolkit(){
+const [active,setActive]=useState(6);
+const selected=constellation[active];
+return <section className="toolkit-section section-pad" id="toolkit"><div className="section-inner">
+<div className="section-heading"><div><Eyebrow>08 / THE TOOLKIT</Eyebrow><h2>Connected by<br/><em>curiosity.</em></h2></div><p>Seven working disciplines, connected by one practical idea: use strategy, creativity and technology to move the work forward.</p></div>
+<div className="skills-constellation" data-reveal>
+<svg className="constellation-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 29L47 13L77 27L84 70L52 86L20 70L18 29M18 29L51 49L47 13M77 27L51 49L84 70M20 70L51 49L52 86"/><path className="constellation-pulse" d="M18 29L47 13L77 27L84 70L52 86L20 70L18 29M18 29L51 49L47 13M77 27L51 49L84 70M20 70L51 49L52 86"/></svg>
+{constellation.map((node,index)=><button type="button" key={node.name} className={'constellation-node'+(active===index?' is-active':'')+(index===6?' constellation-core':'')} style={{'--node-x':node.x+'%','--node-y':node.y+'%'}} onClick={()=>setActive(index)} aria-pressed={active===index}><i/><span>{node.name}</span></button>)}
+<div className="constellation-caption"><small>INTERACTIVE MAP / 07 DISCIPLINES</small><span>SELECT A NODE TO EXPLORE</span></div>
+</div>
+<aside className="constellation-detail" aria-live="polite" data-reveal><div><small>DISCIPLINE / {String(active+1).padStart(2,'0')}</small><h3>{selected.name}</h3><p>{selected.desc}</p></div><div className="constellation-tools"><small>IN PRACTICE</small><div>{selected.tools.map(tool=><span key={tool}>{tool}</span>)}</div></div></aside>
 <div className="toolkit-footnote"><span>JUDGEMENT FIRST. TOOLS SECOND.</span><span>BUILT AROUND THE OUTCOME.</span></div>
-</div></section>;}
+</div></section>;
+}
 
 function Archive(){return <section className="archive-section section-pad" id="archive"><div className="section-inner"><div className="section-heading"><div><Eyebrow>09 / THE ARCHIVE</Eyebrow><h2>Work behind<br/><em>the work.</em></h2></div><p>Reels, research, campaign documents and supporting material. A closer look at how the thinking gets made.</p></div><div className="archive-visuals">{creative.map((item,i)=><a className="archive-visual" href={item.href} target="_blank" rel="noreferrer" key={item.n}><div className="archive-visual-image" data-cursor="OPEN"><Img file={item.image} alt={item.brand+' '+item.title}/><span>{item.type}</span><i><ArrowUpRight size={18}/></i></div><div className="archive-visual-info"><small>{item.n} / SELECTED CREATIVE</small><h3>{item.brand} <em>{item.title}</em></h3><span>VIEW WORK <ArrowUpRight size={13}/></span></div></a>)}</div><div className="document-list"><div className="document-list-head"><span>DOCUMENTS, RESEARCH & REPORTS</span><span>OPEN ORIGINAL FILE ↗</span></div>{archive.map(item=><a className="document-row" href={item.href} target="_blank" rel="noreferrer" key={item.n}><span className="document-number">{item.n}</span><div className="document-thumb" data-cursor="OPEN FILE">
 <img src={item.imageUrl} alt={item.alt} loading="lazy" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=media(item.image);}}/>
@@ -962,7 +938,7 @@ function Ready(){return <section className="ready-section"><div className="secti
 function Contact(){
 const [status,setStatus]=useState('');const [sending,setSending]=useState(false);
 const submit=async e=>{e.preventDefault();if(sending)return;const form=e.currentTarget;const data=new FormData(form);if(data.get('website')){form.reset();setStatus('Thank you — your message has been received.');return;}const payload={name:data.get('name'),email:data.get('email'),business:data.get('business'),brief:data.get('brief'),website:data.get('website')};const subject='Project enquiry — '+(payload.business||payload.name||'Ambkeshwar Digital');const body=['Name: '+payload.name,'Email: '+payload.email,'Business: '+(payload.business||'Not provided'),'','Project brief:',payload.brief].join('\\n');if(apiBase){setSending(true);setStatus('Sending your brief…');try{const response=await fetch(apiBase+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.message||'Contact service unavailable');form.reset();setStatus('Thank you — your brief has been sent. I’ll be in touch soon.');return;}catch{setStatus('The online form is unavailable. Opening an email draft instead.');}finally{setSending(false);}}else setStatus('Opening a pre-filled email draft in your mail app…');window.location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);};
-return <section className="contact-section section-pad" id="contact"><div className="section-inner"><div className="contact-heading"><Eyebrow>15 / LET’S TALK</Eyebrow><h2>Have something<br/><em>worth building?</em></h2><p>Tell me where you are, what you are working towards and what a stronger digital presence could make possible.</p></div><div className="contact-layout"><div className="contact-info"><a href={'mailto:'+email} className="contact-line"><small>EMAIL</small><strong>{email}</strong><ArrowUpRight size={16}/></a><a href={whatsapp} target="_blank" rel="noreferrer" className="contact-line"><small>WHATSAPP</small><strong>+91 81096 69064</strong><ArrowUpRight size={16}/></a><div className="contact-line"><small>BASED IN</small><strong>Rewa, Madhya Pradesh, India</strong><Compass size={16}/></div><p>Every good collaboration begins with a thoughtful conversation. Tell me a little about yours.</p><div className="contact-social"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-honey"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="form-two"><label>Your name<input name="name" autoComplete="name" placeholder="Name" minLength="2" maxLength="80" required/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength="254" required/></label></div><label>Company / brand<input name="business" autoComplete="organization" placeholder="Your brand or organisation" maxLength="120"/></label><label>What would you like to work on?<textarea name="brief" rows="4" minLength="15" maxLength="3000" placeholder="A little about the project, the challenge or the opportunity…" required/></label><button className="button button-gold form-submit" type="submit" disabled={sending}>{sending?'SENDING…':'SEND PROJECT BRIEF'} <ArrowUpRight size={16}/></button><p className="form-status" role="status" aria-live="polite">{status}</p><small className="form-note">{apiBase?'Your enquiry is sent through the portfolio contact service.':'Your email app will open with a ready-to-send message. No information is stored on this website.'}</small></form></div></div></section>;
+return <section className="contact-section section-pad" id="contact"><div className="contact-portal" aria-hidden="true"><div className="contact-portal-rotor"><i/><i/><i/><b>OPEN<br/>TO WHAT'S NEXT</b></div><span>AMBKESHWAR DIGITAL / REWA · INDIA</span></div><div className="section-inner"><div className="contact-heading"><Eyebrow>15 / LET’S TALK</Eyebrow><h2>Have something<br/><em>worth building?</em></h2><p>Tell me where you are, what you are working towards and what a stronger digital presence could make possible.</p></div><div className="contact-layout"><div className="contact-info"><a href={'mailto:'+email} className="contact-line"><small>EMAIL</small><strong>{email}</strong><ArrowUpRight size={16}/></a><a href={whatsapp} target="_blank" rel="noreferrer" className="contact-line"><small>WHATSAPP</small><strong>+91 81096 69064</strong><ArrowUpRight size={16}/></a><div className="contact-line"><small>BASED IN</small><strong>Rewa, Madhya Pradesh, India</strong><Compass size={16}/></div><p>Every good collaboration begins with a thoughtful conversation. Tell me a little about yours.</p><div className="contact-social"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-honey"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="form-two"><label>Your name<input name="name" autoComplete="name" placeholder="Name" minLength="2" maxLength="80" required/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength="254" required/></label></div><label>Company / brand<input name="business" autoComplete="organization" placeholder="Your brand or organisation" maxLength="120"/></label><label>What would you like to work on?<textarea name="brief" rows="4" minLength="15" maxLength="3000" placeholder="A little about the project, the challenge or the opportunity…" required/></label><button className="button button-gold form-submit" type="submit" disabled={sending}>{sending?'SENDING…':'SEND PROJECT BRIEF'} <ArrowUpRight size={16}/></button><p className="form-status" role="status" aria-live="polite">{status}</p><small className="form-note">{apiBase?'Your enquiry is sent through the portfolio contact service.':'Your email app will open with a ready-to-send message. No information is stored on this website.'}</small></form></div></div></section>;
 }
 
 function Footer(){return <footer className="site-footer"><div className="section-inner"><div className="footer-top"><div><Mark/><p>Clear thinking. Thoughtful content.<br/>Meaningful digital momentum.</p></div><div className="footer-links"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram <ArrowUpRight size={12}/></a><a href="https://github.com/ambkeshwargupta" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={12}/></a><a href={'mailto:'+email}><Mail size={15}/> Email <ArrowUpRight size={12}/></a><a href={resumeUrl} download><Download size={14}/> Résumé</a></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© 2026 AMBKESHWAR GUPTA</span><span>REWA · MADHYA PRADESH · INDIA</span><span>AMBKESHWAR DIGITAL</span></div></div></footer>;}
@@ -982,17 +958,33 @@ entries.forEach(entry=>{marqueeTrack.style.animationPlayState=entry.isIntersecti
 marqueeObserver.observe(marquee);
 cleanups.push(()=>{marqueeObserver?.disconnect();marqueeTrack.style.removeProperty('animation-play-state');});
 }
+const animatedSections=gsap.utils.toArray('.skills-constellation,.experience-list');
+if(animatedSections.length&&'IntersectionObserver'in window){
+const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-in-view',entry.isIntersecting)),{rootMargin:'80px 0px',threshold:0});
+animatedSections.forEach(section=>sectionObserver.observe(section));
+cleanups.push(()=>{sectionObserver.disconnect();animatedSections.forEach(section=>section.classList.remove('is-in-view'));});
+}
 
 const ctx=gsap.context(()=>{
 gsap.fromTo('.work-toolbar',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.64,ease:'power3.out',scrollTrigger:{trigger:'.work-section',start:'top 72%',once:true}});
 const heroTimeline=gsap.timeline({defaults:{ease:'power3.out'}});
 heroTimeline
-.fromTo('.hero-pretitle',{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.62},0)
-.fromTo('.hero-title-line > span',{yPercent:112,rotationX:-10,autoAlpha:0},{yPercent:0,rotationX:0,autoAlpha:1,duration:.92,stagger:.1,ease:'power3.out'},.1)
-.fromTo('.hero-description,.hero-ctas,.hero-proof-strip,.hero-footnote',{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.11,ease:'power3.out'},.48)
-.fromTo('.hero-stage',{y:42,autoAlpha:0,scale:.94,rotationY:-9,rotationX:3},{y:0,autoAlpha:1,scale:1,rotationY:0,rotationX:0,duration:1.35,ease:'power3.out'},.18);
+.fromTo('.hero-stage',{y:14,autoAlpha:0,scale:.985,rotationY:-2,rotationX:1},{y:0,autoAlpha:1,scale:1,rotationY:0,rotationX:0,duration:.64,ease:'power3.out'},0)
+.fromTo('.hero-pretitle',{y:12,autoAlpha:0},{y:0,autoAlpha:1,duration:.48},.15)
+.fromTo('.hero-title-line > span',{yPercent:112,rotationX:-8,autoAlpha:0},{yPercent:0,rotationX:0,autoAlpha:1,duration:.78,stagger:.09,ease:'power3.out'},.3)
+.fromTo('.hero-description',{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.58},.48)
+.fromTo('.hero-slide-frame',{y:20,z:-50,autoAlpha:0,scale:.985},{y:0,z:0,autoAlpha:1,scale:1,duration:.74,ease:'power3.out'},.58)
+.fromTo('.hero-atmosphere-canvas',{scale:.94,autoAlpha:0},{scale:1,autoAlpha:.96,duration:.86,ease:'power2.out'},.78)
+.fromTo('.hero-slide-preview-prev',{x:-18,z:-60,rotationY:8,autoAlpha:0},{x:0,z:35,rotationY:0,autoAlpha:1,duration:.7,ease:'power3.out'},.98)
+.fromTo('.hero-slide-preview-next',{x:20,z:-80,rotationY:-9,autoAlpha:0},{x:0,z:10,rotationY:0,autoAlpha:1,duration:.68,ease:'power3.out'},1.15)
+.fromTo('.hero-ctas',{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.56},1.05)
+.fromTo('.hero-proof-strip',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.52},1.3)
+.fromTo('.hero-footnote',{y:14,autoAlpha:0},{y:0,autoAlpha:1,duration:.52},1.4);
 gsap.to('.hero-stage',{y:-34,rotationY:-3.2,rotationX:1.4,scale:.975,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.72}});
-gsap.to('.hero-carousel-orbit',{y:-42,scale:1.12,rotation:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.85}});
+gsap.to('.hero-atmosphere-canvas',{y:-14,z:-30,scale:.98,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+gsap.to('.hero-slide-frame',{y:-18,z:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+gsap.to('.hero-slide-preview-prev',{y:12,z:45,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.82}});
+gsap.to('.hero-slide-preview-next',{y:-13,z:-28,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.88}});
 gsap.utils.toArray('.hero-float-card').forEach((card,index)=>gsap.to(card,{y:index?-18:15,rotation:index?4:-4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}}));
 
 const revealGroups=[
@@ -1078,7 +1070,7 @@ if(paths.length)gsap.to(paths,{strokeDashoffset:0,duration:1.45,stagger:.07,ease
 if(nodes.length)gsap.fromTo(nodes,{scale:.35,transformOrigin:'50% 50%',autoAlpha:0},{scale:1,autoAlpha:1,duration:.65,stagger:.1,ease:'back.out(1.6)',scrollTrigger:{trigger:visual,start:'top 85%',once:true,delay:index*.04}});
 });
 // Infinite decorative motion runs only while its own section is visible.
-const orbitTargets=gsap.utils.toArray('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring');
+const orbitTargets=gsap.utils.toArray('.approach-visual-understand .orbit-ring,.toolkit-visual-marketing .orbit-ring,.contact-portal-rotor');
 orbitTargets.forEach(target=>{
 const section=target.closest('section')||target;
 const orbit=gsap.to(target,{rotation:360,transformOrigin:'50% 50%',duration:42,ease:'none',repeat:-1,paused:true});
@@ -1101,6 +1093,8 @@ onLeave:()=>floatTimeline.pause(),onLeaveBack:()=>floatTimeline.pause()
 cleanups.push(()=>{heroLoopTrigger.kill();floatTimeline.kill();});
 }
 gsap.to('.hero-contours',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+const aboutDepth=gsap.timeline({scrollTrigger:{trigger:'.about-section',start:'top bottom',end:'bottom top',scrub:.75,invalidateOnRefresh:true}});
+aboutDepth.to('.about-collage-frame',{yPercent:-7,rotation:1.2,ease:'none'},0).to('.about-collage-small',{yPercent:9,rotation:-1.5,ease:'none'},0).to('.about-collage-label',{yPercent:-13,ease:'none'},0);
 
 
 // Scroll-linked image depth: the media moves inside its own frame rather than shifting layout.
@@ -1142,8 +1136,10 @@ container.addEventListener('pointerleave',leave);
 cleanups.push(()=>{container.removeEventListener('pointerenter',enter);container.removeEventListener('pointermove',move);container.removeEventListener('pointerleave',leave);gsap.killTweensOf(target);target.classList.remove('motion-tilt-target');gsap.set(target,{clearProps:'transform'});});
 });
 };
-bindTilt('.hero-carousel','.hero-slide-frame',5.6);
+bindTilt('.hero-carousel','.hero-slide-frame',3.2);
+bindTilt('.hero-slide-preview',null,2.4);
 bindTilt('.project-visual','.project-device',7.2);
+bindTilt('.credential-card','.credential-image',3.6);
 bindTilt('.product-preview-link','.product-preview',2.8);
 
 bindTilt('.creative-card','.creative-card-image',2.8);
