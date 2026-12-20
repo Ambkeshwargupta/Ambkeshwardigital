@@ -34,4 +34,4 @@ jobs:
           path: artifacts/qa
           retention-days: 7
       - name: Verify deployment output
-        run: test -f dist/index.html && test -f dist/sitemap.xml && test -f dist/favicon.svg && test -f dist/og-image.png && test -f dist/media/ambkeshwar-portrait-360.webp && test -f dist/media/ambkeshwar-portrait-360.avif
+        run: test -f dist/index.html && test -f dist/sitemap.xml && test -f dist/favicon.svg && test -f dist/og-image.png && test -f dist/media/ambkeshwar-portrait.webp && test -f dist/media/ambkeshwar-portrait-w480.webp && test -f dist/media/ambkeshwar-portrait-w600.webp
