@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import mediaVariants from './generated-media.json';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
-import {ArrowDown,ArrowRight,ArrowUpRight,ArrowLeft,Menu,X,Instagram,Linkedin,Github,Mail,MessageCircle,Download,Play,ExternalLink,Compass,Target,Clapperboard,TrendingUp,Users,BookOpen,Palette,Search,Quote,ChevronRight,Database,Gauge,RefreshCw,Layers,GitBranch,Table2,Network,Cloud,ShieldCheck,Globe,Bot,Languages,Mic,Eye,Sparkles,Server} from 'lucide-react';
+import {ArrowDown,ArrowRight,ArrowUpRight,ArrowLeft,Menu,X,Instagram,Linkedin,Github,Mail,MessageCircle,Download,Play,ExternalLink,Compass,Target,Clapperboard,TrendingUp,Users,BookOpen,Palette,Search,Quote,ChevronRight,Database,Gauge,RefreshCw,Layers,GitBranch,Table2,Network,Cloud,ShieldCheck,Globe,Bot,Languages,Mic,Eye,Sparkles,Server,CornerDownLeft,Copy} from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const media=file=>import.meta.env.BASE_URL+'media/'+file;
@@ -1193,4 +1193,117 @@ return()=>mm.revert();
 return null;
 }
 
-export default function App(){return <div className="app-shell"><IntroLoader/><CustomCursor/><ReadingLine/><Motion/><Header/><main><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></main><Footer/><a className="floating-contact" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Ambkeshwar on WhatsApp"><MessageCircle size={17}/><span>LET’S TALK</span></a></div>;}
+
+const paletteCommands=[
+{label:'Selected work',detail:'Brand and creator case studies',section:'#work',keywords:'brands clients campaigns'},
+{label:'Products & projects',detail:'Company products and independent builds',section:'#products',keywords:'omnimedia cognicloud offershield fasalsathi packwise vayuguard'},
+{label:'Capabilities',detail:'Marketing, creative and technology skills',section:'#capabilities',keywords:'skills services'},
+{label:'How I work',detail:'My approach from insight to execution',section:'#approach',keywords:'process strategy'},
+{label:'Experience',detail:'Internships and professional work',section:'#experience',keywords:'internships companies'},
+{label:'Campus & community',detail:'Student programmes and campus activity',section:'#campus',keywords:'ambassador student'},
+{label:'About',detail:'Background, education and point of view',section:'#about',keywords:'sati vidisha student'},
+{label:'Toolkit',detail:'Tools and technology I use',section:'#toolkit',keywords:'software ai tools'},
+{label:'Archive',detail:'Research, campaigns and selected documents',section:'#archive',keywords:'reports documents'},
+{label:'Credentials',detail:'MongoDB and Google Cloud learning records',section:'#credentials',keywords:'certificates badges'},
+{label:'Testimonials',detail:'Feedback from collaborators',section:'#testimonials',keywords:'reviews recommendations'},
+{label:'Creative practice',detail:'Independent visual and brand studies',section:'#creative',keywords:'design canva visual'},
+{label:'Contact',detail:'Start a project or conversation',section:'#contact',keywords:'email whatsapp hire'},
+{label:'Download résumé',detail:'Open the latest résumé file',href:resumeUrl,download:true,keywords:'cv resume'},
+{label:'Email',detail:'Send a message directly',href:'mailto:'+email,keywords:'contact mail'},
+{label:'LinkedIn',detail:'Open my professional profile',href:'https://www.linkedin.com/in/ambkeshwargupta',external:true,keywords:'social profile'},
+{label:'WhatsApp',detail:'Start a direct conversation',href:whatsapp,external:true,keywords:'message chat'},
+{label:'Copy portfolio link',detail:'Copy this website address to share',action:'copy',keywords:'share url link'}
+];
+
+function CommandPalette(){
+const [open,setOpen]=useState(false);
+const [query,setQuery]=useState('');
+const [activeIndex,setActiveIndex]=useState(0);
+const [copied,setCopied]=useState(false);
+const inputRef=useRef(null);
+const openerRef=useRef(null);
+const filtered=paletteCommands.filter(item=>(item.label+' '+item.detail+' '+(item.keywords||'')).toLowerCase().includes(query.trim().toLowerCase()));
+
+useEffect(()=>{
+const shortcut=e=>{
+if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+e.preventDefault();
+openerRef.current=document.activeElement;
+setOpen(true);
+}else if(open&&e.key==='Escape'){
+e.preventDefault();
+setOpen(false);
+}
+};
+window.addEventListener('keydown',shortcut);
+return()=>window.removeEventListener('keydown',shortcut);
+},[open]);
+
+useEffect(()=>{
+if(!open)return;
+document.body.classList.add('command-open');
+const frame=requestAnimationFrame(()=>inputRef.current?.focus());
+const previous=openerRef.current;
+return()=>{
+cancelAnimationFrame(frame);
+document.body.classList.remove('command-open');
+previous?.focus?.();
+};
+},[open]);
+
+const runCommand=item=>{
+setOpen(false);
+if(item.section){
+document.querySelector(item.section)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+return;
+}
+if(item.action==='copy'){
+if(navigator.clipboard?.writeText){
+navigator.clipboard.writeText(window.location.href).then(()=>{
+setCopied(true);
+window.setTimeout(()=>setCopied(false),1900);
+}).catch(()=>setCopied(false));
+}
+return;
+}
+if(item.download){
+const anchor=document.createElement('a');
+anchor.href=item.href;
+anchor.download='Ambkeshwar_Gupta_Resume.docx';
+document.body.appendChild(anchor);
+anchor.click();
+anchor.remove();
+return;
+}
+if(item.href?.startsWith('mailto:')){window.location.href=item.href;return;}
+if(item.href)window.open(item.href,'_blank','noopener,noreferrer');
+};
+
+const handleInputKeyDown=e=>{
+if(e.key==='ArrowDown'){e.preventDefault();setActiveIndex(index=>Math.min(index+1,filtered.length-1));}
+if(e.key==='ArrowUp'){e.preventDefault();setActiveIndex(index=>Math.max(index-1,0));}
+if(e.key==='Enter'&&filtered[activeIndex]){e.preventDefault();runCommand(filtered[activeIndex]);}
+};
+
+return <>
+<button className="command-trigger" type="button" onClick={()=>{openerRef.current=document.activeElement;setOpen(true);}} aria-haspopup="dialog" aria-expanded={open} aria-label="Open quick navigation (Ctrl K)">
+<Search size={15}/><span>QUICK FIND</span><kbd>CTRL K</kbd>
+</button>
+{open&&<div className="command-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false);}}>
+<section className="command-panel" role="dialog" aria-modal="true" aria-labelledby="command-title">
+<div className="command-panel-top"><span><i/> PORTFOLIO NAVIGATOR</span><button type="button" onClick={()=>setOpen(false)} aria-label="Close quick navigation"><X size={16}/></button></div>
+<div className="command-panel-heading"><h2 id="command-title">Where to <em>next?</em></h2><p>Jump to a section, open a resource or share the portfolio.</p></div>
+<label className="command-search"><Search size={17}/><input ref={inputRef} value={query} onChange={e=>{setQuery(e.target.value);setActiveIndex(0);}} onKeyDown={handleInputKeyDown} placeholder="Search work, experience, skills..." aria-label="Search portfolio navigation"/><kbd>ESC</kbd></label>
+<div className="command-results" role="listbox" aria-label="Portfolio destinations">
+{filtered.length?filtered.map((item,index)=><button type="button" className={'command-result'+(index===activeIndex?' is-active':'')} key={item.label} role="option" aria-selected={index===activeIndex} onMouseEnter={()=>setActiveIndex(index)} onClick={()=>runCommand(item)}>
+<span className="command-result-number">{String(index+1).padStart(2,'0')}</span><span className="command-result-copy"><b>{item.label}</b><small>{item.detail}</small></span><span className="command-result-action">{item.action==='copy'?<Copy size={14}/>:item.external||item.download?<ArrowUpRight size={15}/>:<CornerDownLeft size={15}/>}</span>
+</button>):<div className="command-empty"><span>NO MATCHES</span><p>Try another section, project or action.</p></div>}
+</div>
+<div className="command-panel-footer"><span>↑ ↓ <b>MOVE</b></span><span>ENTER <b>OPEN</b></span><span>ESC <b>CLOSE</b></span><span className="command-footer-note">BUILT FOR QUICKER EXPLORATION</span></div>
+</section>
+</div>}
+{copied&&<div className="command-toast" role="status"><Copy size={14}/> Portfolio link copied</div>}
+</>;
+}
+
+export default function App(){return <div className="app-shell"><IntroLoader/><CustomCursor/><ReadingLine/><Motion/><Header/><main><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></main><Footer/><CommandPalette/><a className="floating-contact" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Ambkeshwar on WhatsApp"><MessageCircle size={17}/><span>LET’S TALK</span></a></div>;}
