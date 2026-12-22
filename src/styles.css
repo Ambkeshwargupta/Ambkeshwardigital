@@ -4356,3 +4356,14 @@ body.command-open{overflow:hidden}
 .command-toast{left:14px;bottom:66px}
 }
 @media(prefers-reduced-motion:reduce){.command-overlay,.command-toast{animation:none!important}.command-trigger,.command-result{transition:none!important}}
+
+
+/* ── Multi-page route transitions ── */
+.route-main{min-height:64vh}
+.route-page{min-height:64vh;animation:portfolio-route-enter .48s cubic-bezier(.22,.75,.18,1) both}
+@keyframes portfolio-route-enter{from{opacity:0;transform:translate3d(0,9px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.desktop-nav a.is-active{color:var(--gold-light)}
+.desktop-nav a.is-active:after{transform:scaleX(1);transform-origin:left}
+.mobile-nav>a.is-active{color:var(--gold-light)}
+.mobile-nav>a.is-active small,.mobile-nav>a.is-active svg{color:var(--gold-light)}
+@media(prefers-reduced-motion:reduce){.route-page{animation:none!important}}
