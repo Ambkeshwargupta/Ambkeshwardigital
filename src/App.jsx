@@ -143,94 +143,106 @@ const strategy=[
 ];
 
 
-const routeBase=import.meta.env.BASE_URL||'/';
-const portfolioRoutePaths=['/','/work','/products','/capabilities','/experience','/about','/archive','/campus','/toolkit','/credentials','/testimonials','/strategy','/creative','/contact'];
-const portfolioRouteMeta={
-'/':{title:'Ambkeshwar Gupta — Brand Strategy, Content & Creative Growth',description:'Ambkeshwar Gupta — digital marketing, brand growth, creative technology and selected work.'},
-'/work':{title:'Selected Work | Ambkeshwar Digital',description:'Brand and creator case studies, social media work, content direction and reported profile snapshots.'},
-'/products':{title:'Products & Projects | Ambkeshwar Digital',description:'OmniMedia, CogniCloud and independent software and prototype projects.'},
-'/capabilities':{title:'Capabilities | Ambkeshwar Digital',description:'Marketing strategy, content, creative direction, growth, research and practical technology.'},
-'/experience':{title:'Experience | Ambkeshwar Digital',description:'Internships and hands-on experience across product marketing, business development, content and research.'},
-'/about':{title:'About Ambkeshwar | Ambkeshwar Digital',description:'Background, education, point of view and the work behind Ambkeshwar Digital.'},
-'/archive':{title:'The Archive | Ambkeshwar Digital',description:'Selected creative work, research, campaign documents and supporting material.'},
-'/campus':{title:'Campus & Community | Ambkeshwar Digital',description:'Campus ambassador selections, student programmes and community activity.'},
-'/toolkit':{title:'Toolkit | Ambkeshwar Digital',description:'Marketing, SEO, content strategy, AI tools and creative technology disciplines.'},
-'/credentials':{title:'Credentials | Ambkeshwar Digital',description:'Learning records and credentials across MongoDB and Google Cloud.'},
-'/testimonials':{title:'Testimonials | Ambkeshwar Digital',description:'Feedback and collaboration notes from previous work.'},
-'/strategy':{title:'Strategy Exercise | Ambkeshwar Digital',description:'An illustrative organic growth strategy for a fashion label.'},
-'/creative':{title:'Creative Practice | Ambkeshwar Digital',description:'Independent visual concepts and brand design studies.'},
-'/contact':{title:'Contact | Ambkeshwar Digital',description:'Start a project or conversation with Ambkeshwar Gupta.'}
+const routeBase = import.meta.env.BASE_URL || '/';
+const portfolioRoutePaths = ['/','/work','/products','/capabilities','/experience','/about','/archive','/campus','/toolkit','/credentials','/testimonials','/strategy','/creative','/contact'];
+const portfolioRouteMeta = {
+  '/': { title: 'Ambkeshwar Gupta — Brand Strategy, Content & Creative Growth', description: 'Ambkeshwar Gupta — digital marketing, brand growth, creative technology and selected work.' },
+  '/work': { title: 'Selected Work | Ambkeshwar Digital', description: 'Brand and creator case studies, social media work, content direction and reported profile snapshots.' },
+  '/products': { title: 'Products & Projects | Ambkeshwar Digital', description: 'OmniMedia, CogniCloud and independent software and prototype projects.' },
+  '/capabilities': { title: 'Capabilities | Ambkeshwar Digital', description: 'Marketing strategy, content, creative direction, growth, research and practical technology.' },
+  '/experience': { title: 'Experience | Ambkeshwar Digital', description: 'Internships and hands-on experience across product marketing, business development, content and research.' },
+  '/about': { title: 'About Ambkeshwar | Ambkeshwar Digital', description: 'Background, education, point of view and the work behind Ambkeshwar Digital.' },
+  '/archive': { title: 'The Archive | Ambkeshwar Digital', description: 'Selected creative work, research, campaign documents and supporting material.' },
+  '/campus': { title: 'Campus & Community | Ambkeshwar Digital', description: 'Campus ambassador selections, student programmes and community activity.' },
+  '/toolkit': { title: 'Toolkit | Ambkeshwar Digital', description: 'Marketing, SEO, content strategy, AI tools and creative technology disciplines.' },
+  '/credentials': { title: 'Credentials | Ambkeshwar Digital', description: 'Learning records and credentials across MongoDB and Google Cloud.' },
+  '/testimonials': { title: 'Testimonials | Ambkeshwar Digital', description: 'Feedback and collaboration notes from previous work.' },
+  '/strategy': { title: 'Strategy Exercise | Ambkeshwar Digital', description: 'An illustrative organic growth strategy for a fashion label.' },
+  '/creative': { title: 'Creative Practice | Ambkeshwar Digital', description: 'Independent visual concepts and brand design studies.' },
+  '/contact': { title: 'Contact | Ambkeshwar Digital', description: 'Start a project or conversation with Ambkeshwar Gupta.' }
 };
-function routeHref(path='/'){
-const clean=path==='/'?'':String(path).replace(/^\/+|\/+$/g,'');
-return routeBase+clean;
+function routeHref(path = '/') {
+  const value = String(path || '/');
+  if (value === '/') return routeBase;
+  return routeBase + (value.startsWith('/') ? value.slice(1) : value);
 }
-function normalisePortfolioPath(pathname){
-let path=pathname||'/';
-if(routeBase!=='/'&&path.startsWith(routeBase))path='/'+path.slice(routeBase.length);
-return path.replace(/\/+$/,'')||'/';
+function normalisePortfolioPath(pathname) {
+  let path = pathname || '/';
+  if (routeBase !== '/' && path.startsWith(routeBase)) path = '/' + path.slice(routeBase.length);
+  if (!path.startsWith('/')) path = '/' + path;
+  while (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+  return path;
 }
-function resolvePortfolioRoute(pathname){
-const path=normalisePortfolioPath(pathname);
-return portfolioRoutePaths.includes(path)?path:'/';
+function resolvePortfolioRoute(pathname) {
+  const path = normalisePortfolioPath(pathname);
+  return portfolioRoutePaths.includes(path) ? path : '/';
 }
-function readInitialPortfolioRoute(){
-const url=new URL(window.location.href);
-const redirect=url.searchParams.get('route');
-if(redirect&&redirect.startsWith('/')){
-const match=redirect.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
-const destination=routeHref(match?.[1]||'/')+(match?.[2]||'')+(match?.[3]||'');
-const target=new URL(destination,window.location.origin);
-window.history.replaceState({},'',target.pathname+target.search+target.hash);
-return resolvePortfolioRoute(target.pathname);
+function readInitialPortfolioRoute() {
+  const url = new URL(window.location.href);
+  const redirect = url.searchParams.get('route');
+  if (redirect && redirect.startsWith('/')) {
+    const targetRoute = new URL(redirect, window.location.origin);
+    const destination = routeHref(targetRoute.pathname) + targetRoute.search + targetRoute.hash;
+    const target = new URL(destination, window.location.origin);
+    window.history.replaceState({}, '', target.pathname + target.search + target.hash);
+    return resolvePortfolioRoute(target.pathname);
+  }
+  return resolvePortfolioRoute(window.location.pathname);
 }
-return resolvePortfolioRoute(window.location.pathname);
+function navigatePortfolio(path) {
+  const destination = new URL(routeHref(path), window.location.origin);
+  if (destination.pathname !== window.location.pathname) {
+    window.history.pushState({}, '', destination.pathname);
+  }
+  window.dispatchEvent(new PopStateEvent('popstate'));
 }
-function navigatePortfolio(path){
-const destination=new URL(routeHref(path),window.location.origin);
-if(destination.pathname!==window.location.pathname)window.history.pushState({},'',destination.pathname);
-window.dispatchEvent(new PopStateEvent('popstate'));
+function usePortfolioRoute() {
+  const [route, setRoute] = useState(readInitialPortfolioRoute);
+  useEffect(() => {
+    const update = () => {
+      setRoute(resolvePortfolioRoute(window.location.pathname));
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    };
+    const intercept = event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return;
+      const raw = anchor.getAttribute('href') || '';
+      if (raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('tel:')) return;
+      let destination;
+      try { destination = new URL(anchor.href, window.location.href); } catch { return; }
+      if (destination.origin !== window.location.origin) return;
+      if (routeBase !== '/' && !destination.pathname.startsWith(routeBase)) return;
+      const next = normalisePortfolioPath(destination.pathname);
+      if (!portfolioRoutePaths.includes(next)) return;
+      event.preventDefault();
+      window.history.pushState({}, '', destination.pathname + destination.search + destination.hash);
+      setRoute(next);
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', update);
+    document.addEventListener('click', intercept);
+    return () => {
+      window.removeEventListener('popstate', update);
+      document.removeEventListener('click', intercept);
+    };
+  }, []);
+  useEffect(() => {
+    const meta = portfolioRouteMeta[route] || portfolioRouteMeta['/'];
+    document.title = meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', meta.description);
+  }, [route]);
+  return route;
 }
-function usePortfolioRoute(){
-const [route,setRoute]=useState(readInitialPortfolioRoute);
-useEffect(()=>{
-const update=()=>{
-setRoute(resolvePortfolioRoute(window.location.pathname));
-window.scrollTo({top:0,left:0,behavior:'auto'});
-};
-const intercept=e=>{
-if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-const anchor=e.target?.closest?.('a[href]');
-if(!anchor||anchor.hasAttribute('download')||(anchor.target&&anchor.target!=='_self'))return;
-const raw=anchor.getAttribute('href')||'';
-if(raw.startsWith('#')||raw.startsWith('mailto:')||raw.startsWith('tel:'))return;
-let destination;
-try{destination=new URL(anchor.href,window.location.href);}catch{return;}
-if(destination.origin!==window.location.origin)return;
-if(routeBase!=='/'&&!destination.pathname.startsWith(routeBase))return;
-const next=normalisePortfolioPath(destination.pathname);
-if(!portfolioRoutePaths.includes(next))return;
-e.preventDefault();
-window.history.pushState({},'',destination.pathname+destination.search+destination.hash);
-setRoute(next);
-window.scrollTo({top:0,left:0,behavior:'auto'});
-};
-window.addEventListener('popstate',update);
-document.addEventListener('click',intercept);
-return()=>{
-window.removeEventListener('popstate',update);
-document.removeEventListener('click',intercept);
-};
-},[]);
-useEffect(()=>{
-const meta=portfolioRouteMeta[route]||portfolioRouteMeta['/'];
-document.title=meta.title;
-const description=document.querySelector('meta[name="description"]');
-if(description)description.setAttribute('content',meta.description);
-},[route]);
-return route;
+function Mark() {
+  return (
+    <a className="wordmark" href={routeHref('/')} aria-label="Ambkeshwar Digital home">
+      <span className="wordmark-symbol">A<span>G</span></span>
+      <span className="wordmark-name"><b>AMBKESHWAR</b><small>DIGITAL / 2026</small></span>
+    </a>
+  );
 }
-function Mark(){return <a className="wordmark" href={routeHref('/')} aria-label="Ambkeshwar Digital home"><span className="wordmark-symbol">A<span>G</span></span><span className="wordmark-name"><b>AMBKESHWAR</b><small>DIGITAL / 2026</small></span></a>;}
 function Eyebrow({children,dark=false}){return <span className={'eyebrow'+(dark?' eyebrow-light':'')}><i/>{children}</span>;}
 
 function IntroLoader(){const [show,setShow]=useState(!sessionStorage.getItem('ag-intro-seen'));useEffect(()=>{if(!show)return;const timer=setTimeout(()=>{setShow(false);sessionStorage.setItem('ag-intro-seen','1');},850);return()=>clearTimeout(timer);},[show]);if(!show)return null;return <div className="intro-loader" aria-hidden="true"><div className="loader-mark">A<span>G</span></div><div className="loader-meta"><span>AMBKESHWAR DIGITAL</span><span>REWA · INDIA</span></div><div className="loader-track"><i/></div></div>;}
@@ -317,14 +329,118 @@ return <><div className="cursor-trail" aria-hidden="true"/><div className="custo
 
 function ReadingLine(){const ref=useRef(null);useEffect(()=>{const update=()=>{const root=document.documentElement;const value=window.scrollY/Math.max(1,root.scrollHeight-window.innerHeight);if(ref.current)ref.current.style.transform='scaleX('+Math.max(0,Math.min(1,value))+')';};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update);},[]);return <div className="reading-line"><i ref={ref}/></div>;}
 
-function Header({route}){
-const [open,setOpen]=useState(false);
-const drawer=useRef(null);
-useEffect(()=>{setOpen(false);},[route]);
-useEffect(()=>{if(!open)return;const previous=document.activeElement;const links=()=>Array.from(drawer.current?.querySelectorAll('a[href],button')||[]);const id=requestAnimationFrame(()=>links()[0]?.focus());const key=e=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'){const list=links();if(!list.length)return;if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus();}}};document.body.classList.add('menu-open');window.addEventListener('keydown',key);return()=>{cancelAnimationFrame(id);window.removeEventListener('keydown',key);document.body.classList.remove('menu-open');previous?.focus?.();};},[open]);
-const nav=[['Work','/work'],['Products','/products'],['Capabilities','/capabilities'],['Experience','/experience'],['About','/about'],['Archive','/archive']];
-const extraNav=[['Creative practice','/creative'],['Campus & community','/campus'],['Toolkit','/toolkit'],['Credentials','/credentials'],['Testimonials','/testimonials'],['Strategy exercise','/strategy'],['Contact','/contact']];
-return <header className="site-header"><div className="nav-wrap"><Mark/><nav className="desktop-nav" aria-label="Main navigation">{nav.map(([n,h])=><a className={route===h?'is-active':''} aria-current={route===h?'page':undefined} key={n} href={routeHref(h)}>{n}</a>)}</nav><div className="nav-right"><a className="nav-resume" href={resumeUrl} download>Résumé <Download size={13}/></a><a className="nav-contact" href={routeHref('/contact')}>LET’S TALK <ArrowUpRight size={14}/></a><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open?<X/>:<Menu/>}</button></div></div>{open&&<div className="mobile-nav" ref={drawer} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation"><div className="mobile-nav-head"><span>EXPLORE</span><button onClick={()=>setOpen(false)} aria-label="Close navigation"><X/></button></div>{[...nav,...extraNav].map(([n,h],i)=><a className={route===h?'is-active':''} aria-current={route===h?'page':undefined} href={routeHref(h)} key={n} onClick={()=>setOpen(false)}><small>{String(i+1).padStart(2,'0')}</small>{n}<ArrowUpRight size={17}/></a>)}<div className="mobile-nav-bottom"><a href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a><span>REWA · MADHYA PRADESH · INDIA</span></div></div></header>;}
+function Header({ route }) {
+  const [open, setOpen] = useState(false);
+  const drawer = useRef(null);
+  const nav = [
+    ['Work', '/work'],
+    ['Products', '/products'],
+    ['Capabilities', '/capabilities'],
+    ['Experience', '/experience'],
+    ['About', '/about'],
+    ['Archive', '/archive']
+  ];
+  const extraNav = [
+    ['Creative practice', '/creative'],
+    ['Campus & community', '/campus'],
+    ['Toolkit', '/toolkit'],
+    ['Credentials', '/credentials'],
+    ['Testimonials', '/testimonials'],
+    ['Strategy exercise', '/strategy'],
+    ['Contact', '/contact']
+  ];
+
+  useEffect(() => {
+    setOpen(false);
+  }, [route]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement;
+    const links = () => Array.from(drawer.current?.querySelectorAll('a[href],button') || []);
+    const frame = requestAnimationFrame(() => links()[0]?.focus());
+    const onKeyDown = event => {
+      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Tab') {
+        const list = links();
+        if (!list.length) return;
+        if (event.shiftKey && document.activeElement === list[0]) {
+          event.preventDefault();
+          list[list.length - 1].focus();
+        } else if (!event.shiftKey && document.activeElement === list[list.length - 1]) {
+          event.preventDefault();
+          list[0].focus();
+        }
+      }
+    };
+    document.body.classList.add('menu-open');
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.classList.remove('menu-open');
+      if (previous && previous.focus) previous.focus();
+    };
+  }, [open]);
+
+  return (
+    <header className="site-header">
+      <div className="nav-wrap">
+        <Mark />
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {nav.map(([label, path]) => (
+            <a
+              className={route === path ? 'is-active' : ''}
+              aria-current={route === path ? 'page' : undefined}
+              key={label}
+              href={routeHref(path)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="nav-right">
+          <a className="nav-resume" href={resumeUrl} download>Résumé <Download size={13} /></a>
+          <a className="nav-contact" href={routeHref('/contact')}>LET’S TALK <ArrowUpRight size={14} /></a>
+          <button
+            className="menu-toggle"
+            onClick={() => setOpen(value => !value)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+      {open ? (
+        <div className="mobile-nav" ref={drawer} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation">
+          <div className="mobile-nav-head">
+            <span>EXPLORE</span>
+            <button onClick={() => setOpen(false)} aria-label="Close navigation"><X /></button>
+          </div>
+          {[...nav, ...extraNav].map(([label, path], index) => (
+            <a
+              className={route === path ? 'is-active' : ''}
+              aria-current={route === path ? 'page' : undefined}
+              href={routeHref(path)}
+              key={label}
+              onClick={() => setOpen(false)}
+            >
+              <small>{String(index + 1).padStart(2, '0')}</small>
+              {label}
+              <ArrowUpRight size={17} />
+            </a>
+          ))}
+          <div className="mobile-nav-bottom">
+            <a href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14} /></a>
+            <span>REWA · MADHYA PRADESH · INDIA</span>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
+}
 
 const heroHighlights=[
 {key:'portrait',file:'ambkeshwar-portrait.webp',alt:'Ambkeshwar Gupta wearing a black blazer and white shirt',label:'THE PERSON',kind:'INTRODUCTION',title:'Ambkeshwar Gupta',detail:'Digital marketing · Brand growth · Creative technology',fit:'cover',position:'50% 19%'},
