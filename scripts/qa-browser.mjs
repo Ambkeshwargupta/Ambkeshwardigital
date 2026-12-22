@@ -383,6 +383,32 @@ try{
     results.about.mobile=state;
     await context.close();
   }
+  {
+    const context=await browser.newContext({viewport:{width:1280,height:900}});
+    const page=await context.newPage();
+    await page.goto(baseURL,{waitUntil:'domcontentloaded'});
+    await page.locator('.desktop-nav a[href$="/work"]').click();
+    await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/work'));
+    await page.locator('.work-section').waitFor({state:'visible'});
+    assert.equal(await page.locator('.product-section').count(),0,'Work route should open as a dedicated page.');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('.work-section').waitFor({state:'visible'});
+    await page.locator('.desktop-nav a[href$="/products"]').click();
+    await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/products'));
+    await page.locator('.product-section').waitFor({state:'visible'});
+    assert.equal(await page.locator('.work-section').count(),0,'Products route should open as a dedicated page.');
+    await page.goBack();
+    await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/work'));
+    await page.locator('.work-section').waitFor({state:'visible'});
+    results.multiPageRoutes={
+      workPath:'/Ambkeshwardigital/work',
+      productsPath:'/Ambkeshwardigital/products',
+      directRefresh:true,
+      browserBack:true,
+      isolatedPageContent:true
+    };
+    await context.close();
+  }
   await writeFile(outputDirectory+'/qa-results.json',JSON.stringify(results,null,2));
   console.log(JSON.stringify(results,null,2));
 }finally{await browser.close();server.kill('SIGTERM');}
