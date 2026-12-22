@@ -143,7 +143,94 @@ const strategy=[
 ];
 
 
-function Mark(){return <a className="wordmark" href="#top" aria-label="Ambkeshwar Digital home"><span className="wordmark-symbol">A<span>G</span></span><span className="wordmark-name"><b>AMBKESHWAR</b><small>DIGITAL / 2026</small></span></a>;}
+const routeBase=import.meta.env.BASE_URL||'/';
+const portfolioRoutePaths=['/','/work','/products','/capabilities','/experience','/about','/archive','/campus','/toolkit','/credentials','/testimonials','/strategy','/creative','/contact'];
+const portfolioRouteMeta={
+'/':{title:'Ambkeshwar Gupta — Brand Strategy, Content & Creative Growth',description:'Ambkeshwar Gupta — digital marketing, brand growth, creative technology and selected work.'},
+'/work':{title:'Selected Work | Ambkeshwar Digital',description:'Brand and creator case studies, social media work, content direction and reported profile snapshots.'},
+'/products':{title:'Products & Projects | Ambkeshwar Digital',description:'OmniMedia, CogniCloud and independent software and prototype projects.'},
+'/capabilities':{title:'Capabilities | Ambkeshwar Digital',description:'Marketing strategy, content, creative direction, growth, research and practical technology.'},
+'/experience':{title:'Experience | Ambkeshwar Digital',description:'Internships and hands-on experience across product marketing, business development, content and research.'},
+'/about':{title:'About Ambkeshwar | Ambkeshwar Digital',description:'Background, education, point of view and the work behind Ambkeshwar Digital.'},
+'/archive':{title:'The Archive | Ambkeshwar Digital',description:'Selected creative work, research, campaign documents and supporting material.'},
+'/campus':{title:'Campus & Community | Ambkeshwar Digital',description:'Campus ambassador selections, student programmes and community activity.'},
+'/toolkit':{title:'Toolkit | Ambkeshwar Digital',description:'Marketing, SEO, content strategy, AI tools and creative technology disciplines.'},
+'/credentials':{title:'Credentials | Ambkeshwar Digital',description:'Learning records and credentials across MongoDB and Google Cloud.'},
+'/testimonials':{title:'Testimonials | Ambkeshwar Digital',description:'Feedback and collaboration notes from previous work.'},
+'/strategy':{title:'Strategy Exercise | Ambkeshwar Digital',description:'An illustrative organic growth strategy for a fashion label.'},
+'/creative':{title:'Creative Practice | Ambkeshwar Digital',description:'Independent visual concepts and brand design studies.'},
+'/contact':{title:'Contact | Ambkeshwar Digital',description:'Start a project or conversation with Ambkeshwar Gupta.'}
+};
+function routeHref(path='/'){
+const clean=path==='/'?'':String(path).replace(/^\/+|\/+$/g,'');
+return routeBase+clean;
+}
+function normalisePortfolioPath(pathname){
+let path=pathname||'/';
+if(routeBase!=='/'&&path.startsWith(routeBase))path='/'+path.slice(routeBase.length);
+return path.replace(/\/+$/,'')||'/';
+}
+function resolvePortfolioRoute(pathname){
+const path=normalisePortfolioPath(pathname);
+return portfolioRoutePaths.includes(path)?path:'/';
+}
+function readInitialPortfolioRoute(){
+const url=new URL(window.location.href);
+const redirect=url.searchParams.get('route');
+if(redirect&&redirect.startsWith('/')){
+const match=redirect.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+const destination=routeHref(match?.[1]||'/')+(match?.[2]||'')+(match?.[3]||'');
+const target=new URL(destination,window.location.origin);
+window.history.replaceState({},'',target.pathname+target.search+target.hash);
+return resolvePortfolioRoute(target.pathname);
+}
+return resolvePortfolioRoute(window.location.pathname);
+}
+function navigatePortfolio(path){
+const destination=new URL(routeHref(path),window.location.origin);
+if(destination.pathname!==window.location.pathname)window.history.pushState({},'',destination.pathname);
+window.dispatchEvent(new PopStateEvent('popstate'));
+}
+function usePortfolioRoute(){
+const [route,setRoute]=useState(readInitialPortfolioRoute);
+useEffect(()=>{
+const update=()=>{
+setRoute(resolvePortfolioRoute(window.location.pathname));
+window.scrollTo({top:0,left:0,behavior:'auto'});
+};
+const intercept=e=>{
+if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+const anchor=e.target?.closest?.('a[href]');
+if(!anchor||anchor.hasAttribute('download')||(anchor.target&&anchor.target!=='_self'))return;
+const raw=anchor.getAttribute('href')||'';
+if(raw.startsWith('#')||raw.startsWith('mailto:')||raw.startsWith('tel:'))return;
+let destination;
+try{destination=new URL(anchor.href,window.location.href);}catch{return;}
+if(destination.origin!==window.location.origin)return;
+if(routeBase!=='/'&&!destination.pathname.startsWith(routeBase))return;
+const next=normalisePortfolioPath(destination.pathname);
+if(!portfolioRoutePaths.includes(next))return;
+e.preventDefault();
+window.history.pushState({},'',destination.pathname+destination.search+destination.hash);
+setRoute(next);
+window.scrollTo({top:0,left:0,behavior:'auto'});
+};
+window.addEventListener('popstate',update);
+document.addEventListener('click',intercept);
+return()=>{
+window.removeEventListener('popstate',update);
+document.removeEventListener('click',intercept);
+};
+},[]);
+useEffect(()=>{
+const meta=portfolioRouteMeta[route]||portfolioRouteMeta['/'];
+document.title=meta.title;
+const description=document.querySelector('meta[name="description"]');
+if(description)description.setAttribute('content',meta.description);
+},[route]);
+return route;
+}
+function Mark(){return <a className="wordmark" href={routeHref('/')} aria-label="Ambkeshwar Digital home"><span className="wordmark-symbol">A<span>G</span></span><span className="wordmark-name"><b>AMBKESHWAR</b><small>DIGITAL / 2026</small></span></a>;}
 function Eyebrow({children,dark=false}){return <span className={'eyebrow'+(dark?' eyebrow-light':'')}><i/>{children}</span>;}
 
 function IntroLoader(){const [show,setShow]=useState(!sessionStorage.getItem('ag-intro-seen'));useEffect(()=>{if(!show)return;const timer=setTimeout(()=>{setShow(false);sessionStorage.setItem('ag-intro-seen','1');},850);return()=>clearTimeout(timer);},[show]);if(!show)return null;return <div className="intro-loader" aria-hidden="true"><div className="loader-mark">A<span>G</span></div><div className="loader-meta"><span>AMBKESHWAR DIGITAL</span><span>REWA · INDIA</span></div><div className="loader-track"><i/></div></div>;}
@@ -230,13 +317,14 @@ return <><div className="cursor-trail" aria-hidden="true"/><div className="custo
 
 function ReadingLine(){const ref=useRef(null);useEffect(()=>{const update=()=>{const root=document.documentElement;const value=window.scrollY/Math.max(1,root.scrollHeight-window.innerHeight);if(ref.current)ref.current.style.transform='scaleX('+Math.max(0,Math.min(1,value))+')';};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update);},[]);return <div className="reading-line"><i ref={ref}/></div>;}
 
-function Header(){
-const [open,setOpen]=useState(false);const [active,setActive]=useState('#work');const drawer=useRef(null);
+function Header({route}){
+const [open,setOpen]=useState(false);
+const drawer=useRef(null);
+useEffect(()=>{setOpen(false);},[route]);
 useEffect(()=>{if(!open)return;const previous=document.activeElement;const links=()=>Array.from(drawer.current?.querySelectorAll('a[href],button')||[]);const id=requestAnimationFrame(()=>links()[0]?.focus());const key=e=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'){const list=links();if(!list.length)return;if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus();}}};document.body.classList.add('menu-open');window.addEventListener('keydown',key);return()=>{cancelAnimationFrame(id);window.removeEventListener('keydown',key);document.body.classList.remove('menu-open');previous?.focus?.();};},[open]);
-const nav=[['Work','#work'],['Products','#products'],['Capabilities','#capabilities'],['Experience','#experience'],['About','#about'],['Archive','#archive']];
-useEffect(()=>{const targets=nav.map(([,href])=>document.querySelector(href)).filter(Boolean);if(!('IntersectionObserver'in window))return;const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)setActive('#'+visible.target.id);},{rootMargin:'-22% 0px -62% 0px',threshold:[0,.15,.35,.6]});targets.forEach(target=>observer.observe(target));return()=>observer.disconnect();},[]);
-return <header className="site-header"><div className="nav-wrap"><Mark/><nav className="desktop-nav" aria-label="Main navigation">{nav.map(([n,h])=><a className={active===h?'is-active':''} key={n} href={h}>{n}</a>)}</nav><div className="nav-right"><a className="nav-resume" href={resumeUrl} download>Résumé <Download size={13}/></a><a className="nav-contact" href="#contact">LET’S TALK <ArrowUpRight size={14}/></a><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open?<X/>:<Menu/>}</button></div></div>{open&&<div className="mobile-nav" ref={drawer} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation"><div className="mobile-nav-head"><span>EXPLORE</span><button onClick={()=>setOpen(false)} aria-label="Close navigation"><X/></button></div>{[...nav,['Creative practice','#creative'],['Campus & credentials','#campus'],['Credentials','#credentials'],['Contact','#contact']].map(([n,h],i)=><a className={active===h?'is-active':''} href={h} key={n} onClick={()=>setOpen(false)}><small>0{i+1}</small>{n}<ArrowUpRight size={17}/></a>)}<div className="mobile-nav-bottom"><a href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a><span>REWA · MADHYA PRADESH · INDIA</span></div></div>}</header>;
-}
+const nav=[['Work','/work'],['Products','/products'],['Capabilities','/capabilities'],['Experience','/experience'],['About','/about'],['Archive','/archive']];
+const extraNav=[['Creative practice','/creative'],['Campus & community','/campus'],['Toolkit','/toolkit'],['Credentials','/credentials'],['Testimonials','/testimonials'],['Strategy exercise','/strategy'],['Contact','/contact']];
+return <header className="site-header"><div className="nav-wrap"><Mark/><nav className="desktop-nav" aria-label="Main navigation">{nav.map(([n,h])=><a className={route===h?'is-active':''} aria-current={route===h?'page':undefined} key={n} href={routeHref(h)}>{n}</a>)}</nav><div className="nav-right"><a className="nav-resume" href={resumeUrl} download>Résumé <Download size={13}/></a><a className="nav-contact" href={routeHref('/contact')}>LET’S TALK <ArrowUpRight size={14}/></a><button className="menu-toggle" onClick={()=>setOpen(v=>!v)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open} aria-controls="mobile-navigation">{open?<X/>:<Menu/>}</button></div></div>{open&&<div className="mobile-nav" ref={drawer} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation"><div className="mobile-nav-head"><span>EXPLORE</span><button onClick={()=>setOpen(false)} aria-label="Close navigation"><X/></button></div>{[...nav,...extraNav].map(([n,h],i)=><a className={route===h?'is-active':''} aria-current={route===h?'page':undefined} href={routeHref(h)} key={n} onClick={()=>setOpen(false)}><small>{String(i+1).padStart(2,'0')}</small>{n}<ArrowUpRight size={17}/></a>)}<div className="mobile-nav-bottom"><a href={resumeUrl} download>DOWNLOAD RÉSUMÉ <Download size={14}/></a><span>REWA · MADHYA PRADESH · INDIA</span></div></div></header>;}
 
 const heroHighlights=[
 {key:'portrait',file:'ambkeshwar-portrait.webp',alt:'Ambkeshwar Gupta wearing a black blazer and white shirt',label:'THE PERSON',kind:'INTRODUCTION',title:'Ambkeshwar Gupta',detail:'Digital marketing · Brand growth · Creative technology',fit:'cover',position:'50% 19%'},
@@ -482,7 +570,7 @@ return <section className="hero hero-editorial" id="top">
 <div className="hero-pretitle"><span className="hero-pretitle-line"/> DIGITAL MARKETING <b>×</b> BRAND GROWTH <b>×</b> CREATIVE TECHNOLOGY</div>
 <h1 className="hero-title"><span className="hero-title-line"><span>Make the</span></span><span className="hero-title-line"><span>brand <em>matter.</em></span></span></h1>
 <p className="hero-description">I’m Ambkeshwar Gupta — a digital marketer who connects brand strategy, sharp content and practical technology to help businesses grow with purpose.</p>
-<div className="hero-ctas"><a className="button button-gold" href="#work">EXPLORE SELECTED WORK <ArrowUpRight size={16}/></a><a className="hero-secondary" href="#contact">LET’S BUILD SOMETHING <ArrowRight size={15}/></a></div>
+<div className="hero-ctas"><a className="button button-gold" href={routeHref("/work")}>EXPLORE SELECTED WORK <ArrowUpRight size={16}/></a><a className="hero-secondary" href={routeHref("/contact")}>LET’S BUILD SOMETHING <ArrowRight size={15}/></a></div>
 <div className="hero-proof-strip"><div><strong>17K+</strong><span>FOLLOWERS ACROSS MANAGED PAGES</span></div><div><strong>07</strong><span>BRAND PROJECTS</span></div><div><strong>06</strong><span>DIGITAL BUILDS</span></div></div>
 <div className="hero-footnote"><span><i className="availability-dot"/> OPEN TO SELECT PROJECTS & COLLABORATIONS</span><span>REWA, INDIA <b>·</b> WORKING EVERYWHERE</span></div>
 </div>
@@ -514,7 +602,7 @@ return <section className="hero hero-editorial" id="top">
 
 function Marquee(){return <div className="marquee" aria-label="Brand strategy, content and digital growth"><div className="marquee-track">{Array.from({length:4},(_,i)=><span key={i}>STRATEGY <i>✳</i> STORYTELLING <i>✳</i> DIGITAL GROWTH <i>✳</i> CREATIVE DIRECTION <i>✳</i> HUMAN CONNECTION <i>✳</i></span>)}</div></div>;}
 
-function IntroStatement(){return <section className="intro-statement section-pad"><div className="section-inner intro-grid"><div><Eyebrow>THE POINT OF VIEW</Eyebrow><span className="intro-index">01 / 08</span></div><div className="intro-copy"><h2>Good marketing is not louder.<br/><em>It is more meaningful.</em></h2><div className="intro-bottom"><p>It starts with understanding the people behind the numbers — what they notice, what they need and what makes them choose. Then it turns that understanding into work worth remembering.</p><a className="text-link" href="#approach">THE WAY I WORK <ArrowUpRight size={15}/></a></div></div></div></section>;}
+function IntroStatement(){return <section className="intro-statement section-pad"><div className="section-inner intro-grid"><div><Eyebrow>THE POINT OF VIEW</Eyebrow><span className="intro-index">01 / 08</span></div><div className="intro-copy"><h2>Good marketing is not louder.<br/><em>It is more meaningful.</em></h2><div className="intro-bottom"><p>It starts with understanding the people behind the numbers — what they notice, what they need and what makes them choose. Then it turns that understanding into work worth remembering.</p><a className="text-link" href={routeHref("/capabilities")}>THE WAY I WORK <ArrowUpRight size={15}/></a></div></div></div></section>;}
 
 function Impact(){const stats=[['17K+','followers across managed pages'],['06','business pages supported'],['07','professional experiences'],['20+','content & campaign projects']];return <section className="impact-bar"><div className="section-inner impact-inner"><div className="impact-intro"><span>THE WORK, IN NUMBERS</span><small>SELECTED REPORTED SNAPSHOTS</small></div>{stats.map(([n,t],i)=><div className="impact-cell" key={t}><span>0{i+1}</span><strong>{n}</strong><small>{t}</small></div>)}</div></section>;}
 
@@ -933,7 +1021,7 @@ function CreativeGallery(){const [active,setActive]=useState(null);return <secti
 
 function FieldNotes(){return <section className="notes-section section-pad" id="notes"><div className="section-inner"><div className="section-heading"><div><Eyebrow>14 / FIELD NOTES</Eyebrow><h2>Things worth<br/><em>paying attention to.</em></h2></div><p>Observations from studying content, working with local businesses and thinking about what makes a brand easier to trust.</p></div><div className="notes-grid">{notes.map(item=><article className="note-card" data-reveal key={item.n}><div><span>{item.n}</span><small>{item.topic}</small></div><h3>{item.title}</h3><p>{item.copy}</p><i><ArrowUpRight size={15}/></i></article>)}</div></div></section>;}
 
-function Ready(){return <section className="ready-section"><div className="section-inner ready-inner"><Eyebrow dark>THE NEXT GOOD PROJECT</Eyebrow><h2>Let’s make something<br/><em>worth remembering.</em></h2><div><p>For a brand, a campaign or a conversation about where to grow next.</p><a className="button button-gold" href="#contact">START A CONVERSATION <ArrowUpRight size={16}/></a></div></div></section>;}
+function Ready(){return <section className="ready-section"><div className="section-inner ready-inner"><Eyebrow dark>THE NEXT GOOD PROJECT</Eyebrow><h2>Let’s make something<br/><em>worth remembering.</em></h2><div><p>For a brand, a campaign or a conversation about where to grow next.</p><a className="button button-gold" href={routeHref("/contact")}>START A CONVERSATION <ArrowUpRight size={16}/></a></div></div></section>;}
 
 function Contact(){
 const [status,setStatus]=useState('');const [sending,setSending]=useState(false);
@@ -1195,19 +1283,21 @@ return null;
 
 
 const paletteCommands=[
-{label:'Selected work',detail:'Brand and creator case studies',section:'#work',keywords:'brands clients campaigns'},
-{label:'Products & projects',detail:'Company products and independent builds',section:'#products',keywords:'omnimedia cognicloud offershield fasalsathi packwise vayuguard'},
-{label:'Capabilities',detail:'Marketing, creative and technology skills',section:'#capabilities',keywords:'skills services'},
-{label:'How I work',detail:'My approach from insight to execution',section:'#approach',keywords:'process strategy'},
-{label:'Experience',detail:'Internships and professional work',section:'#experience',keywords:'internships companies'},
-{label:'Campus & community',detail:'Student programmes and campus activity',section:'#campus',keywords:'ambassador student'},
-{label:'About',detail:'Background, education and point of view',section:'#about',keywords:'sati vidisha student'},
-{label:'Toolkit',detail:'Tools and technology I use',section:'#toolkit',keywords:'software ai tools'},
-{label:'Archive',detail:'Research, campaigns and selected documents',section:'#archive',keywords:'reports documents'},
-{label:'Credentials',detail:'MongoDB and Google Cloud learning records',section:'#credentials',keywords:'certificates badges'},
-{label:'Testimonials',detail:'Feedback from collaborators',section:'#testimonials',keywords:'reviews recommendations'},
-{label:'Creative practice',detail:'Independent visual and brand studies',section:'#creative',keywords:'design canva visual'},
-{label:'Contact',detail:'Start a project or conversation',section:'#contact',keywords:'email whatsapp hire'},
+{label:'Home',detail:'Return to the portfolio landing page',path:'/',keywords:'start homepage'},
+{label:'Selected work',detail:'Brand and creator case studies',path:'/work',keywords:'brands clients campaigns'},
+{label:'Products & projects',detail:'Company products and independent builds',path:'/products',keywords:'omnimedia cognicloud offershield fasalsathi packwise vayuguard'},
+{label:'Capabilities',detail:'Marketing, creative and technology skills',path:'/capabilities',keywords:'skills services'},
+{label:'How I work',detail:'My approach from insight to execution',path:'/capabilities',keywords:'process strategy'},
+{label:'Experience',detail:'Internships and professional work',path:'/experience',keywords:'internships companies'},
+{label:'Campus & community',detail:'Student programmes and campus activity',path:'/campus',keywords:'ambassador student'},
+{label:'About',detail:'Background, education and point of view',path:'/about',keywords:'sati vidisha student'},
+{label:'Toolkit',detail:'Tools and technology I use',path:'/toolkit',keywords:'software ai tools'},
+{label:'Archive',detail:'Research, campaigns and selected documents',path:'/archive',keywords:'reports documents'},
+{label:'Credentials',detail:'MongoDB and Google Cloud learning records',path:'/credentials',keywords:'certificates badges'},
+{label:'Testimonials',detail:'Feedback from collaborators',path:'/testimonials',keywords:'reviews recommendations'},
+{label:'Strategy exercise',detail:'An illustrative organic growth plan',path:'/strategy',keywords:'fashion marketing organic'},
+{label:'Creative practice',detail:'Independent visual and brand studies',path:'/creative',keywords:'design canva visual'},
+{label:'Contact',detail:'Start a project or conversation',path:'/contact',keywords:'email whatsapp hire'},
 {label:'Download résumé',detail:'Open the latest résumé file',href:resumeUrl,download:true,keywords:'cv resume'},
 {label:'Email',detail:'Send a message directly',href:'mailto:'+email,keywords:'contact mail'},
 {label:'LinkedIn',detail:'Open my professional profile',href:'https://www.linkedin.com/in/ambkeshwargupta',external:true,keywords:'social profile'},
@@ -1253,8 +1343,8 @@ previous?.focus?.();
 
 const runCommand=item=>{
 setOpen(false);
-if(item.section){
-document.querySelector(item.section)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+if(item.path){
+navigatePortfolio(item.path);
 return;
 }
 if(item.action==='copy'){
@@ -1306,4 +1396,28 @@ return <>
 </>;
 }
 
-export default function App(){return <div className="app-shell"><IntroLoader/><CustomCursor/><ReadingLine/><Motion/><Header/><main><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></main><Footer/><CommandPalette/><a className="floating-contact" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Ambkeshwar on WhatsApp"><MessageCircle size={17}/><span>LET’S TALK</span></a></div>;}
+function RouteContent({route}){
+let content;
+switch(route){
+case '/work':content=<><Work/><Ready/></>;break;
+case '/products':content=<><ProductWork/><Ready/></>;break;
+case '/capabilities':content=<><Capabilities/><Approach/><Toolkit/><Ready/></>;break;
+case '/experience':content=<><Experience/><Ready/></>;break;
+case '/about':content=<><About/><Ready/></>;break;
+case '/archive':content=<><Archive/><Ready/></>;break;
+case '/campus':content=<><CampusCommunity/><Ready/></>;break;
+case '/toolkit':content=<><Toolkit/><Ready/></>;break;
+case '/credentials':content=<><Credentials/><Ready/></>;break;
+case '/testimonials':content=<><Testimonials/><Ready/></>;break;
+case '/strategy':content=<><StrategyExercise/><Ready/></>;break;
+case '/creative':content=<><CreativeGallery/><Ready/></>;break;
+case '/contact':content=<Contact/>;break;
+default:content=<><Hero/><Marquee/><IntroStatement/><Impact/><Ready/></>;
+}
+return <div className="route-page" data-route={route}>{content}</div>;
+}
+
+export default function App(){
+const route=usePortfolioRoute();
+return <div className="app-shell" id="top"><IntroLoader/><CustomCursor/><ReadingLine/><Motion key={route}/><Header route={route}/><main className="route-main" key={route} aria-label={portfolioRouteMeta[route]?.title||'Ambkeshwar Digital'}><RouteContent route={route}/></main><Footer/><CommandPalette/><a className="floating-contact" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Message Ambkeshwar on WhatsApp"><MessageCircle size={17}/><span>LET’S TALK</span></a></div>;
+}
