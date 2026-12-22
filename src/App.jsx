@@ -1528,7 +1528,7 @@ case '/testimonials':content=<><Testimonials/><Ready/></>;break;
 case '/strategy':content=<><StrategyExercise/><Ready/></>;break;
 case '/creative':content=<><CreativeGallery/><Ready/></>;break;
 case '/contact':content=<Contact/>;break;
-default:content=<><Hero/><Marquee/><IntroStatement/><Impact/><Ready/></>;
+default:content=<><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></>;
 }
 return <div className="route-page" data-route={route}>{content}</div>;
 }
