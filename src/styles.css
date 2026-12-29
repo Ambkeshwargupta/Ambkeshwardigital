@@ -4367,3 +4367,28 @@ body.command-open{overflow:hidden}
 .mobile-nav>a.is-active{color:var(--gold-light)}
 .mobile-nav>a.is-active small,.mobile-nav>a.is-active svg{color:var(--gold-light)}
 @media(prefers-reduced-motion:reduce){.route-page{animation:none!important}}
+
+
+/* New campus programme records: SmartBridge shortlist and Unstop Campus Champion. */
+.campus-mail-smartbridge .smartbridge-mail-banner{
+  display:grid;gap:7px;margin:0 0 15px;padding:17px 19px;border-radius:5px;
+  background:#0879b8;color:#fff;
+}
+.campus-mail-smartbridge .smartbridge-mail-banner strong{font:700 18px/1.22 Arial,Helvetica,sans-serif;color:#fff}
+.campus-mail-smartbridge .smartbridge-mail-banner span{font:700 11px/1.35 Arial,Helvetica,sans-serif;color:#eaf6ff}
+.campus-mail-smartbridge h4,.campus-mail-unstop h4{margin:15px 0 6px;color:#172638;font:700 11px/1.3 Arial,Helvetica,sans-serif}
+.campus-mail-smartbridge ul,.campus-mail-unstop ul{margin:6px 0 12px;padding-left:18px}
+.campus-mail-smartbridge li,.campus-mail-unstop li{margin:0 0 5px;padding-left:2px;line-height:1.5}
+.campus-mail-unstop{max-width:680px;margin:0 auto;color:#202a35}
+.campus-mail-unstop .unstop-mail-wordmark{
+  padding:5px 0 12px;color:#1f4d84;text-align:center;font:800 32px/1 Arial,Helvetica,sans-serif;letter-spacing:-.06em
+}
+.campus-mail-unstop h3{margin:0 0 12px;color:#121820;text-align:center;text-decoration:underline;font:700 16px/1.3 Arial,Helvetica,sans-serif}
+.campus-mail-unstop .unstop-letter-date{margin:0 0 12px}
+.campus-mail-unstop .unstop-mail-note{margin:13px 0;padding:10px 12px;border-left:3px solid #1f4d84;background:#f1f5f9;color:#283747}
+.campus-email-unstop .campus-email-message{background:#fffefb}
+.lightbox-email-image .campus-mail-smartbridge .smartbridge-mail-banner strong{font-size:22px}
+.lightbox-email-image .campus-mail-smartbridge .smartbridge-mail-banner span{font-size:13px}
+.lightbox-email-image .campus-mail-unstop h3{font-size:20px}
+.lightbox-email-image .campus-mail-unstop p,.lightbox-email-image .campus-mail-unstop li{font-size:12px;line-height:1.65}
+.lightbox-email-image .campus-mail-unstop h4{font-size:13px}

@@ -903,7 +903,9 @@ const campusPrograms=[
 {n:'01',mark:'NC',org:'Naukri Campus',program:'Campus Ambassador',date:'15 DEC 2026',status:'SELECTED',detail:'Welcome to the squad. The selection email states that the programme chose a small group from 10,037 applicants.',proof:'SELECTION CONFIRMATION',image:'campus/naukri-selection.webp',alt:'Naukri Campus ambassador welcome email, reconstructed from the original message.' ,emailType:'naukri'},
 {n:'02',mark:'E27',org:'E-Summit ’27 · MNIT Jaipur',program:'Campus Ambassador',date:'15 DEC 2026',status:'APPROVED',detail:'Application approved for E-Summit ’27. A personal referral code and sharing link were issued with the confirmation.',proof:'APPROVAL & REFERRAL',code:'AMBKESHWAR50',href:'https://esummit.ecellmnit.org.in/r/AMBKESHWAR50',image:'campus/esummit-approval.webp',alt:'E-Summit 27 campus ambassador approval email, reconstructed from the original message.',emailType:'esummit'},
 {n:'03',mark:'AU',org:'Avantika University',program:'VBT ’26–27 Campus Ambassador',date:'10 DEC 2026',status:'SELECTED',detail:'Selected for the VBT ’26–27 Campus Ambassador opportunity at Avantika University.',proof:'SELECTION CONFIRMATION',image:'campus/avantika-selection.webp',alt:'Avantika University VBT 26–27 campus ambassador selection email, reconstructed from the original message.',emailType:'avantika'},
-{n:'04',mark:'CC',org:'CampusCrew',program:'CampusCrew Ambassador Program',date:'19 DEC 2026',status:'SELECTED · PORTAL ACTIVATION PENDING',detail:'Selected after review of 84,000+ applications. The follow-up asks ambassadors to sign in and confirm portal activation.',proof:'SELECTION CONFIRMATION · PUBLIC COPY',href:'https://ambassador.campuscrew.in/',image:'campus/campuscrew-selection.webp',alt:'CampusCrew ambassador selection confirmation email. Private login details are omitted from the public preview.',emailType:'campuscrew'}
+{n:'04',mark:'CC',org:'CampusCrew',program:'CampusCrew Ambassador Program',date:'19 DEC 2026',status:'SELECTED · PORTAL ACTIVATION PENDING',detail:'Selected after review of 84,000+ applications. The follow-up asks ambassadors to sign in and confirm portal activation.',proof:'SELECTION CONFIRMATION · PUBLIC COPY',href:'https://ambassador.campuscrew.in/',image:'campus/campuscrew-selection.webp',alt:'CampusCrew ambassador selection confirmation email. Private login details are omitted from the public preview.',emailType:'campuscrew'},
+{n:'05',mark:'SB',org:'SmartBridge',program:'Campus Ambassador Program',date:'2026',status:'SHORTLISTED · ORIENTATION INVITED',detail:'Shortlisted for the SmartBridge Campus Ambassador Program and invited to its orientation session. The message describes a platform walkthrough and an overview of the next selection steps.',proof:'SHORTLISTING CONFIRMATION',emailType:'smartbridge'},
+{n:'06',mark:'UN',org:'Unstop',program:'Campus Champion · SATI, Vidisha',date:'26 DEC 2026',status:'OFFICIAL CAMPUS CHAMPION',detail:'Appointed as the official Unstop Campus Champion for Samrat Ashok Technological Institute (SATI), Vidisha. The onboarding letter outlines campus events, student-community building and collaboration with college clubs.',proof:'OFFICIAL SELECTION LETTER',emailType:'unstop'}
 ];
 
 
@@ -913,11 +915,13 @@ naukri:{sender:'Naukri Campus Ambassadors',date:'15 DEC 2026',subject:"You're an
 esummit:{sender:'E-Summit MNIT Jaipur',date:'15 DEC 2026',subject:"You're an E-Summit ’27 Campus Ambassador",mark:'E27'},
 avantika:{sender:'Avantika University · Unstop',date:'10 DEC 2026',subject:"Congratulations! You’re Selected as a Campus Ambassador for VBT’26–27",mark:'AU'},
 campuscrew:{sender:'Aaradhya Gupta · Founder, CampusCrew',date:'19 DEC 2026',subject:"Congratulations! You're Selected | CampusCrew Ambassador",mark:'CC'},
-careers360:{sender:'Rashmi Pal · Careers360',date:'11 DEC 2026',subject:'Careers360: Application Selected for Campus Ambassador Program 2026',mark:'C360'}
+careers360:{sender:'Rashmi Pal · Careers360',date:'11 DEC 2026',subject:'Careers360: Application Selected for Campus Ambassador Program 2026',mark:'C360'},
+smartbridge:{sender:'SmartBridge Campus Ambassador Program',date:'2026',subject:"Congratulations! You’re Shortlisted! 🎉",mark:'SB'},
+unstop:{sender:'Team Unstop',date:'26 DEC 2026',subject:'Letter of Selection - Unstop Campus Champion',mark:'UN'}
 };
 const meta=details[type]||details.naukri;
 return <div className={'campus-email-preview campus-email-'+type+(compact?' is-compact':' is-expanded')} aria-label={meta.subject}>
-<div className="campus-email-toolbar"><span className="campus-email-back">←</span><span className="campus-email-appmark">✉</span><span className="campus-email-toolbar-label">MESSAGE PREVIEW</span><time>{meta.date}</time></div>
+<div className="campus-email-toolbar"><span className="campus-email-back">←</span><span className="campus-email-appmark">✉</span><span className="campus-email-toolbar-label">{type==='unstop'?'SELECTION LETTER':'MESSAGE PREVIEW'}</span><time>{meta.date}</time></div>
 <div className="campus-email-heading"><h4>{meta.subject}</h4><div className="campus-email-sender"><b>{meta.mark}</b><span><strong>{meta.sender}</strong><small>to Ambkeshwar</small></span><time>{meta.date}</time></div></div>
 <div className="campus-email-message">
 {type==='naukri'&&<div className="campus-mail-naukri">
@@ -942,23 +946,47 @@ return <div className={'campus-email-preview campus-email-'+type+(compact?' is-c
 </div>}
 {type==='careers360'&&<div className="campus-mail-careers">
 <div className="careers-mail-brand"><span>careers</span><b>360</b><small>CAMPUS AMBASSADOR PROGRAM</small></div><p>Dear Applicant,</p><h3>Congratulations!</h3><p>You have been selected for Careers360’s Campus Ambassador Program. Your internship commences today, i.e. <b>11th Dec, 2026.</b></p><div className="careers-mail-session"><small>INDUCTION SESSION</small><strong>11 DEC 2026 · 5:30 PM</strong><span>Google Meet · Orientation 2026</span></div><p>Kindly join for the induction session at 5:30 PM today. The meeting link was provided in the original email.</p><p>Your day-to-day task will be to generate reviews on Careers360’s Review Portal by inviting peers and colleagues to review their respective colleges.</p><p className="careers-mail-signoff">Regards,<br/><b>Team Careers360</b></p></div>}
+{type==='smartbridge'&&<div className="campus-mail-smartbridge">
+<div className="smartbridge-mail-banner"><strong>Congratulations! You’re Shortlisted! 🎉</strong><span>Join the SmartBridge Campus Ambassador Orientation Session.</span></div>
+<p>Hi <b>AMBKESHWAR GUPTA</b>,</p>
+<p>You’ve been shortlisted for the SmartBridge Campus Ambassador Program. We’re excited to connect with you and explore how you can represent SmartBridge on your campus.</p>
+<p>Join us for an interactive session where we’ll introduce you to the program, outline the next steps, and share what it means to be a <b>SmartBridge Campus Ambassador.</b></p>
+<h4>What to Expect:</h4>
+<ul><li><b>CA Platform Walkthrough:</b> Explore the Campus Ambassador platform and understand its features and activities.</li><li><b>Selection Process:</b> Understand the next steps and activities.</li></ul>
+</div>}
+{type==='unstop'&&<div className="campus-mail-unstop">
+<div className="unstop-mail-wordmark">unstop</div>
+<h3>Letter of Selection - Unstop Campus Champion</h3>
+<p className="unstop-letter-date"><b>Date:</b> 26th December, 2026</p>
+<p>To <b>Ambkeshwar Gupta,</b></p>
+<p>Congratulations on becoming the official <b>Unstop Campus Champion</b> of <b>Samrat Ashok Technological Institute (SATI), Vidisha!</b></p>
+<p>Your journey as a change maker begins here. With your drive, creativity, and commitment, you’ve stepped into a role that promises growth, learning, and real impact on your campus.</p>
+<p>As an <b>Unstop Campus Champion</b>, you’ll be at the heart of everything Unstop stands for, creating meaningful connections between students, opportunities, and the future they’re working towards. This is more than just a role, it's a platform for you to lead, influence, and evolve.</p>
+<h4>Here’s what you’ll be doing:</h4>
+<ul><li>Be the face of Unstop in your college.</li><li>Organize competitions, hackathons, workshops, and campus activities.</li><li>Build and engage your campus community.</li><li>Collaborate with college clubs and student leaders.</li><li>Drive participation in Unstop opportunities.</li><li>Work with Team Unstop on campaigns and projects.</li><li>Create a meaningful impact on your campus.</li></ul>
+<h4>What you’ll get:</h4>
+<ul><li>Certificate of Excellence on completion.</li><li>Recognition at Unstop Talent Awards.</li><li>Internship opportunity, Unstop merchandise and bonus rewards (performance based).</li><li>Online session with Ankit Aggarwal, Unstop CEO &amp; Founder.</li><li>Access to Unstop Pro and eligible grand prizes.</li></ul>
+<p>You now carry the spirit of <b>#BeUnstoppable</b>, a mindset that goes beyond campus and into your career, your network, and your story.</p>
+<div className="unstop-mail-note"><b>ONBOARDING LETTER:</b> Certificate of Completion will be issued only after successful completion of the program.</div>
+<p>All the best,<br/><b>Team Unstop</b></p>
+</div>}
 </div>
 </div>;
 }
 
 function CampusCommunity(){
 const [active,setActive]=useState(null);
-const openProof=item=>setActive({emailType:item.emailType,image:item.image,alt:item.alt,title:item.org+' · '+item.program,kicker:'MESSAGE PREVIEW / REBUILT FROM ORIGINAL EMAIL CONTENT',type:item.proof});
+const openProof=item=>setActive({emailType:item.emailType,image:item.image,alt:item.alt,title:item.org+' · '+item.program,kicker:item.emailType==='unstop'?'SELECTION LETTER / REBUILT FROM ORIGINAL ONBOARDING PDF':item.emailType==='smartbridge'?'MESSAGE PREVIEW / REBUILT FROM SUPPLIED SCREENSHOT':'MESSAGE PREVIEW / REBUILT FROM ORIGINAL EMAIL CONTENT',type:item.proof});
 const careersSelection={emailType:'careers360',alt:'Careers360 campus ambassador selection email reconstructed from the original message.',title:'Careers360 · Campus Ambassador Program Selection',kicker:'MESSAGE PREVIEW / SELECTION CONFIRMATION',type:'SELECTION CONFIRMATION'};
 return <section className="campus-section section-pad" id="campus"><div className="section-inner">
-<div className="section-heading campus-heading"><div><Eyebrow>06 / CAMPUS & COMMUNITY</Eyebrow><h2>Chosen to connect.<br/><em>Ready to represent.</em></h2></div><p>Original email content, presented as clear message previews. Open any message to inspect the announcement and its details.</p></div>
-<div className="campus-topline"><span>MESSAGE PREVIEWS / ORIGINAL EMAIL CONTENT</span><span>2026 — 2027 <i>·</i> 05 SELECTIONS / APPROVALS</span></div>
+<div className="section-heading campus-heading"><div><Eyebrow>06 / CAMPUS & COMMUNITY</Eyebrow><h2>Chosen to connect.<br/><em>Ready to represent.</em></h2></div><p>Selection emails and formal onboarding letters, presented as readable message previews. Open any record to inspect what was communicated.</p></div>
+<div className="campus-topline"><span>ORIGINAL COMMUNICATIONS / CAMPUS PROGRAMME RECORDS</span><span>2026 — 2027 <i>·</i> 07 PROGRAMME RECORDS</span></div>
 <div className="campus-grid campus-grid-proof">{campusPrograms.map(item=><article className={'campus-card campus-proof-card'+(item.n==='01'?' campus-card-featured':'')} data-reveal key={item.n}>
 <button className="campus-proof-image" type="button" data-cursor="OPEN MESSAGE" onClick={()=>openProof(item)} aria-label={'Open '+item.org+' email preview'}><CampusEmailPreview type={item.emailType} compact/><span>OPEN MESSAGE PREVIEW <ArrowUpRight size={14}/></span></button>
-<div className="campus-card-content"><div className="campus-card-top"><span className="campus-mark">{item.mark}</span><span className="campus-number">{item.n} / 05</span></div><div className="campus-card-copy"><small>{item.proof} <i>·</i> {item.date}</small><h3>{item.org}</h3><p className="campus-program">{item.program}</p><p className="campus-detail">{item.detail}</p>{item.code&&<div className="campus-code"><span>PERSONAL REFERRAL CODE</span><strong>{item.code}</strong><a href={item.href} target="_blank" rel="noreferrer">SHARE LINK <ArrowUpRight size={13}/></a></div>}</div><div className="campus-card-bottom"><span className="campus-status"><i/>{item.status}</span>{item.href&&<a href={item.href} target="_blank" rel="noreferrer" aria-label={'Open '+item.org+' portal or referral page'}><ArrowUpRight size={17}/></a>}</div></div>
+<div className="campus-card-content"><div className="campus-card-top"><span className="campus-mark">{item.mark}</span><span className="campus-number">{item.n} / 06</span></div><div className="campus-card-copy"><small>{item.proof} <i>·</i> {item.date}</small><h3>{item.org}</h3><p className="campus-program">{item.program}</p><p className="campus-detail">{item.detail}</p>{item.code&&<div className="campus-code"><span>PERSONAL REFERRAL CODE</span><strong>{item.code}</strong><a href={item.href} target="_blank" rel="noreferrer">SHARE LINK <ArrowUpRight size={13}/></a></div>}</div><div className="campus-card-bottom"><span className="campus-status"><i/>{item.status}</span>{item.href&&<a href={item.href} target="_blank" rel="noreferrer" aria-label={'Open '+item.org+' portal or referral page'}><ArrowUpRight size={17}/></a>}</div></div>
 </article>)}</div>
-<div className="campus-extra campus-extra-proof"><button className="campus-extra-image campus-email-extra" type="button" data-cursor="OPEN MESSAGE" onClick={()=>setActive(careersSelection)} aria-label="Open Careers360 selection email preview"><CampusEmailPreview type={careersSelection.emailType} compact/><span>OPEN SELECTION MESSAGE <ArrowUpRight size={13}/></span></button><div className="campus-extra-copy"><small>SELECTION CONFIRMATION · 11 DEC 2026</small><h3>Careers360 · Campus Ambassador Program</h3><p>Received a selection confirmation on 11 December, followed by a separate reminder for the induction session. This preview presents the selection email; the reminder was a separate communication.</p><span className="campus-extra-tag">SELECTION CONFIRMED · ORIENTATION FOLLOW-UP</span></div></div>
-<p className="campus-footnote">These message previews are reconstructed from the original emails so their text remains readable at any size. Private CampusCrew login credentials are intentionally hidden from the public portfolio.</p>
+<div className="campus-extra campus-extra-proof"><button className="campus-extra-image campus-email-extra" type="button" data-cursor="OPEN MESSAGE" onClick={()=>setActive(careersSelection)} aria-label="Open Careers360 selection email preview"><CampusEmailPreview type={careersSelection.emailType} compact/><span>OPEN SELECTION MESSAGE <ArrowUpRight size={13}/></span></button><div className="campus-extra-copy"><small>07 / SELECTION CONFIRMATION · 11 DEC 2026</small><h3>Careers360 · Campus Ambassador Program</h3><p>Received a selection confirmation on 11 December, followed by a separate reminder for the induction session. This preview presents the selection email; the reminder was a separate communication.</p><span className="campus-extra-tag">SELECTION CONFIRMED · ORIENTATION FOLLOW-UP</span></div></div>
+<p className="campus-footnote">Message previews and the Unstop selection-letter view are readable reconstructions from the supplied originals. SmartBridge is listed as shortlisted and invited to orientation; the Unstop letter confirms an official Campus Champion appointment. Private CampusCrew login credentials are intentionally hidden from the public portfolio.</p>
 </div>{active&&<Lightbox item={active} onClose={()=>setActive(null)}/>}</section>;
 }
 
