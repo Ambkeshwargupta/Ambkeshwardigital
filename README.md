@@ -36,6 +36,10 @@ The product and prototype section uses six bespoke, responsive interface studies
 
 The Campus & Community section records four selection/approval announcements received in December 2026. Each announcement includes its original uploaded email screenshot, displayed as a portfolio image preview and available in a click-to-enlarge lightbox. The Careers360 orientation invitation is also shown with its original email screenshot. The E-Summit ’27 MNIT Jaipur confirmation includes the referral code AMBKESHWAR50 and its referral URL. CampusCrew is labelled selected with portal onboarding/activation still requested. A Careers360 orientation-session reminder is explicitly labelled as an invitation, not a separate confirmed ambassador appointment. These distinctions are retained to keep the record accurate.
 
+## Now & Next page
+
+The portfolio includes a dedicated **Now & Next** page and homepage section. It spotlights StudentBuilder as the current build, keeps OfferShield and FasalSathi visible as independent prototypes, summarises current learning and campus work, and loads the four most recently updated public GitHub repositories through GitHub's public API. The repository panel requests public metadata only and falls back to the GitHub profile when the API is unavailable or rate-limited.
+
 ## Design details
 
 - Ink-black, warm cream and muted gold palette.

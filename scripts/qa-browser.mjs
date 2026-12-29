@@ -58,7 +58,7 @@ try{
       heroAtmosphereCanvasCount:document.querySelectorAll('.hero-carousel .hero-atmosphere-canvas').length,
       heroRibbonFallbackVisible:getComputedStyle(document.querySelector('.hero-ribbon-fallback')||document.body).display==='block',
       heroInitialPortrait:document.querySelector('.hero-slide-image')?.getAttribute('src')||'',
-      sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
+      sections:['#work','#products','#capabilities','#approach','#experience','#campus','#about','#toolkit','#now','#archive','#credentials','#testimonials','#strategy','#creative','#contact'].map(id=>({id,count:document.querySelectorAll(id).length})),
       missingImages:[...document.images].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.currentSrc||img.src),
       responsivePictureCount:document.querySelectorAll('picture.responsive-media').length,
       responsiveWebpSources:[...document.querySelectorAll('picture.responsive-media source[type="image/webp"]')].filter(source=>source.srcset.includes('-w')).length,
@@ -116,6 +116,9 @@ try{
       learningCardVisualWidth:Math.round(document.querySelector('.learning-card-visual')?.getBoundingClientRect().width||0),
       approachCopyRight:document.querySelector('.approach-intro>p')?.getBoundingClientRect().right??0,
       campusPrograms:document.querySelectorAll('.campus-card').length,
+      nowProjectCards:document.querySelectorAll('.now-project-card').length,
+      nowLearningLanes:document.querySelectorAll('.now-lane').length,
+      nowGithubPanel:document.querySelectorAll('.now-github-panel').length,
       campusProofs:document.querySelectorAll('.campus-proof-image .campus-email-preview').length,
       orientationProof:document.querySelectorAll('.campus-extra-image .campus-email-preview').length,
       campusOrientation:document.querySelectorAll('.campus-extra').length,
@@ -166,6 +169,9 @@ try{
     assert.equal(layout.heroRibbonFallbackVisible,width<=760,width+'px static ribbon fallback visibility is incorrect.');
     assert.ok(layout.heroInitialPortrait?.includes('ambkeshwar-portrait.webp'),width+'px supplied portrait is not the opening hero image.');
     assert.ok(layout.sections.every(section=>section.count===1),width+'px required sections are duplicated or missing');
+    assert.equal(layout.nowProjectCards,2,width+'px Now & Next project cards are missing.');
+    assert.equal(layout.nowLearningLanes,3,width+'px Now & Next learning/community lanes are incomplete.');
+    assert.equal(layout.nowGithubPanel,1,width+'px public GitHub repository panel is missing.');
     assert.equal(layout.projectCount,7,width+'px selected projects are missing.');
     assert.equal(layout.projectGridColumns,width>1240?2:1,width+'px selected work grid column count is incorrect.');
     assert.ok(layout.firstProjectCardWidth>(width>1240?450:width>580?500:250),width+'px project cards are still compressed: '+layout.firstProjectCardWidth+'px.');
@@ -397,12 +403,20 @@ try{
     await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/products'));
     await page.locator('.product-section').waitFor({state:'visible'});
     assert.equal(await page.locator('.work-section').count(),0,'Products route should open as a dedicated page.');
+    await page.locator('.desktop-nav a[href$="/now"]').click();
+    await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/now'));
+    await page.locator('.now-section').waitFor({state:'visible'});
+    assert.equal(await page.locator('.now-project-card').count(),2,'Now route project cards are missing.');
+    assert.equal(await page.locator('.work-section').count(),0,'Now route should open as a dedicated page.');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('.now-section').waitFor({state:'visible'});
     await page.goBack();
-    await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/work'));
-    await page.locator('.work-section').waitFor({state:'visible'});
+    await page.waitForURL(url=>url.pathname.endsWith('/Ambkeshwardigital/products'));
+    await page.locator('.product-section').waitFor({state:'visible'});
     results.multiPageRoutes={
       workPath:'/Ambkeshwardigital/work',
       productsPath:'/Ambkeshwardigital/products',
+      nowPath:'/Ambkeshwardigital/now',
       directRefresh:true,
       browserBack:true,
       isolatedPageContent:true

@@ -144,13 +144,14 @@ const strategy=[
 
 
 const routeBase = import.meta.env.BASE_URL || '/';
-const portfolioRoutePaths = ['/','/work','/products','/capabilities','/experience','/about','/archive','/campus','/toolkit','/credentials','/testimonials','/strategy','/creative','/contact'];
+const portfolioRoutePaths = ['/','/work','/products','/capabilities','/experience','/now','/about','/archive','/campus','/toolkit','/credentials','/testimonials','/strategy','/creative','/contact'];
 const portfolioRouteMeta = {
   '/': { title: 'Ambkeshwar Gupta — Brand Strategy, Content & Creative Growth', description: 'Ambkeshwar Gupta — digital marketing, brand growth, creative technology and selected work.' },
   '/work': { title: 'Selected Work | Ambkeshwar Digital', description: 'Brand and creator case studies, social media work, content direction and reported profile snapshots.' },
   '/products': { title: 'Products & Projects | Ambkeshwar Digital', description: 'OmniMedia, CogniCloud and independent software and prototype projects.' },
   '/capabilities': { title: 'Capabilities | Ambkeshwar Digital', description: 'Marketing strategy, content, creative direction, growth, research and practical technology.' },
   '/experience': { title: 'Experience | Ambkeshwar Digital', description: 'Internships and hands-on experience across product marketing, business development, content and research.' },
+  '/now': { title: 'Now & Next | Ambkeshwar Digital', description: 'Current builds, learning priorities, campus involvement and recent public GitHub repositories.' },
   '/about': { title: 'About Ambkeshwar | Ambkeshwar Digital', description: 'Background, education, point of view and the work behind Ambkeshwar Digital.' },
   '/archive': { title: 'The Archive | Ambkeshwar Digital', description: 'Selected creative work, research, campaign documents and supporting material.' },
   '/campus': { title: 'Campus & Community | Ambkeshwar Digital', description: 'Campus ambassador selections, student programmes and community activity.' },
@@ -337,6 +338,7 @@ function Header({ route }) {
     ['Products', '/products'],
     ['Capabilities', '/capabilities'],
     ['Experience', '/experience'],
+    ['Now', '/now'],
     ['About', '/about'],
     ['Archive', '/archive']
   ];
@@ -1034,7 +1036,81 @@ return <section className="toolkit-section section-pad" id="toolkit"><div classN
 </div></section>;
 }
 
-function Archive(){return <section className="archive-section section-pad" id="archive"><div className="section-inner"><div className="section-heading"><div><Eyebrow>09 / THE ARCHIVE</Eyebrow><h2>Work behind<br/><em>the work.</em></h2></div><p>Reels, research, campaign documents and supporting material. A closer look at how the thinking gets made.</p></div><div className="archive-visuals">{creative.map((item,i)=><a className="archive-visual" href={item.href} target="_blank" rel="noreferrer" key={item.n}><div className="archive-visual-image" data-cursor="OPEN"><Img file={item.image} alt={item.brand+' '+item.title}/><span>{item.type}</span><i><ArrowUpRight size={18}/></i></div><div className="archive-visual-info"><small>{item.n} / SELECTED CREATIVE</small><h3>{item.brand} <em>{item.title}</em></h3><span>VIEW WORK <ArrowUpRight size={13}/></span></div></a>)}</div><div className="document-list"><div className="document-list-head"><span>DOCUMENTS, RESEARCH & REPORTS</span><span>OPEN ORIGINAL FILE ↗</span></div>{archive.map(item=><a className="document-row" href={item.href} target="_blank" rel="noreferrer" key={item.n}><span className="document-number">{item.n}</span><div className="document-thumb" data-cursor="OPEN FILE">
+
+const nowProjects=[
+{n:'02',type:'PRODUCT TRUST / VERIFICATION',name:'OfferShield',status:'PROTOTYPE',detail:'An evidence-led workspace for students checking company identity, recruiter communication, vacancy details and offer terms. It separates official records from discovery clues and avoids treating a signal as a verdict.',tags:['Company research','Recruiter checks','Offer review'],href:'https://ambkeshwargupta.github.io/OfferShield/',source:'https://github.com/Ambkeshwargupta/OfferShield'},
+{n:'03',type:'AGRI-TECH / SIH PROJECT',name:'FasalSathi',status:'PROTOTYPE',detail:'A tomato-focused crop assistant bringing photo assessments, weather-based disease risk, saved field records and nearby report signals into one farmer-facing experience.',tags:['Photo assessment','Weather risk','Field records'],href:'https://ambkeshwargupta.github.io/FASALSATHI/',source:'https://github.com/Ambkeshwargupta/FASALSATHI'}
+];
+
+
+function GitHubPulse(){
+const [repos,setRepos]=useState([]);
+const [status,setStatus]=useState('loading');
+useEffect(()=>{
+const controller=new AbortController();
+const timeout=window.setTimeout(()=>controller.abort(),7000);
+fetch('https://api.github.com/users/Ambkeshwargupta/repos?type=owner&sort=updated&per_page=12',{headers:{Accept:'application/vnd.github+json'},signal:controller.signal})
+.then(response=>{if(!response.ok)throw new Error('GitHub public API unavailable');return response.json();})
+.then(data=>{
+const latest=Array.isArray(data)?data.filter(item=>!item.fork).sort((a,b)=>Date.parse(b.updated_at||'')-Date.parse(a.updated_at||'')).slice(0,4):[];
+setRepos(latest);
+setStatus(latest.length?'ready':'empty');
+})
+.catch(()=>setStatus('unavailable'));
+return()=>{window.clearTimeout(timeout);controller.abort();};
+},[]);
+const dateLabel=value=>{
+const date=new Date(value);
+return Number.isNaN(date.getTime())?'Recently updated':date.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+};
+return <div className="now-github-panel" aria-label="Latest public GitHub repositories">
+<div className="now-github-heading"><div><small>PUBLIC REPOSITORY SNAPSHOT</small><h3>Latest from <em>GitHub.</em></h3></div><a href="https://github.com/Ambkeshwargupta" target="_blank" rel="noreferrer">VIEW PROFILE <ArrowUpRight size={14}/></a></div>
+{status==='ready'?<div className="now-repo-grid">{repos.map(repo=><a className="now-repo-card" href={repo.html_url} target="_blank" rel="noreferrer" key={repo.id}>
+<div className="now-repo-top"><Github size={16}/><span>{repo.stargazers_count||0} ★</span></div>
+<h4>{repo.name}</h4><p>{repo.description||'Public project repository.'}</p>
+<div className="now-repo-meta"><span>{repo.language||'MULTI-STACK'}</span><time>UPDATED {dateLabel(repo.updated_at)}</time></div>
+</a>)}</div>:<div className="now-github-empty" role="status"><span>{status==='loading'?'CHECKING PUBLIC REPOSITORIES':'REPOSITORY PREVIEW TEMPORARILY UNAVAILABLE'}</span><p>{status==='loading'?'Fetching the latest public repository metadata from GitHub.':'GitHub may be rate-limiting this request. The profile link remains available.'}</p><a href="https://github.com/Ambkeshwargupta?tab=repositories" target="_blank" rel="noreferrer">BROWSE ALL REPOSITORIES <ArrowUpRight size={13}/></a></div>}
+<p className="now-github-note">Only public repository metadata is requested. This panel does not access private repositories or account data.</p>
+</div>;
+}
+
+function Now(){
+return <section className="now-section section-pad" id="now"><div className="section-inner">
+<div className="section-heading now-heading"><div><Eyebrow>09 / THE CURRENT WORKBENCH</Eyebrow><h2>What I’m building<br/><em>right now.</em></h2></div><p>A living snapshot of the projects taking shape, the systems I’m learning to build and the communities influencing my next steps.</p></div>
+<article className="now-feature" data-reveal>
+<div className="now-feature-copy">
+<div className="now-feature-top"><span className="now-current-pill"><i/> CURRENT BUILD</span><small>01 / STUDENT OPPORTUNITY SYSTEMS</small></div>
+<small className="now-feature-kicker">FEATURED PROJECT · STUDENTBUILDER</small>
+<h3>Find the openings<br/>that don’t find <em>you.</em></h3>
+<p>StudentBuilder is an official-source-first student opportunity index for internships, campus programmes, scholarships, hackathons, open-source initiatives and student benefits.</p>
+<div className="now-feature-tags"><span>Official sources first</span><span>Human-reviewed listings</span><span>Deadline freshness checks</span></div>
+<div className="now-feature-actions"><a className="now-primary-link" href="https://studentbuilder.vercel.app/" target="_blank" rel="noreferrer">OPEN STUDENTBUILDER <ArrowUpRight size={15}/></a><a className="now-secondary-link" href="https://github.com/Ambkeshwargupta/Studentbuilder" target="_blank" rel="noreferrer">VIEW SOURCE <Github size={14}/></a></div>
+</div>
+<div className="now-feature-system">
+<div className="now-system-heading"><span>HOW THE DISCOVERY FLOW WORKS</span><span>01—03</span></div>
+<div className="now-system-step"><b>01</b><div><strong>Discover</strong><p>Monitor official sources, feeds and relevant public listings.</p></div><span>↗</span></div>
+<div className="now-system-step"><b>02</b><div><strong>Review</strong><p>Keep extracted leads in a human-review queue until the organiser’s source is checked.</p></div><span>↗</span></div>
+<div className="now-system-step"><b>03</b><div><strong>Publish</strong><p>Show only human-verified open or upcoming opportunities in the public feed.</p></div><span>↗</span></div>
+<div className="now-system-principle"><small>BUILD PRINCIPLE</small><p>Automation helps find and organise information. It does not replace source verification.</p></div>
+</div>
+</article>
+<div className="now-project-grid">{nowProjects.map(item=><article className="now-project-card" data-reveal key={item.n}>
+<div className="now-project-top"><span>{item.n} / {item.type}</span><b>{item.status}</b></div>
+<h3>{item.name}<span>.</span></h3><p>{item.detail}</p>
+<div className="now-project-tags">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+<div className="now-project-links"><a href={item.href} target="_blank" rel="noreferrer">OPEN PROJECT <ArrowUpRight size={13}/></a><a href={item.source} target="_blank" rel="noreferrer">SOURCE <Github size={13}/></a></div>
+</article>)}</div>
+<div className="now-lanes">
+<article className="now-lane" data-reveal><div className="now-lane-top"><span>01 / LEARNING</span><Compass size={17}/></div><h3>Ideas I’m exploring.</h3><p>Applied AI beyond the demo: retrieval-augmented generation, vector search, grounded answers and practical Gemini workflows.</p><div className="now-lane-tags"><span>RAG</span><span>Vector search</span><span>Gemini</span><span>Database design</span></div></article>
+<article className="now-lane" data-reveal><div className="now-lane-top"><span>02 / ENGINEERING</span><Cloud size={17}/></div><h3>Systems I’m practising.</h3><p>Connecting frontends to reliable services, shipping small iterations and learning how real applications behave in production.</p><div className="now-lane-tags"><span>React</span><span>APIs</span><span>Cloudflare</span><span>Supabase</span><span>GitHub Actions</span></div></article>
+<article className="now-lane" data-reveal><div className="now-lane-top"><span>03 / CAMPUS</span><Users size={17}/></div><h3>Learning with people.</h3><p>B.Tech CSE (AI & Data Science) at SATI, Vidisha; class representation, Cyber Cell involvement and student innovation work including the SIH internal round.</p><div className="now-lane-tags"><span>SATI</span><span>Student community</span><span>SIH</span></div><a className="now-lane-link" href={routeHref('/campus')}>CAMPUS & COMMUNITY <ArrowUpRight size={13}/></a></article>
+</div>
+<GitHubPulse/>
+<div className="now-bottom-note"><span>STAY CURIOUS. BUILD USEFUL THINGS.</span><a href={routeHref('/contact')}>HAVE A GOOD PROBLEM? LET’S TALK <ArrowUpRight size={13}/></a></div>
+</div></section>;
+}
+
+function Archive(){return <section className="archive-section section-pad" id="archive"><div className="section-inner"><div className="section-heading"><div><Eyebrow>10 / THE ARCHIVE</Eyebrow><h2>Work behind<br/><em>the work.</em></h2></div><p>Reels, research, campaign documents and supporting material. A closer look at how the thinking gets made.</p></div><div className="archive-visuals">{creative.map((item,i)=><a className="archive-visual" href={item.href} target="_blank" rel="noreferrer" key={item.n}><div className="archive-visual-image" data-cursor="OPEN"><Img file={item.image} alt={item.brand+' '+item.title}/><span>{item.type}</span><i><ArrowUpRight size={18}/></i></div><div className="archive-visual-info"><small>{item.n} / SELECTED CREATIVE</small><h3>{item.brand} <em>{item.title}</em></h3><span>VIEW WORK <ArrowUpRight size={13}/></span></div></a>)}</div><div className="document-list"><div className="document-list-head"><span>DOCUMENTS, RESEARCH & REPORTS</span><span>OPEN ORIGINAL FILE ↗</span></div>{archive.map(item=><a className="document-row" href={item.href} target="_blank" rel="noreferrer" key={item.n}><span className="document-number">{item.n}</span><div className="document-thumb" data-cursor="OPEN FILE">
 <img src={item.imageUrl} alt={item.alt} loading="lazy" decoding="async" onError={event=>{event.currentTarget.onerror=null;event.currentTarget.src=media(item.image);}}/>
 <small className="document-thumb-label">EDITORIAL PREVIEW <i>{item.imageSource}</i></small>
 <span>OPEN ORIGINAL <ArrowUpRight size={12}/></span>
@@ -1086,7 +1162,7 @@ const providerMeta={
 };
 const openProof=provider=>{const item=proofItems.find(proof=>proof.provider===provider);if(item)setActive({...item,credentialProvider:provider,kicker:'READABLE CREDENTIAL INDEX / REBUILT FROM ORIGINAL LINKEDIN RECORD'});};
 return <section className="credentials-section section-pad" id="credentials"><div className="section-inner">
-<div className="section-heading credentials-heading"><div><Eyebrow>10 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen learning records across MongoDB and Google Cloud. Official issuer badge artwork is shown wherever a public image is available; other entries link directly to their Google Skills or Credly record.</p></div>
+<div className="section-heading credentials-heading"><div><Eyebrow>11 / CREDENTIALS & CONTINUOUS LEARNING</Eyebrow><h2>Learning,<br/><em>made visible.</em></h2></div><p>Eighteen learning records across MongoDB and Google Cloud. Official issuer badge artwork is shown wherever a public image is available; other entries link directly to their Google Skills or Credly record.</p></div>
 <div className="credential-hero"><div className="credential-hero-copy"><small>LEARNING RECORD / 2026</small><h3>18 credentials.<br/><em>Two technology ecosystems.</em></h3><p>From document databases and semantic retrieval to cloud infrastructure, generative AI, speech and computer vision.</p><div className="credential-hero-tags"><span>DATABASES</span><span>CLOUD</span><span>GENERATIVE AI</span><span>APPLIED APIs</span></div></div><div className="credential-hero-stats"><div><strong>08</strong><span>MONGODB</span></div><div><strong>10</strong><span>GOOGLE CLOUD</span></div><div><strong>02</strong><span>LEARNING ECOSYSTEMS</span></div><div className="credential-hero-foot"><span>ORIGINAL LINKEDIN RECORDS</span><span>ISSUED NOV–DEC 2026</span></div></div></div>
 <div className="certification-groups">{['MongoDB','Google Cloud'].map(provider=>{
 const items=certifications.filter(item=>item.provider===provider);
@@ -1129,20 +1205,20 @@ return <article className="learning-card" data-reveal key={item.n}>
 </div>{active&&<Lightbox item={active} onClose={()=>setActive(null)}/>}</section>;
 }
 
-function Testimonials(){return <section className="testimonials-section section-pad" id="testimonials"><div className="section-inner"><div className="section-heading"><div><Eyebrow>11 / COLLABORATION</Eyebrow><h2>Good work is<br/><em>remembered.</em></h2></div><p>Feedback reproduced from the previous portfolio, retaining its original attribution.</p></div><div className="testimonial-grid">{testimonials.map((item,i)=><article className="testimonial" data-reveal key={item.org}><span className="testimonial-mark">“</span><p>{item.quote}</p><div className="testimonial-by"><span>0{i+1}</span><div><b>{item.person}</b><strong>{item.org}</strong><small>{item.context}</small></div></div></article>)}</div><small className="testimonial-disclaimer">TESTIMONIALS REPRODUCED FROM THE PREVIOUS PORTFOLIO.</small></div></section>;}
+function Testimonials(){return <section className="testimonials-section section-pad" id="testimonials"><div className="section-inner"><div className="section-heading"><div><Eyebrow>12 / COLLABORATION</Eyebrow><h2>Good work is<br/><em>remembered.</em></h2></div><p>Feedback reproduced from the previous portfolio, retaining its original attribution.</p></div><div className="testimonial-grid">{testimonials.map((item,i)=><article className="testimonial" data-reveal key={item.org}><span className="testimonial-mark">“</span><p>{item.quote}</p><div className="testimonial-by"><span>0{i+1}</span><div><b>{item.person}</b><strong>{item.org}</strong><small>{item.context}</small></div></div></article>)}</div><small className="testimonial-disclaimer">TESTIMONIALS REPRODUCED FROM THE PREVIOUS PORTFOLIO.</small></div></section>;}
 
-function StrategyExercise(){return <section className="strategy-section section-pad" id="strategy"><div className="section-inner"><div className="strategy-intro"><Eyebrow>12 / STRATEGY EXERCISE</Eyebrow><h2>How I would grow<br/>a brand <em>organically.</em></h2><p>A self-initiated strategy exercise: taking a new fashion label from an empty social presence to a more useful, trusted content system — without relying on paid ads.</p><span>ILLUSTRATIVE EXERCISE / NOT A CLAIMED CLIENT RESULT</span></div><div className="strategy-grid">{strategy.map(([n,t,c])=><article className="strategy-row" data-reveal key={n}><span>{n}</span><div><h3>{t}</h3><p>{c}</p></div><ArrowUpRight size={16}/></article>)}</div><div className="strategy-signoff"><small>THE PRINCIPLE</small><strong>Build trust before asking for the sale.</strong></div></div></section>;}
+function StrategyExercise(){return <section className="strategy-section section-pad" id="strategy"><div className="section-inner"><div className="strategy-intro"><Eyebrow>13 / STRATEGY EXERCISE</Eyebrow><h2>How I would grow<br/>a brand <em>organically.</em></h2><p>A self-initiated strategy exercise: taking a new fashion label from an empty social presence to a more useful, trusted content system — without relying on paid ads.</p><span>ILLUSTRATIVE EXERCISE / NOT A CLAIMED CLIENT RESULT</span></div><div className="strategy-grid">{strategy.map(([n,t,c])=><article className="strategy-row" data-reveal key={n}><span>{n}</span><div><h3>{t}</h3><p>{c}</p></div><ArrowUpRight size={16}/></article>)}</div><div className="strategy-signoff"><small>THE PRINCIPLE</small><strong>Build trust before asking for the sale.</strong></div></div></section>;}
 
-function CreativeGallery(){const [active,setActive]=useState(null);return <section className="creative-section section-pad" id="creative"><div className="section-inner"><div className="section-heading"><div><Eyebrow>13 / CREATIVE PRACTICE</Eyebrow><h2>Brand studies<br/><em>& visual ideas.</em></h2></div><p>Independent Canva concepts made to explore visual hierarchy, copy placement and how different brands can speak through a single image.</p></div><div className="creative-grid">{designWorks.map(item=><button className="creative-card" data-reveal data-cursor="VIEW DESIGN" key={item.n} onClick={()=>setActive({...item,title:item.brand+' · '+item.title,type:'CANVA DESIGN PRACTICE',kicker:'CREATIVE ARCHIVE'})}><div className="creative-card-image"><Img file={item.image} alt={item.brand+' practice design'}/><span>VIEW CREATIVE <ArrowUpRight size={14}/></span></div><div className="creative-card-meta"><small>{item.n} / DESIGN STUDY</small><strong>{item.brand}</strong><span>{item.title}</span></div></button>)}</div><p className="creative-disclaimer">INDEPENDENT PRACTICE CONCEPTS FOR PORTFOLIO DEMONSTRATION. NOT COMMISSIONED, ENDORSED OR PUBLISHED CAMPAIGNS.</p></div>{active&&<Lightbox item={active} onClose={()=>setActive(null)}/>}</section>;}
+function CreativeGallery(){const [active,setActive]=useState(null);return <section className="creative-section section-pad" id="creative"><div className="section-inner"><div className="section-heading"><div><Eyebrow>14 / CREATIVE PRACTICE</Eyebrow><h2>Brand studies<br/><em>& visual ideas.</em></h2></div><p>Independent Canva concepts made to explore visual hierarchy, copy placement and how different brands can speak through a single image.</p></div><div className="creative-grid">{designWorks.map(item=><button className="creative-card" data-reveal data-cursor="VIEW DESIGN" key={item.n} onClick={()=>setActive({...item,title:item.brand+' · '+item.title,type:'CANVA DESIGN PRACTICE',kicker:'CREATIVE ARCHIVE'})}><div className="creative-card-image"><Img file={item.image} alt={item.brand+' practice design'}/><span>VIEW CREATIVE <ArrowUpRight size={14}/></span></div><div className="creative-card-meta"><small>{item.n} / DESIGN STUDY</small><strong>{item.brand}</strong><span>{item.title}</span></div></button>)}</div><p className="creative-disclaimer">INDEPENDENT PRACTICE CONCEPTS FOR PORTFOLIO DEMONSTRATION. NOT COMMISSIONED, ENDORSED OR PUBLISHED CAMPAIGNS.</p></div>{active&&<Lightbox item={active} onClose={()=>setActive(null)}/>}</section>;}
 
-function FieldNotes(){return <section className="notes-section section-pad" id="notes"><div className="section-inner"><div className="section-heading"><div><Eyebrow>14 / FIELD NOTES</Eyebrow><h2>Things worth<br/><em>paying attention to.</em></h2></div><p>Observations from studying content, working with local businesses and thinking about what makes a brand easier to trust.</p></div><div className="notes-grid">{notes.map(item=><article className="note-card" data-reveal key={item.n}><div><span>{item.n}</span><small>{item.topic}</small></div><h3>{item.title}</h3><p>{item.copy}</p><i><ArrowUpRight size={15}/></i></article>)}</div></div></section>;}
+function FieldNotes(){return <section className="notes-section section-pad" id="notes"><div className="section-inner"><div className="section-heading"><div><Eyebrow>15 / FIELD NOTES</Eyebrow><h2>Things worth<br/><em>paying attention to.</em></h2></div><p>Observations from studying content, working with local businesses and thinking about what makes a brand easier to trust.</p></div><div className="notes-grid">{notes.map(item=><article className="note-card" data-reveal key={item.n}><div><span>{item.n}</span><small>{item.topic}</small></div><h3>{item.title}</h3><p>{item.copy}</p><i><ArrowUpRight size={15}/></i></article>)}</div></div></section>;}
 
 function Ready(){return <section className="ready-section"><div className="section-inner ready-inner"><Eyebrow dark>THE NEXT GOOD PROJECT</Eyebrow><h2>Let’s make something<br/><em>worth remembering.</em></h2><div><p>For a brand, a campaign or a conversation about where to grow next.</p><a className="button button-gold" href={routeHref("/contact")}>START A CONVERSATION <ArrowUpRight size={16}/></a></div></div></section>;}
 
 function Contact(){
 const [status,setStatus]=useState('');const [sending,setSending]=useState(false);
 const submit=async e=>{e.preventDefault();if(sending)return;const form=e.currentTarget;const data=new FormData(form);if(data.get('website')){form.reset();setStatus('Thank you — your message has been received.');return;}const payload={name:data.get('name'),email:data.get('email'),business:data.get('business'),brief:data.get('brief'),website:data.get('website')};const subject='Project enquiry — '+(payload.business||payload.name||'Ambkeshwar Digital');const body=['Name: '+payload.name,'Email: '+payload.email,'Business: '+(payload.business||'Not provided'),'','Project brief:',payload.brief].join('\\n');if(apiBase){setSending(true);setStatus('Sending your brief…');try{const response=await fetch(apiBase+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.message||'Contact service unavailable');form.reset();setStatus('Thank you — your brief has been sent. I’ll be in touch soon.');return;}catch{setStatus('The online form is unavailable. Opening an email draft instead.');}finally{setSending(false);}}else setStatus('Opening a pre-filled email draft in your mail app…');window.location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);};
-return <section className="contact-section section-pad" id="contact"><div className="contact-portal" aria-hidden="true"><div className="contact-portal-rotor"><i/><i/><i/><b>OPEN<br/>TO WHAT'S NEXT</b></div><span>AMBKESHWAR DIGITAL / REWA · INDIA</span></div><div className="section-inner"><div className="contact-heading"><Eyebrow>15 / LET’S TALK</Eyebrow><h2>Have something<br/><em>worth building?</em></h2><p>Tell me where you are, what you are working towards and what a stronger digital presence could make possible.</p></div><div className="contact-layout"><div className="contact-info"><a href={'mailto:'+email} className="contact-line"><small>EMAIL</small><strong>{email}</strong><ArrowUpRight size={16}/></a><a href={whatsapp} target="_blank" rel="noreferrer" className="contact-line"><small>WHATSAPP</small><strong>+91 81096 69064</strong><ArrowUpRight size={16}/></a><div className="contact-line"><small>BASED IN</small><strong>Rewa, Madhya Pradesh, India</strong><Compass size={16}/></div><p>Every good collaboration begins with a thoughtful conversation. Tell me a little about yours.</p><div className="contact-social"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-honey"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="form-two"><label>Your name<input name="name" autoComplete="name" placeholder="Name" minLength="2" maxLength="80" required/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength="254" required/></label></div><label>Company / brand<input name="business" autoComplete="organization" placeholder="Your brand or organisation" maxLength="120"/></label><label>What would you like to work on?<textarea name="brief" rows="4" minLength="15" maxLength="3000" placeholder="A little about the project, the challenge or the opportunity…" required/></label><button className="button button-gold form-submit" type="submit" disabled={sending}>{sending?'SENDING…':'SEND PROJECT BRIEF'} <ArrowUpRight size={16}/></button><p className="form-status" role="status" aria-live="polite">{status}</p><small className="form-note">{apiBase?'Your enquiry is sent through the portfolio contact service.':'Your email app will open with a ready-to-send message. No information is stored on this website.'}</small></form></div></div></section>;
+return <section className="contact-section section-pad" id="contact"><div className="contact-portal" aria-hidden="true"><div className="contact-portal-rotor"><i/><i/><i/><b>OPEN<br/>TO WHAT'S NEXT</b></div><span>AMBKESHWAR DIGITAL / REWA · INDIA</span></div><div className="section-inner"><div className="contact-heading"><Eyebrow>16 / LET’S TALK</Eyebrow><h2>Have something<br/><em>worth building?</em></h2><p>Tell me where you are, what you are working towards and what a stronger digital presence could make possible.</p></div><div className="contact-layout"><div className="contact-info"><a href={'mailto:'+email} className="contact-line"><small>EMAIL</small><strong>{email}</strong><ArrowUpRight size={16}/></a><a href={whatsapp} target="_blank" rel="noreferrer" className="contact-line"><small>WHATSAPP</small><strong>+91 81096 69064</strong><ArrowUpRight size={16}/></a><div className="contact-line"><small>BASED IN</small><strong>Rewa, Madhya Pradesh, India</strong><Compass size={16}/></div><p>Every good collaboration begins with a thoughtful conversation. Tell me a little about yours.</p><div className="contact-social"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight size={13}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer">INSTAGRAM <ArrowUpRight size={13}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-honey"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div><div className="form-two"><label>Your name<input name="name" autoComplete="name" placeholder="Name" minLength="2" maxLength="80" required/></label><label>Email address<input name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength="254" required/></label></div><label>Company / brand<input name="business" autoComplete="organization" placeholder="Your brand or organisation" maxLength="120"/></label><label>What would you like to work on?<textarea name="brief" rows="4" minLength="15" maxLength="3000" placeholder="A little about the project, the challenge or the opportunity…" required/></label><button className="button button-gold form-submit" type="submit" disabled={sending}>{sending?'SENDING…':'SEND PROJECT BRIEF'} <ArrowUpRight size={16}/></button><p className="form-status" role="status" aria-live="polite">{status}</p><small className="form-note">{apiBase?'Your enquiry is sent through the portfolio contact service.':'Your email app will open with a ready-to-send message. No information is stored on this website.'}</small></form></div></div></section>;
 }
 
 function Footer(){return <footer className="site-footer"><div className="section-inner"><div className="footer-top"><div><Mark/><p>Clear thinking. Thoughtful content.<br/>Meaningful digital momentum.</p></div><div className="footer-links"><a href="https://www.linkedin.com/in/ambkeshwargupta" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={12}/></a><a href="https://www.instagram.com/ambkeshwar.marketing/" target="_blank" rel="noreferrer"><Instagram size={15}/> Instagram <ArrowUpRight size={12}/></a><a href="https://github.com/ambkeshwargupta" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={12}/></a><a href={'mailto:'+email}><Mail size={15}/> Email <ArrowUpRight size={12}/></a><a href={resumeUrl} download><Download size={14}/> Résumé</a></div><a href="#top" className="footer-top-link">BACK TO TOP <ArrowUpRight size={14}/></a></div><div className="footer-bottom"><span>© 2026 AMBKESHWAR GUPTA</span><span>REWA · MADHYA PRADESH · INDIA</span><span>AMBKESHWAR DIGITAL</span></div></div></footer>;}
@@ -1406,6 +1482,7 @@ const paletteCommands=[
 {label:'How I work',detail:'My approach from insight to execution',path:'/capabilities',keywords:'process strategy'},
 {label:'Experience',detail:'Internships and professional work',path:'/experience',keywords:'internships companies'},
 {label:'Campus & community',detail:'Student programmes and campus activity',path:'/campus',keywords:'ambassador student'},
+{label:'Now & next',detail:'Current builds, learning priorities and recent public repositories',path:'/now',keywords:'now building in progress studentbuilder offershield fasalsathi github'},
 {label:'About',detail:'Background, education and point of view',path:'/about',keywords:'sati vidisha student'},
 {label:'Toolkit',detail:'Tools and technology I use',path:'/toolkit',keywords:'software ai tools'},
 {label:'Archive',detail:'Research, campaigns and selected documents',path:'/archive',keywords:'reports documents'},
@@ -1519,6 +1596,7 @@ case '/work':content=<><Work/><Ready/></>;break;
 case '/products':content=<><ProductWork/><Ready/></>;break;
 case '/capabilities':content=<><Capabilities/><Approach/><Toolkit/><Ready/></>;break;
 case '/experience':content=<><Experience/><Ready/></>;break;
+case '/now':content=<><Now/><Ready/></>;break;
 case '/about':content=<><About/><Ready/></>;break;
 case '/archive':content=<><Archive/><Ready/></>;break;
 case '/campus':content=<><CampusCommunity/><Ready/></>;break;
@@ -1528,7 +1606,7 @@ case '/testimonials':content=<><Testimonials/><Ready/></>;break;
 case '/strategy':content=<><StrategyExercise/><Ready/></>;break;
 case '/creative':content=<><CreativeGallery/><Ready/></>;break;
 case '/contact':content=<Contact/>;break;
-default:content=<><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></>;
+default:content=<><Hero/><Marquee/><IntroStatement/><Impact/><Work/><ProductWork/><Capabilities/><Approach/><Experience/><CampusCommunity/><About/><Toolkit/><Now/><Archive/><Credentials/><Testimonials/><StrategyExercise/><CreativeGallery/><Ready/><Contact/></>;
 }
 return <div className="route-page" data-route={route}>{content}</div>;
 }
