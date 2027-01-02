@@ -974,12 +974,98 @@ return <div className={'campus-email-preview campus-email-'+type+(compact?' is-c
 </div>;
 }
 
+
+const githubHeatCells = Array.from({length:364},(_,index)=>{
+  const week=Math.floor(index/7),day=index%7;
+  if(week<19)return 0;
+  const signal=(week*11+day*7+week*day)%19;
+  return signal>15?4:signal>12?3:signal>8?2:signal>5?1:0;
+});
+
+function GithubActivityGrid(){
+return <div className="mantri-github-heatmap" aria-label="Decorative contribution-grid motif alongside the reported annual total">{githubHeatCells.map((level,index)=><i className={'heat-'+level} key={index}/>)}</div>;
+}
+
+function CampusMomentum(){
+const outreach=[
+['13,256','TOTAL SENT'],
+['55.68%','OPEN RATE'],
+['10%','CLICK RATE'],
+['6.35%','REPLY RATE']
+];
+return <div className="campus-momentum">
+  <div className="mantri-feature-layout">
+    <div className="mantri-identity-card" data-reveal>
+      <div className="mantri-identity-top">
+        <div className="mantri-gfg-lockup"><span>GfG</span><b>GeeksforGeeks</b></div>
+        <small>2027 <i>/</i> MANTRI</small>
+      </div>
+      <div className="mantri-identity-name">
+        <span>CAMPUS MANTRI</span>
+        <h3>AMBKESHWAR<br/>GUPTA</h3>
+        <p>SAMRAT ASHOK TECHNOLOGICAL INSTITUTE (SATI), VIDISHA</p>
+      </div>
+      <div className="mantri-identity-handle">
+        <span>GFG USERNAME</span>
+        <b>officialambk3sn3</b>
+      </div>
+      <div className="mantri-identity-orbit" aria-hidden="true"/>
+      <span className="mantri-identity-index">GEEKSFORGEEKS · CAMPUS LEADERSHIP</span>
+    </div>
+    <div className="mantri-appointment-copy" data-reveal>
+      <Eyebrow>01 JANUARY 2027 / OFFICIAL APPOINTMENT</Eyebrow>
+      <h3>Leading a campus community.<br/><em>One student at a time.</em></h3>
+      <p>Appointed as the official GeeksforGeeks representative at SATI, Vidisha, for a six-month term beginning 1 January 2027.</p>
+      <div className="mantri-appointment-facts">
+        <div><small>ROLE</small><b>Campus Mantri</b></div>
+        <div><small>TERM</small><b>6 months · Jan–Jun 2027</b></div>
+        <div><small>APPOINTED BY</small><b>Sandeep Jain · Founder, GeeksforGeeks</b></div>
+      </div>
+      <details className="mantri-letter-details">
+        <summary>Read appointment letter details <ArrowUpRight size={14}/></summary>
+        <div>
+          <p>“We’re pleased to appoint you as Campus Mantri, the official GeeksforGeeks representative at Samrat Ashok Technological Institute (SATI), Vidisha, for six months beginning 1 January 2027.”</p>
+          <p>The appointment asks you to connect students with GeeksforGeeks, organize campus events and help peers discover learning opportunities, while leading with integrity and professionalism.</p>
+          <small>ISSUED 1 JANUARY 2027 · SIGNED BY SANDEEP JAIN, FOUNDER AT GEEKSFORGEEKS</small>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div className="campus-momentum-panels">
+    <article className="campus-momentum-panel github-momentum-panel" data-reveal>
+      <div className="momentum-panel-top"><span>BUILDING IN PUBLIC</span><small>GITHUB / 2026</small></div>
+      <div className="github-momentum-number"><strong>942</strong><span>contributions<br/>in 2026</span></div>
+      <GithubActivityGrid/>
+      <div className="github-momentum-foot"><span>CONSISTENCY OVER TIME</span><span>2026 ACTIVITY SNAPSHOT</span></div>
+    </article>
+    <article className="campus-momentum-panel outreach-momentum-panel" data-reveal>
+      <div className="momentum-panel-top"><span>OUTREACH PERFORMANCE</span><small>LAST 45 DAYS · DASHBOARD SNAPSHOT</small></div>
+      <div className="outreach-metrics-grid">
+        {outreach.map(([value,label])=><div className="outreach-metric" key={label}><strong>{value}</strong><small>{label}</small></div>)}
+      </div>
+      <div className="outreach-opportunity-strip">
+        <div><strong>395</strong><span>OPPORTUNITIES</span></div>
+        <i/>
+        <div><strong>$3,526</strong><span>DASHBOARD VALUE</span></div>
+      </div>
+      <svg className="outreach-trend-visual" viewBox="0 0 600 86" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 13 C35 17 42 81 92 82 S158 79 186 53 S239 7 294 8 S366 30 414 29 S505 24 540 45 S575 67 600 72 L600 86 L0 86Z" fill="rgba(37,99,235,.22)"/>
+        <path d="M0 13 C35 17 42 81 92 82 S158 79 186 53 S239 7 294 8 S366 30 414 29 S505 24 540 45 S575 67 600 72" fill="none" stroke="#3B9BFF" strokeWidth="2.4"/>
+        <path d="M0 84 C130 83 180 82 240 81 S360 78 420 80 S520 77 600 79" fill="none" stroke="#38BDA3" strokeWidth="1.2" opacity=".8"/>
+      </svg>
+    </article>
+  </div>
+  <p className="campus-momentum-note">Figures are shown as captured in the supplied GitHub and outreach dashboard screenshots. The contribution grid and trend line are visual summaries; no live account connection is implied.</p>
+</div>;
+}
+
 function CampusCommunity(){
 const [active,setActive]=useState(null);
 const openProof=item=>setActive({emailType:item.emailType,image:item.image,alt:item.alt,title:item.org+' · '+item.program,kicker:item.emailType==='unstop'?'SELECTION LETTER / REBUILT FROM ORIGINAL ONBOARDING PDF':item.emailType==='smartbridge'?'MESSAGE PREVIEW / REBUILT FROM SUPPLIED SCREENSHOT':'MESSAGE PREVIEW / REBUILT FROM ORIGINAL EMAIL CONTENT',type:item.proof});
 const careersSelection={emailType:'careers360',alt:'Careers360 campus ambassador selection email reconstructed from the original message.',title:'Careers360 · Campus Ambassador Program Selection',kicker:'MESSAGE PREVIEW / SELECTION CONFIRMATION',type:'SELECTION CONFIRMATION'};
 return <section className="campus-section section-pad" id="campus"><div className="section-inner">
 <div className="section-heading campus-heading"><div><Eyebrow>06 / CAMPUS & COMMUNITY</Eyebrow><h2>Chosen to connect.<br/><em>Ready to represent.</em></h2></div><p>Selection emails and formal onboarding letters, presented as readable message previews. Open any record to inspect what was communicated.</p></div>
+<CampusMomentum/>
 <div className="campus-topline"><span>ORIGINAL COMMUNICATIONS / CAMPUS PROGRAMME RECORDS</span><span>2026 — 2027 <i>·</i> 07 PROGRAMME RECORDS</span></div>
 <div className="campus-grid campus-grid-proof">{campusPrograms.map(item=><article className={'campus-card campus-proof-card'+(item.n==='01'?' campus-card-featured':'')} data-reveal key={item.n}>
 <button className="campus-proof-image" type="button" data-cursor="OPEN MESSAGE" onClick={()=>openProof(item)} aria-label={'Open '+item.org+' email preview'}><CampusEmailPreview type={item.emailType} compact/><span>OPEN MESSAGE PREVIEW <ArrowUpRight size={14}/></span></button>
