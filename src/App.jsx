@@ -63,7 +63,7 @@ const constellation=[
 {name:'Business Development',x:84,y:70,desc:'Research markets and build practical B2B outreach.',tools:['B2B outreach','Competitor analysis','Business development']},
 {name:'AI Tools',x:52,y:86,desc:'Apply AI tools in content work and product workflows.',tools:['Gemini API','AI-assisted content']},
 {name:'Automation',x:20,y:70,desc:'Built AI-assisted workflows at EvePaper that reduced ideation time by about 70%.',tools:['AI-assisted workflows','Campaign planning']},
-{name:'Creative Technology',x:51,y:49,desc:'Build and connect practical web, cloud and database experiences.',tools:['JavaScript','React & Vite','Node.js','Cloudflare','Supabase']}
+{name:'Creative Technology',x:51,y:49,desc:'Build practical web, cloud and database experiences, with project work and contribution history on GitHub.',tools:['JavaScript','React & Vite','Node.js','Cloudflare','Supabase','Git & GitHub']}
 ];
 
 const archive=[
@@ -818,7 +818,26 @@ research:<div className="art-research-stage"><div className="research-card resea
 return <div className={'capability-art capability-art-'+kind} aria-hidden="true">{artwork[kind]}</div>;
 }
 
-function Capabilities(){const items=[{icon:Target,visual:'strategy',title:'Strategy & audience insight',copy:'Understand the audience, offer and buying context before deciding what the brand should say.'},{icon:Clapperboard,visual:'content',title:'Content & social media',copy:'Content calendars, reels, carousels and publishing systems that give a brand a consistent voice.'},{icon:Palette,visual:'creative',title:'Creative direction',copy:'Visual consistency, campaign concepts and brand communication that feel considered, not templated.'},{icon:TrendingUp,visual:'growth',title:'Campaigns & growth',copy:'Plan, publish, review the response and improve the next iteration using practical audience signals.'},{icon:Users,visual:'outreach',title:'B2B marketing & outreach',copy:'Market research, prospect communication, LinkedIn presence and relationship-led business development.'},{icon:BookOpen,visual:'research',title:'Research & product thinking',copy:'Turn a complicated brief into a useful message, a clear experience and a product people can understand.'}];return <section className="capabilities-section section-pad" id="capabilities"><div className="section-inner"><div className="section-heading"><div><Eyebrow>04 / CAPABILITIES</Eyebrow><h2>Many disciplines.<br/><em>One clear intention.</em></h2></div><p>Good marketing is not simply more content. It is choosing the right message, making it easy to understand and giving the audience a clear next step.</p></div><div className="capability-grid">{items.map(({icon:Icon,visual,title,copy},i)=><article className={'capability-card capability-card-'+visual} data-reveal key={title}><div className="capability-card-top"><span>0{i+1} / PRACTICE</span><Icon size={20} strokeWidth={1.35}/></div><CapabilityArtwork kind={visual}/><h3>{title}</h3><p>{copy}</p><span className="capability-underline"/></article>)}</div><div className="capability-footer"><span>UNDERSTAND BEFORE CREATING.</span><span>CLARITY BEFORE CONTENT.</span><span>RELATIONSHIPS BEFORE REACH.</span></div></div></section>;}
+
+function EmailOutreachCaseStudy(){
+const metrics=[['13,256','TOTAL SENT'],['55.68%','OPEN RATE'],['10%','CLICK RATE'],['6.35%','REPLY RATE'],['395','OPPORTUNITIES'],['$3,526','DASHBOARD VALUE']];
+return <section className="email-outreach-case-study" id="email-outreach" data-reveal>
+  <div className="email-outreach-copy">
+    <Eyebrow>EMAIL MARKETING / OUTBOUND PERFORMANCE</Eyebrow>
+    <h3>Inbox activity,<br/><em>measured as a growth channel.</em></h3>
+    <p>A dedicated look at outbound email and lead-generation performance. The supplied analytics view tracks sending volume, opens, clicks, replies and opportunities across the dashboard’s selected last-45-days range.</p>
+    <div className="email-outreach-metrics">{metrics.map(([value,label])=><div className="email-outreach-metric" key={label}><strong>{value}</strong><small>{label}</small></div>)}</div>
+    <div className="email-outreach-method-note">PERFORMANCE SNAPSHOT · LAST 45 DAYS · VALUES TRANSCRIBED FROM THE UPLOADED ANALYTICS SCREENSHOT</div>
+  </div>
+  <figure className="email-outreach-proof">
+    <img src={media('email-outreach-analytics.webp')} alt="Uploaded email outreach analytics dashboard showing 13,256 sent, 55.68 percent open rate, 10 percent click rate, 6.35 percent reply rate, 395 opportunities and dashboard value of 3,526 dollars." loading="lazy"/>
+    <figcaption><span>CAMPAIGN ANALYTICS</span><span>SOURCE: PROVIDED DASHBOARD CAPTURE</span></figcaption>
+  </figure>
+  <p className="email-outreach-footnote">The dashboard screenshot does not identify the software or define the opportunity-value calculation, so this portfolio view reports the figures as displayed without assigning a platform or treating the dashboard value as realised revenue.</p>
+</section>;
+}
+
+function Capabilities(){const items=[{icon:Target,visual:'strategy',title:'Strategy & audience insight',copy:'Understand the audience, offer and buying context before deciding what the brand should say.'},{icon:Clapperboard,visual:'content',title:'Content & social media',copy:'Content calendars, reels, carousels and publishing systems that give a brand a consistent voice.'},{icon:Palette,visual:'creative',title:'Creative direction',copy:'Visual consistency, campaign concepts and brand communication that feel considered, not templated.'},{icon:TrendingUp,visual:'growth',title:'Campaigns & growth',copy:'Plan, publish, review the response and improve the next iteration using practical audience signals.'},{icon:Users,visual:'outreach',title:'B2B marketing & outreach',copy:'Market research, prospect communication, LinkedIn presence and relationship-led business development.'},{icon:BookOpen,visual:'research',title:'Research & product thinking',copy:'Turn a complicated brief into a useful message, a clear experience and a product people can understand.'}];return <section className="capabilities-section section-pad" id="capabilities"><div className="section-inner"><div className="section-heading"><div><Eyebrow>04 / CAPABILITIES</Eyebrow><h2>Many disciplines.<br/><em>One clear intention.</em></h2></div><p>Good marketing is not simply more content. It is choosing the right message, making it easy to understand and giving the audience a clear next step.</p></div><div className="capability-grid">{items.map(({icon:Icon,visual,title,copy},i)=><article className={'capability-card capability-card-'+visual} data-reveal key={title}><div className="capability-card-top"><span>0{i+1} / PRACTICE</span><Icon size={20} strokeWidth={1.35}/></div><CapabilityArtwork kind={visual}/><h3>{title}</h3><p>{copy}</p><span className="capability-underline"/></article>)}</div><div className="capability-footer"><span>UNDERSTAND BEFORE CREATING.</span><span>CLARITY BEFORE CONTENT.</span><span>RELATIONSHIPS BEFORE REACH.</span></div><EmailOutreachCaseStudy/></div></section>;}
 
 function ApproachVisual({kind}){
 const art={
@@ -905,7 +924,8 @@ const campusPrograms=[
 {n:'03',mark:'AU',org:'Avantika University',program:'VBT ’26–27 Campus Ambassador',date:'10 DEC 2026',status:'SELECTED',detail:'Selected for the VBT ’26–27 Campus Ambassador opportunity at Avantika University.',proof:'SELECTION CONFIRMATION',image:'campus/avantika-selection.webp',alt:'Avantika University VBT 26–27 campus ambassador selection email, reconstructed from the original message.',emailType:'avantika'},
 {n:'04',mark:'CC',org:'CampusCrew',program:'CampusCrew Ambassador Program',date:'19 DEC 2026',status:'SELECTED · PORTAL ACTIVATION PENDING',detail:'Selected after review of 84,000+ applications. The follow-up asks ambassadors to sign in and confirm portal activation.',proof:'SELECTION CONFIRMATION · PUBLIC COPY',href:'https://ambassador.campuscrew.in/',image:'campus/campuscrew-selection.webp',alt:'CampusCrew ambassador selection confirmation email. Private login details are omitted from the public preview.',emailType:'campuscrew'},
 {n:'05',mark:'SB',org:'SmartBridge',program:'Campus Ambassador Program',date:'2026',status:'SHORTLISTED · ORIENTATION INVITED',detail:'Shortlisted for the SmartBridge Campus Ambassador Program and invited to its orientation session. The message describes a platform walkthrough and an overview of the next selection steps.',proof:'SHORTLISTING CONFIRMATION',emailType:'smartbridge'},
-{n:'06',mark:'UN',org:'Unstop',program:'Campus Champion · SATI, Vidisha',date:'26 DEC 2026',status:'OFFICIAL CAMPUS CHAMPION',detail:'Appointed as the official Unstop Campus Champion for Samrat Ashok Technological Institute (SATI), Vidisha. The onboarding letter outlines campus events, student-community building and collaboration with college clubs.',proof:'OFFICIAL SELECTION LETTER',emailType:'unstop'}
+{n:'06',mark:'UN',org:'Unstop',program:'Campus Champion · SATI, Vidisha',date:'26 DEC 2026',status:'OFFICIAL CAMPUS CHAMPION',detail:'Appointed as the official Unstop Campus Champion for Samrat Ashok Technological Institute (SATI), Vidisha. The onboarding letter outlines campus events, student-community building and collaboration with college clubs.',proof:'OFFICIAL SELECTION LETTER',emailType:'unstop'},
+{n:'07',mark:'GfG',org:'GeeksforGeeks',program:'Campus Mantri · SATI, Vidisha',date:'01 JAN 2027',status:'APPOINTED · SIX-MONTH TERM',detail:'Appointed as the official GeeksforGeeks representative at SATI, Vidisha, for six months from 1 January 2027. The letter asks you to connect students with GfG, organize campus events and help peers discover learning opportunities.',proof:'OFFICIAL APPOINTMENT LETTER',emailType:'gfg'}
 ];
 
 
@@ -917,13 +937,15 @@ avantika:{sender:'Avantika University · Unstop',date:'10 DEC 2026',subject:"Con
 campuscrew:{sender:'Aaradhya Gupta · Founder, CampusCrew',date:'19 DEC 2026',subject:"Congratulations! You're Selected | CampusCrew Ambassador",mark:'CC'},
 careers360:{sender:'Rashmi Pal · Careers360',date:'11 DEC 2026',subject:'Careers360: Application Selected for Campus Ambassador Program 2026',mark:'C360'},
 smartbridge:{sender:'SmartBridge Campus Ambassador Program',date:'2026',subject:"Congratulations! You’re Shortlisted! 🎉",mark:'SB'},
-unstop:{sender:'Team Unstop',date:'26 DEC 2026',subject:'Letter of Selection - Unstop Campus Champion',mark:'UN'}
+unstop:{sender:'Team Unstop',date:'26 DEC 2026',subject:'Letter of Selection - Unstop Campus Champion',mark:'UN'},
+gfg:{sender:'GeeksforGeeks · Campus Programme',date:'01 JAN 2027',subject:'Appointment Letter · Campus Mantri',mark:'GfG'}
 };
 const meta=details[type]||details.naukri;
 return <div className={'campus-email-preview campus-email-'+type+(compact?' is-compact':' is-expanded')} aria-label={meta.subject}>
-<div className="campus-email-toolbar"><span className="campus-email-back">←</span><span className="campus-email-appmark">✉</span><span className="campus-email-toolbar-label">{type==='unstop'?'SELECTION LETTER':'MESSAGE PREVIEW'}</span><time>{meta.date}</time></div>
+<div className="campus-email-toolbar"><span className="campus-email-back">←</span><span className="campus-email-appmark">✉</span><span className="campus-email-toolbar-label">{type==='unstop'?'SELECTION LETTER':type==='gfg'?'APPOINTMENT LETTER':'MESSAGE PREVIEW'}</span><time>{meta.date}</time></div>
 <div className="campus-email-heading"><h4>{meta.subject}</h4><div className="campus-email-sender"><b>{meta.mark}</b><span><strong>{meta.sender}</strong><small>to Ambkeshwar</small></span><time>{meta.date}</time></div></div>
 <div className="campus-email-message">
+{type==='gfg'&&<div className="campus-mail-gfg-letter"><img src={media('campus/gfg-campus-mantri-letter.webp')} alt="Original GeeksforGeeks Campus Mantri appointment letter dated 1 January 2027, issued to Ambkeshwar Gupta and signed by Sandeep Jain."/></div>}
 {type==='naukri'&&<div className="campus-mail-naukri">
 <div className="naukri-mail-brands"><span className="naukri-mail-wordmark">naukri <b>CAMPUS</b></span><span className="naukri-mail-squad">YOUNG TURKS <i> / </i> CAMPUS SQUAD</span></div>
 <div className="naukri-mail-banner naukri-mail-banner-designed" role="img" aria-label="Reconstructed Naukri Campus Squad welcome banner"><span>THE CAMPUS SQUAD</span><strong>YOUR NEXT CHAPTER STARTS HERE</strong></div>
@@ -975,104 +997,20 @@ return <div className={'campus-email-preview campus-email-'+type+(compact?' is-c
 }
 
 
-const githubHeatCells = Array.from({length:364},(_,index)=>{
-  const week=Math.floor(index/7),day=index%7;
-  if(week<19)return 0;
-  const signal=(week*11+day*7+week*day)%19;
-  return signal>15?4:signal>12?3:signal>8?2:signal>5?1:0;
-});
-
-function GithubActivityGrid(){
-return <div className="mantri-github-heatmap" aria-label="Decorative contribution-grid motif alongside the reported annual total">{githubHeatCells.map((level,index)=><i className={'heat-'+level} key={index}/>)}</div>;
-}
-
-function CampusMomentum(){
-const outreach=[
-['13,256','TOTAL SENT'],
-['55.68%','OPEN RATE'],
-['10%','CLICK RATE'],
-['6.35%','REPLY RATE']
-];
-return <div className="campus-momentum">
-  <div className="mantri-feature-layout">
-    <div className="mantri-identity-card" data-reveal>
-      <div className="mantri-identity-top">
-        <div className="mantri-gfg-lockup"><span>GfG</span><b>GeeksforGeeks</b></div>
-        <small>2027 <i>/</i> MANTRI</small>
-      </div>
-      <div className="mantri-identity-name">
-        <span>CAMPUS MANTRI</span>
-        <h3>AMBKESHWAR<br/>GUPTA</h3>
-        <p>SAMRAT ASHOK TECHNOLOGICAL INSTITUTE (SATI), VIDISHA</p>
-      </div>
-      <div className="mantri-identity-handle">
-        <span>GFG USERNAME</span>
-        <b>officialambk3sn3</b>
-      </div>
-      <div className="mantri-identity-orbit" aria-hidden="true"/>
-      <span className="mantri-identity-index">GEEKSFORGEEKS · CAMPUS LEADERSHIP</span>
-    </div>
-    <div className="mantri-appointment-copy" data-reveal>
-      <Eyebrow>01 JANUARY 2027 / OFFICIAL APPOINTMENT</Eyebrow>
-      <h3>Leading a campus community.<br/><em>One student at a time.</em></h3>
-      <p>Appointed as the official GeeksforGeeks representative at SATI, Vidisha, for a six-month term beginning 1 January 2027.</p>
-      <div className="mantri-appointment-facts">
-        <div><small>ROLE</small><b>Campus Mantri</b></div>
-        <div><small>TERM</small><b>6 months · Jan–Jun 2027</b></div>
-        <div><small>APPOINTED BY</small><b>Sandeep Jain · Founder, GeeksforGeeks</b></div>
-      </div>
-      <details className="mantri-letter-details">
-        <summary>Read appointment letter details <ArrowUpRight size={14}/></summary>
-        <div>
-          <p>“We’re pleased to appoint you as Campus Mantri, the official GeeksforGeeks representative at Samrat Ashok Technological Institute (SATI), Vidisha, for six months beginning 1 January 2027.”</p>
-          <p>The appointment asks you to connect students with GeeksforGeeks, organize campus events and help peers discover learning opportunities, while leading with integrity and professionalism.</p>
-          <small>ISSUED 1 JANUARY 2027 · SIGNED BY SANDEEP JAIN, FOUNDER AT GEEKSFORGEEKS</small>
-        </div>
-      </details>
-    </div>
-  </div>
-  <div className="campus-momentum-panels">
-    <article className="campus-momentum-panel github-momentum-panel" data-reveal>
-      <div className="momentum-panel-top"><span>BUILDING IN PUBLIC</span><small>GITHUB / 2026</small></div>
-      <div className="github-momentum-number"><strong>942</strong><span>contributions<br/>in 2026</span></div>
-      <GithubActivityGrid/>
-      <div className="github-momentum-foot"><span>CONSISTENCY OVER TIME</span><span>2026 ACTIVITY SNAPSHOT</span></div>
-    </article>
-    <article className="campus-momentum-panel outreach-momentum-panel" data-reveal>
-      <div className="momentum-panel-top"><span>OUTREACH PERFORMANCE</span><small>LAST 45 DAYS · DASHBOARD SNAPSHOT</small></div>
-      <div className="outreach-metrics-grid">
-        {outreach.map(([value,label])=><div className="outreach-metric" key={label}><strong>{value}</strong><small>{label}</small></div>)}
-      </div>
-      <div className="outreach-opportunity-strip">
-        <div><strong>395</strong><span>OPPORTUNITIES</span></div>
-        <i/>
-        <div><strong>$3,526</strong><span>DASHBOARD VALUE</span></div>
-      </div>
-      <svg className="outreach-trend-visual" viewBox="0 0 600 86" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 13 C35 17 42 81 92 82 S158 79 186 53 S239 7 294 8 S366 30 414 29 S505 24 540 45 S575 67 600 72 L600 86 L0 86Z" fill="rgba(37,99,235,.22)"/>
-        <path d="M0 13 C35 17 42 81 92 82 S158 79 186 53 S239 7 294 8 S366 30 414 29 S505 24 540 45 S575 67 600 72" fill="none" stroke="#3B9BFF" strokeWidth="2.4"/>
-        <path d="M0 84 C130 83 180 82 240 81 S360 78 420 80 S520 77 600 79" fill="none" stroke="#38BDA3" strokeWidth="1.2" opacity=".8"/>
-      </svg>
-    </article>
-  </div>
-  <p className="campus-momentum-note">Figures are shown as captured in the supplied GitHub and outreach dashboard screenshots. The contribution grid and trend line are visual summaries; no live account connection is implied.</p>
-</div>;
-}
-
 function CampusCommunity(){
 const [active,setActive]=useState(null);
-const openProof=item=>setActive({emailType:item.emailType,image:item.image,alt:item.alt,title:item.org+' · '+item.program,kicker:item.emailType==='unstop'?'SELECTION LETTER / REBUILT FROM ORIGINAL ONBOARDING PDF':item.emailType==='smartbridge'?'MESSAGE PREVIEW / REBUILT FROM SUPPLIED SCREENSHOT':'MESSAGE PREVIEW / REBUILT FROM ORIGINAL EMAIL CONTENT',type:item.proof});
+const openProof=item=>setActive({emailType:item.emailType,image:item.image,alt:item.alt,title:item.org+' · '+item.program,kicker:item.emailType==='gfg'?'ORIGINAL GEEKSFORGEEKS APPOINTMENT LETTER':item.emailType==='unstop'?'SELECTION LETTER / REBUILT FROM ORIGINAL ONBOARDING PDF':item.emailType==='smartbridge'?'MESSAGE PREVIEW / REBUILT FROM SUPPLIED SCREENSHOT':'MESSAGE PREVIEW / REBUILT FROM ORIGINAL EMAIL CONTENT',type:item.proof});
 const careersSelection={emailType:'careers360',alt:'Careers360 campus ambassador selection email reconstructed from the original message.',title:'Careers360 · Campus Ambassador Program Selection',kicker:'MESSAGE PREVIEW / SELECTION CONFIRMATION',type:'SELECTION CONFIRMATION'};
 return <section className="campus-section section-pad" id="campus"><div className="section-inner">
 <div className="section-heading campus-heading"><div><Eyebrow>06 / CAMPUS & COMMUNITY</Eyebrow><h2>Chosen to connect.<br/><em>Ready to represent.</em></h2></div><p>Selection emails and formal onboarding letters, presented as readable message previews. Open any record to inspect what was communicated.</p></div>
-<CampusMomentum/>
-<div className="campus-topline"><span>ORIGINAL COMMUNICATIONS / CAMPUS PROGRAMME RECORDS</span><span>2026 — 2027 <i>·</i> 07 PROGRAMME RECORDS</span></div>
+
+<div className="campus-topline"><span>ORIGINAL COMMUNICATIONS / CAMPUS PROGRAMME RECORDS</span><span>2026 — 2027 <i>·</i> 08 PROGRAMME RECORDS</span></div>
 <div className="campus-grid campus-grid-proof">{campusPrograms.map(item=><article className={'campus-card campus-proof-card'+(item.n==='01'?' campus-card-featured':'')} data-reveal key={item.n}>
 <button className="campus-proof-image" type="button" data-cursor="OPEN MESSAGE" onClick={()=>openProof(item)} aria-label={'Open '+item.org+' email preview'}><CampusEmailPreview type={item.emailType} compact/><span>OPEN MESSAGE PREVIEW <ArrowUpRight size={14}/></span></button>
-<div className="campus-card-content"><div className="campus-card-top"><span className="campus-mark">{item.mark}</span><span className="campus-number">{item.n} / 06</span></div><div className="campus-card-copy"><small>{item.proof} <i>·</i> {item.date}</small><h3>{item.org}</h3><p className="campus-program">{item.program}</p><p className="campus-detail">{item.detail}</p>{item.code&&<div className="campus-code"><span>PERSONAL REFERRAL CODE</span><strong>{item.code}</strong><a href={item.href} target="_blank" rel="noreferrer">SHARE LINK <ArrowUpRight size={13}/></a></div>}</div><div className="campus-card-bottom"><span className="campus-status"><i/>{item.status}</span>{item.href&&<a href={item.href} target="_blank" rel="noreferrer" aria-label={'Open '+item.org+' portal or referral page'}><ArrowUpRight size={17}/></a>}</div></div>
+<div className="campus-card-content"><div className="campus-card-top"><span className="campus-mark">{item.mark}</span><span className="campus-number">{item.n} / 07</span></div><div className="campus-card-copy"><small>{item.proof} <i>·</i> {item.date}</small><h3>{item.org}</h3><p className="campus-program">{item.program}</p><p className="campus-detail">{item.detail}</p>{item.code&&<div className="campus-code"><span>PERSONAL REFERRAL CODE</span><strong>{item.code}</strong><a href={item.href} target="_blank" rel="noreferrer">SHARE LINK <ArrowUpRight size={13}/></a></div>}</div><div className="campus-card-bottom"><span className="campus-status"><i/>{item.status}</span>{item.href&&<a href={item.href} target="_blank" rel="noreferrer" aria-label={'Open '+item.org+' portal or referral page'}><ArrowUpRight size={17}/></a>}</div></div>
 </article>)}</div>
-<div className="campus-extra campus-extra-proof"><button className="campus-extra-image campus-email-extra" type="button" data-cursor="OPEN MESSAGE" onClick={()=>setActive(careersSelection)} aria-label="Open Careers360 selection email preview"><CampusEmailPreview type={careersSelection.emailType} compact/><span>OPEN SELECTION MESSAGE <ArrowUpRight size={13}/></span></button><div className="campus-extra-copy"><small>07 / SELECTION CONFIRMATION · 11 DEC 2026</small><h3>Careers360 · Campus Ambassador Program</h3><p>Received a selection confirmation on 11 December, followed by a separate reminder for the induction session. This preview presents the selection email; the reminder was a separate communication.</p><span className="campus-extra-tag">SELECTION CONFIRMED · ORIENTATION FOLLOW-UP</span></div></div>
-<p className="campus-footnote">Message previews and the Unstop selection-letter view are readable reconstructions from the supplied originals. SmartBridge is listed as shortlisted and invited to orientation; the Unstop letter confirms an official Campus Champion appointment. Private CampusCrew login credentials are intentionally hidden from the public portfolio.</p>
+<div className="campus-extra campus-extra-proof"><button className="campus-extra-image campus-email-extra" type="button" data-cursor="OPEN MESSAGE" onClick={()=>setActive(careersSelection)} aria-label="Open Careers360 selection email preview"><CampusEmailPreview type={careersSelection.emailType} compact/><span>OPEN SELECTION MESSAGE <ArrowUpRight size={13}/></span></button><div className="campus-extra-copy"><small>08 / SELECTION CONFIRMATION · 11 DEC 2026</small><h3>Careers360 · Campus Ambassador Program</h3><p>Received a selection confirmation on 11 December, followed by a separate reminder for the induction session. This preview presents the selection email; the reminder was a separate communication.</p><span className="campus-extra-tag">SELECTION CONFIRMED · ORIENTATION FOLLOW-UP</span></div></div>
+<p className="campus-footnote">The GfG Campus Mantri card displays the original appointment letter. Other email previews are readable reconstructions from the supplied originals. SmartBridge is listed as shortlisted and invited to orientation; the Unstop letter confirms an official Campus Champion appointment. Private CampusCrew login credentials are intentionally hidden from the public portfolio.</p>
 </div>{active&&<Lightbox item={active} onClose={()=>setActive(null)}/>}</section>;
 }
 
@@ -1133,6 +1071,23 @@ research:<svg viewBox="0 0 300 146" role="presentation">
 return <div className={'toolkit-visual toolkit-visual-'+kind} aria-hidden="true"><div className="toolkit-visual-glow"/>{art[kind]}<span className="toolkit-visual-caption">{kind==='marketing'?'AUDIENCE → MOMENTUM':kind==='creative'?'IDEA → EXPRESSION':kind==='technology'?'TOOLS → APPLICATION':'QUESTION → INSIGHT'}</span></div>;
 }
 
+
+function TechnicalFootprint(){
+return <section className="technical-footprint" id="github-activity" data-reveal>
+  <div className="technical-footprint-copy">
+    <Eyebrow>TECHNICAL PRACTICE / GITHUB</Eyebrow>
+    <h3>Code, consistency<br/><em>and the craft of building.</em></h3>
+    <p>GitHub’s 2026 contribution view reports <b>942 contributions</b>. This is a technical-practice snapshot, placed alongside development tools and engineering disciplines rather than the campus ambassador record.</p>
+    <div className="technical-footprint-facts"><div><small>PLATFORM</small><b>GitHub</b></div><div><small>YEAR VIEW</small><b>2026 · 942 contributions</b></div></div>
+    <a href="https://github.com/Ambkeshwargupta" target="_blank" rel="noreferrer" className="technical-github-link">VIEW GITHUB PROFILE <ArrowUpRight size={14}/></a>
+  </div>
+  <figure className="technical-footprint-proof">
+    <img src={media('github-2026-contributions.webp')} alt="Uploaded GitHub contribution overview showing 942 contributions in 2026." loading="lazy"/>
+    <figcaption><span>ORIGINAL GITHUB YEAR VIEW</span><span>942 CONTRIBUTIONS / 2026</span></figcaption>
+  </figure>
+</section>;
+}
+
 function Toolkit(){
 const [active,setActive]=useState(6);
 const selected=constellation[active];
@@ -1145,6 +1100,7 @@ return <section className="toolkit-section section-pad" id="toolkit"><div classN
 </div>
 <aside className="constellation-detail" aria-live="polite" data-reveal><div><small>DISCIPLINE / {String(active+1).padStart(2,'0')}</small><h3>{selected.name}</h3><p>{selected.desc}</p></div><div className="constellation-tools"><small>IN PRACTICE</small><div>{selected.tools.map(tool=><span key={tool}>{tool}</span>)}</div></div></aside>
 <div className="toolkit-footnote"><span>JUDGEMENT FIRST. TOOLS SECOND.</span><span>BUILT AROUND THE OUTCOME.</span></div>
+<TechnicalFootprint/>
 </div></section>;
 }
 
